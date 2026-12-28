@@ -302,7 +302,7 @@ class AquaRouteRepository(
             estimatedCostUsd = doses.estimatedCostUsd,
             notes = checklist.serviceNotes,
         )
-        dao.upsertLog(logEntry)
+        dao.upsertLogs(listOf(logEntry))
         updatedStop
     }
 

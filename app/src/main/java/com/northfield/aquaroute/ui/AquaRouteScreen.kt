@@ -66,19 +66,19 @@ fun AquaRouteScreen(
     LaunchedEffect(snackbarMessage) {
         if (snackbarMessage != null) {
             snackbarHostState.showSnackbar(snackbarMessage)
-            viewModel.clearSnackbar()
+            viewModel.updateEditor { it.copy(snackbarMessage = null) }
         }
     }
 
     val consoleCallbacks = remember(viewModel) {
         LsiConsoleCallbacks(
-            onUpdateReading = viewModel::updateReading,
-            onUpdateDimensions = viewModel::updateDimensions,
-            onUpdateSurface = viewModel::updateSurface,
-            onUpdateChecklist = viewModel::updateChecklist,
+            onUpdateReading = { fn -> viewModel.updateEditor { it.copy(reading = fn(it.reading)) } },
+            onUpdateDimensions = { fn -> viewModel.updateEditor { it.copy(dimensions = fn(it.dimensions)) } },
+            onUpdateSurface = { next -> viewModel.updateEditor { it.copy(surface = next) } },
+            onUpdateChecklist = { fn -> viewModel.updateEditor { it.copy(checklist = fn(it.checklist)) } },
             onSaveAndLogStop = viewModel::saveAndLogActiveStop,
             onSmsRecap = { viewModel.copySmsRecapAndShare(launchShare = false) },
-            onOpenDoorHanger = { viewModel.openSheet(ActiveSheet.DOOR_HANGER) },
+            onOpenDoorHanger = { viewModel.setSheet(ActiveSheet.DOOR_HANGER) },
         )
     }
 
@@ -93,7 +93,7 @@ fun AquaRouteScreen(
                 doneCount = state.stops.count { it.isCompletedToday },
                 totalCount = state.stops.size,
                 isProActive = state.preferences.isProActive,
-                onOpenSheet = viewModel::openSheet,
+                onOpenSheet = viewModel::setSheet,
             )
         },
     ) { innerPadding ->
@@ -113,13 +113,13 @@ fun AquaRouteScreen(
                 onToggleComplete = viewModel::toggleStopComplete,
                 onEditStop = { stop ->
                     viewModel.selectStop(stop)
-                    viewModel.openSheet(ActiveSheet.EDIT_STOP)
+                    viewModel.setSheet(ActiveSheet.EDIT_STOP)
                 },
                 onPinNotification = { stop ->
                     viewModel.selectStop(stop)
                     viewModel.pinActiveStopNotification()
                 },
-                onAddStopClick = { viewModel.openSheet(ActiveSheet.ADD_STOP) },
+                onAddStopClick = { viewModel.setSheet(ActiveSheet.ADD_STOP) },
                 onResetTodayClick = viewModel::resetTodayRoute,
             )
             LsiBalanceArcCanvas(
@@ -233,13 +233,13 @@ private fun AquaRouteSheetHost(
     when (state.editor.activeSheet) {
         ActiveSheet.ADD_STOP -> AddEditStopSheet(
             existingStop = null,
-            onDismiss = viewModel::closeSheet,
+            onDismiss = { viewModel.setSheet(null) },
             onSave = { n, o, a, g, s, su, l, w, d -> viewModel.saveStopMetadata(null, n, o, a, g, s, su, l, w, d) },
             onDelete = null,
         )
         ActiveSheet.EDIT_STOP -> AddEditStopSheet(
             existingStop = state.activeStop,
-            onDismiss = viewModel::closeSheet,
+            onDismiss = { viewModel.setSheet(null) },
             onSave = { n, o, a, g, s, su, l, w, d ->
                 viewModel.saveStopMetadata(state.activeStop, n, o, a, g, s, su, l, w, d)
             },
@@ -247,49 +247,49 @@ private fun AquaRouteSheetHost(
         )
         ActiveSheet.DOOR_HANGER -> DoorHangerSheet(
             state = state,
-            onDismiss = viewModel::closeSheet,
-            onPickBeforePhoto = { viewModel.updatePhotoUri(isBefore = true, uri = it) },
-            onPickAfterPhoto = { viewModel.updatePhotoUri(isBefore = false, uri = it) },
+            onDismiss = { viewModel.setSheet(null) },
+            onPickBeforePhoto = { uri -> viewModel.updateEditor { it.copy(beforePhotoUri = uri) } },
+            onPickAfterPhoto = { uri -> viewModel.updateEditor { it.copy(afterPhotoUri = uri) } },
             onShareSms = { viewModel.copySmsRecapAndShare(launchShare = true) },
-            onExportPdf = viewModel::exportAndShareDoorHangerPdf,
-            onExportCsv = viewModel::exportCsvAndShare,
-            onExportJson = viewModel::exportJsonAndShare,
+            onExportPdf = { viewModel.exportData(ExportKind.PDF) },
+            onExportCsv = { viewModel.exportData(ExportKind.CSV) },
+            onExportJson = { viewModel.exportData(ExportKind.JSON) },
             onImportJson = viewModel::importJsonFromUri,
-            onOpenPaywall = { viewModel.openSheet(ActiveSheet.PAYWALL) },
+            onOpenPaywall = { viewModel.setSheet(ActiveSheet.PAYWALL) },
         )
         ActiveSheet.AI_DOCTOR -> AiDiagnosticsSheet(
             state = state,
-            onDismiss = viewModel::closeSheet,
-            onPickPhoto = viewModel::setAiPhotoUri,
-            onSymptomChange = viewModel::setAiSymptomInput,
+            onDismiss = { viewModel.setSheet(null) },
+            onPickPhoto = { uri -> viewModel.updateEditor { it.copy(aiPhotoUri = uri) } },
+            onSymptomChange = { txt -> viewModel.updateEditor { it.copy(aiSymptomInput = txt) } },
             onAnalyze = viewModel::runAiDiagnostic,
             onApplyReadings = viewModel::applyAiResultToConsole,
-            onOpenPaywall = { viewModel.openSheet(ActiveSheet.PAYWALL) },
+            onOpenPaywall = { viewModel.setSheet(ActiveSheet.PAYWALL) },
         )
         ActiveSheet.TRENDS -> TrendsSheet(
             state = state,
-            onDismiss = viewModel::closeSheet,
-            onSaveTemplate = viewModel::saveCurrentRouteTemplate,
-            onDeleteTemplate = viewModel::deleteRouteTemplate,
-            onOpenPaywall = { viewModel.openSheet(ActiveSheet.PAYWALL) },
+            onDismiss = { viewModel.setSheet(null) },
+            onSaveTemplate = { name -> viewModel.manageTemplate(newName = name) },
+            onDeleteTemplate = { id -> viewModel.manageTemplate(deleteId = id) },
+            onOpenPaywall = { viewModel.setSheet(ActiveSheet.PAYWALL) },
         )
         ActiveSheet.PAYWALL -> PaywallSheet(
             state = state,
-            onDismiss = viewModel::closeSheet,
-            onPurchase = viewModel::purchasePro,
-            onRestore = viewModel::restorePurchases,
+            onDismiss = { viewModel.setSheet(null) },
+            onPurchase = { act, sku -> viewModel.handleBilling(act, sku, restore = false) },
+            onRestore = { viewModel.handleBilling(null, null, restore = true) },
             onToggleQaPreview = { viewModel.updatePrefs(debugProPreview = it) },
         )
         ActiveSheet.SETTINGS -> SettingsSyncSheet(
             state = state,
-            onDismiss = viewModel::closeSheet,
+            onDismiss = { viewModel.setSheet(null) },
             onSelectUnit = { viewModel.updatePrefs(unitSystem = it) },
             onSelectTheme = { viewModel.updatePrefs(themeMode = it) },
             onToggleDynamicColor = { viewModel.updatePrefs(dynamicColorEnabled = it) },
             onUpdateTechName = { viewModel.updatePrefs(techSignatureName = it) },
-            onSignInGoogle = viewModel::signInWithGoogle,
-            onSyncNow = viewModel::syncToCloudNow,
-            onSignOut = viewModel::signOutGoogle,
+            onSignInGoogle = { act -> viewModel.handleCloudSync(act, signIn = true) },
+            onSyncNow = { viewModel.handleCloudSync(null, syncNow = true) },
+            onSignOut = { viewModel.handleCloudSync(null, signOut = true) },
         )
         null -> Unit
     }

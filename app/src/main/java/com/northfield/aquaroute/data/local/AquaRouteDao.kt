@@ -35,9 +35,6 @@ interface AquaRouteDao {
     suspend fun getAllLogs(): List<WaterLogEntity>
 
     @Upsert
-    suspend fun upsertLog(log: WaterLogEntity)
-
-    @Upsert
     suspend fun upsertLogs(logs: List<WaterLogEntity>)
 
     @Query("SELECT * FROM route_templates ORDER BY createdAtEpochMs DESC")

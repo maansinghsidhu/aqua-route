@@ -47,16 +47,6 @@ import com.northfield.aquaroute.ui.theme.TabularMetricStyle
 import java.util.Locale
 import kotlin.math.round
 
-data class LsiConsoleCallbacks(
-    val onUpdateReading: ((WaterReading) -> WaterReading) -> Unit,
-    val onUpdateDimensions: ((PoolDimensions) -> PoolDimensions) -> Unit,
-    val onUpdateSurface: (PoolSurface) -> Unit,
-    val onUpdateChecklist: ((ServiceChecklist) -> ServiceChecklist) -> Unit,
-    val onSaveAndLogStop: () -> Unit,
-    val onSmsRecap: () -> Unit,
-    val onOpenDoorHanger: () -> Unit,
-)
-
 @Composable
 fun LsiConsoleDeck(
     reading: WaterReading,

@@ -2,12 +2,7 @@ package com.northfield.aquaroute.ui
 
 import android.app.Activity
 import android.app.Application
-import android.content.ClipData
-import android.content.ClipboardManager
-import android.content.Context
-import android.content.Intent
 import android.net.Uri
-import androidx.core.content.FileProvider
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
@@ -26,15 +21,11 @@ import com.northfield.aquaroute.data.local.WaterLogEntity
 import com.northfield.aquaroute.data.sync.CloudSyncRepository
 import com.northfield.aquaroute.data.sync.CloudSyncState
 import com.northfield.aquaroute.domain.ChemicalDoses
-import com.northfield.aquaroute.domain.DoorHangerPdfExporter
-import com.northfield.aquaroute.domain.DoorHangerPdfInput
-import com.northfield.aquaroute.domain.LsiBand
 import com.northfield.aquaroute.domain.LsiEngine
 import com.northfield.aquaroute.domain.LsiResult
 import com.northfield.aquaroute.domain.PoolDimensions
 import com.northfield.aquaroute.domain.PoolShape
 import com.northfield.aquaroute.domain.PoolSurface
-import com.northfield.aquaroute.domain.RecapFormatter
 import com.northfield.aquaroute.domain.ServiceChecklist
 import com.northfield.aquaroute.domain.ThemeMode
 import com.northfield.aquaroute.domain.UnitSystem
@@ -50,7 +41,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.File
 import java.util.UUID
 
 enum class ActiveSheet {
@@ -61,6 +51,12 @@ enum class ActiveSheet {
     TRENDS,
     PAYWALL,
     SETTINGS,
+}
+
+enum class ExportKind {
+    PDF,
+    CSV,
+    JSON,
 }
 
 data class ConsoleEditorState(
@@ -107,6 +103,7 @@ class AquaRouteViewModel @JvmOverloads constructor(
     private val billingManager = PlayBillingManager(appContext, repository.preferences)
     private val aiService = PoolAiDiagnosticService(appContext)
     private val syncRepository = CloudSyncRepository(appContext, repository.preferences)
+    private val exportCoordinator = RouteExportCoordinator(appContext)
 
     private val editorState = MutableStateFlow(
         ConsoleEditorState(activeStopId = savedStateHandle[KEY_ACTIVE_STOP_ID]),
@@ -195,28 +192,12 @@ class AquaRouteViewModel @JvmOverloads constructor(
         }
     }
 
-    fun updateReading(transform: (WaterReading) -> WaterReading) =
-        editorState.update { it.copy(reading = transform(it.reading)) }
+    fun updateEditor(transform: (ConsoleEditorState) -> ConsoleEditorState) {
+        editorState.update(transform)
+    }
 
-    fun updateDimensions(transform: (PoolDimensions) -> PoolDimensions) =
-        editorState.update { it.copy(dimensions = transform(it.dimensions)) }
-
-    fun updateSurface(surface: PoolSurface) = editorState.update { it.copy(surface = surface) }
-
-    fun updateChecklist(transform: (ServiceChecklist) -> ServiceChecklist) =
-        editorState.update { it.copy(checklist = transform(it.checklist)) }
-
-    fun openSheet(sheet: ActiveSheet) = editorState.update { it.copy(activeSheet = sheet) }
-
-    fun closeSheet() = editorState.update { it.copy(activeSheet = null) }
-
-    fun clearSnackbar() = editorState.update { it.copy(snackbarMessage = null) }
-
-    fun updatePhotoUri(
-        isBefore: Boolean,
-        uri: String?,
-    ) = editorState.update {
-        if (isBefore) it.copy(beforePhotoUri = uri) else it.copy(afterPhotoUri = uri)
+    fun setSheet(sheet: ActiveSheet?) {
+        editorState.update { it.copy(activeSheet = sheet) }
     }
 
     fun saveStopMetadata(
@@ -236,6 +217,7 @@ class AquaRouteViewModel @JvmOverloads constructor(
         val dims = PoolDimensions(shape, lengthFt, widthFt, avgDepthFt)
         val vol = LsiEngine.calculateVolumeGallons(dims)
         val now = System.currentTimeMillis()
+        val def = WaterReading()
         val stop = existingStop?.copy(
             poolName = cleanName,
             ownerName = ownerName.trim(),
@@ -248,29 +230,7 @@ class AquaRouteViewModel @JvmOverloads constructor(
             avgDepthFt = dims.avgDepthFt,
             volumeGallons = vol,
             updatedAtEpochMs = now,
-        ) ?: buildNewStop(cleanName, ownerName, address, gateCode, dims, surface, vol, now)
-
-        viewModelScope.launch {
-            repository.saveStop(stop)
-            loadStopIntoEditor(stop)
-            repository.preferences.setActiveStopId(stop.id)
-            AquaRouteWidget.refreshAll(appContext)
-            closeSheet()
-        }
-    }
-
-    private fun buildNewStop(
-        cleanName: String,
-        ownerName: String,
-        address: String,
-        gateCode: String,
-        dims: PoolDimensions,
-        surface: PoolSurface,
-        vol: Double,
-        now: Long,
-    ): PoolStopEntity {
-        val def = WaterReading()
-        return PoolStopEntity(
+        ) ?: PoolStopEntity(
             id = "stop-${UUID.randomUUID().toString().take(8)}",
             poolName = cleanName,
             ownerName = ownerName.trim(),
@@ -303,6 +263,14 @@ class AquaRouteViewModel @JvmOverloads constructor(
             chemicalCostUsd = 0.0,
             updatedAtEpochMs = now,
         )
+
+        viewModelScope.launch {
+            repository.saveStop(stop)
+            loadStopIntoEditor(stop)
+            repository.preferences.setActiveStopId(stop.id)
+            AquaRouteWidget.refreshAll(appContext)
+            setSheet(null)
+        }
     }
 
     fun deleteActiveStop() {
@@ -311,7 +279,7 @@ class AquaRouteViewModel @JvmOverloads constructor(
             repository.deleteStop(stop.id)
             uiState.value.stops.firstOrNull { it.id != stop.id }?.let(::loadStopIntoEditor)
             AquaRouteWidget.refreshAll(appContext)
-            closeSheet()
+            setSheet(null)
         }
     }
 
@@ -370,94 +338,44 @@ class AquaRouteViewModel @JvmOverloads constructor(
 
     fun copySmsRecapAndShare(launchShare: Boolean) {
         val state = uiState.value
-        val poolName = state.activeStop?.poolName ?: appContext.getString(R.string.app_name)
-        val bandLabel = when (state.editor.lsiResult.band) {
-            LsiBand.CORROSIVE -> appContext.getString(R.string.lsi_band_corrosive)
-            LsiBand.BALANCED -> appContext.getString(R.string.lsi_band_balanced)
-            LsiBand.SCALE_FORMING -> appContext.getString(R.string.lsi_band_scale)
-        }
-        val recapText = RecapFormatter.formatSmsRecap(
-            poolName,
-            state.editor.reading,
-            state.editor.lsiResult,
-            state.editor.doses,
-            state.editor.checklist,
+        val msg = exportCoordinator.copyAndShareSmsRecap(
+            state.activeStop,
+            state.editor,
             state.preferences.unitSystem,
-            bandLabel,
+            launchShare,
         )
-        val clipboard = appContext.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-        clipboard?.setPrimaryClip(ClipData.newPlainText("AquaRoute Recap", recapText))
-        editorState.update { it.copy(snackbarMessage = appContext.getString(R.string.msg_recap_copied)) }
-
-        if (launchShare) {
-            val intent = Intent(Intent.ACTION_SEND).apply {
-                type = "text/plain"
-                putExtra(Intent.EXTRA_SUBJECT, poolName)
-                putExtra(Intent.EXTRA_TEXT, recapText)
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            }
-            val chooser = Intent.createChooser(intent, appContext.getString(R.string.btn_share_sms)).apply {
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            }
-            runCatching { appContext.startActivity(chooser) }
-        }
+        editorState.update { it.copy(snackbarMessage = msg) }
     }
 
-    fun exportAndShareDoorHangerPdf() {
+    fun exportData(kind: ExportKind) {
         val state = uiState.value
-        if (!state.preferences.isProActive) {
-            openSheet(ActiveSheet.PAYWALL)
+        if (kind == ExportKind.PDF && !state.preferences.isProActive) {
+            setSheet(ActiveSheet.PAYWALL)
             return
         }
-        val stop = state.activeStop
-        val surfaceLabel = when (state.editor.surface) {
-            PoolSurface.PLASTER -> appContext.getString(R.string.surface_plaster)
-            PoolSurface.VINYL -> appContext.getString(R.string.surface_vinyl)
-            PoolSurface.FIBERGLASS -> appContext.getString(R.string.surface_fiberglass)
-        }
-        val bandLabel = when (state.editor.lsiResult.band) {
-            LsiBand.CORROSIVE -> appContext.getString(R.string.lsi_band_corrosive)
-            LsiBand.BALANCED -> appContext.getString(R.string.lsi_band_balanced)
-            LsiBand.SCALE_FORMING -> appContext.getString(R.string.lsi_band_scale)
-        }
         viewModelScope.launch {
-            val outFile = File(appContext.filesDir, "doorhangers/aquaroute-door-hanger.pdf")
-            val input = DoorHangerPdfInput(
-                poolName = stop?.poolName ?: appContext.getString(R.string.app_name),
-                ownerName = stop?.ownerName.orEmpty(),
-                address = stop?.address.orEmpty(),
-                surfaceLabel = surfaceLabel,
-                volumeGallons = state.editor.volumeGallons,
-                reading = state.editor.reading,
-                lsiResult = state.editor.lsiResult,
-                bandLabel = bandLabel,
-                doses = state.editor.doses,
-                checklist = state.editor.checklist,
-                unitSystem = state.preferences.unitSystem,
-                beforePhotoUri = state.editor.beforePhotoUri,
-                afterPhotoUri = state.editor.afterPhotoUri,
-            )
-            val result = withContext(Dispatchers.IO) { DoorHangerPdfExporter.exportPdf(appContext, input, outFile) }
-            result.onSuccess {
-                shareFile(it, "application/pdf")
-                editorState.update { e -> e.copy(snackbarMessage = appContext.getString(R.string.msg_pdf_ready)) }
-            }.onFailure { err ->
-                editorState.update { e -> e.copy(snackbarMessage = err.message ?: "PDF export failed") }
+            when (kind) {
+                ExportKind.PDF -> exportCoordinator.exportDoorHangerPdf(
+                    state.activeStop,
+                    state.editor,
+                    state.preferences.unitSystem,
+                ).onSuccess {
+                    exportCoordinator.shareFile(it, "application/pdf")
+                    editorState.update { e -> e.copy(snackbarMessage = appContext.getString(R.string.msg_pdf_ready)) }
+                }.onFailure { err ->
+                    editorState.update { e -> e.copy(snackbarMessage = err.message ?: "PDF export failed") }
+                }
+
+                ExportKind.CSV -> repository.exportCsvFile().onSuccess {
+                    exportCoordinator.shareFile(it, "text/csv")
+                    editorState.update { e -> e.copy(snackbarMessage = appContext.getString(R.string.msg_csv_ready)) }
+                }
+
+                ExportKind.JSON -> repository.exportJsonFile().onSuccess {
+                    exportCoordinator.shareFile(it, "application/json")
+                    editorState.update { e -> e.copy(snackbarMessage = appContext.getString(R.string.msg_json_ready)) }
+                }
             }
-        }
-    }
-
-    fun exportCsvAndShare() = viewModelScope.launch {
-        repository.exportCsvFile().onSuccess {
-            shareFile(it, "text/csv")
-            editorState.update { e -> e.copy(snackbarMessage = appContext.getString(R.string.msg_csv_ready)) }
-        }
-    }
-
-    fun exportJsonAndShare() = viewModelScope.launch {
-        repository.exportJsonFile().onSuccess {
-            shareFile(it, "application/json")
-            editorState.update { e -> e.copy(snackbarMessage = appContext.getString(R.string.msg_json_ready)) }
         }
     }
 
@@ -470,14 +388,10 @@ class AquaRouteViewModel @JvmOverloads constructor(
         }
     }
 
-    fun setAiPhotoUri(uri: String?) = editorState.update { it.copy(aiPhotoUri = uri) }
-
-    fun setAiSymptomInput(text: String) = editorState.update { it.copy(aiSymptomInput = text) }
-
     fun runAiDiagnostic() {
         val state = uiState.value
         if (!state.preferences.isProActive) {
-            openSheet(ActiveSheet.PAYWALL)
+            setSheet(ActiveSheet.PAYWALL)
             return
         }
         val editor = state.editor
@@ -511,16 +425,20 @@ class AquaRouteViewModel @JvmOverloads constructor(
         }
     }
 
-    fun saveCurrentRouteTemplate(name: String) {
-        if (!uiState.value.preferences.isProActive) {
-            openSheet(ActiveSheet.PAYWALL)
-            return
+    fun manageTemplate(
+        newName: String? = null,
+        deleteId: String? = null,
+    ) {
+        if (newName != null) {
+            if (!uiState.value.preferences.isProActive) {
+                setSheet(ActiveSheet.PAYWALL)
+                return
+            }
+            viewModelScope.launch { repository.saveRouteTemplate(newName, uiState.value.stops) }
         }
-        viewModelScope.launch { repository.saveRouteTemplate(name, uiState.value.stops) }
-    }
-
-    fun deleteRouteTemplate(id: String) {
-        viewModelScope.launch { repository.deleteRouteTemplate(id) }
+        if (deleteId != null) {
+            viewModelScope.launch { repository.deleteRouteTemplate(deleteId) }
+        }
     }
 
     fun updatePrefs(
@@ -539,59 +457,58 @@ class AquaRouteViewModel @JvmOverloads constructor(
         }
     }
 
-    fun purchasePro(
+    fun handleBilling(
         activity: Activity?,
-        sku: BillingSku,
+        sku: BillingSku?,
+        restore: Boolean,
     ) {
-        if (activity == null) {
-            editorState.update { it.copy(snackbarMessage = "Unable to launch Play Billing flow") }
+        if (restore) {
+            viewModelScope.launch {
+                billingManager.refreshPurchases()
+                editorState.update {
+                    it.copy(snackbarMessage = billingManager.state.value.statusMessage ?: "Checked Play Store purchases")
+                }
+            }
             return
         }
-        billingManager.launchPurchase(activity, sku)
-    }
-
-    fun restorePurchases() = viewModelScope.launch {
-        billingManager.refreshPurchases()
-        editorState.update {
-            it.copy(snackbarMessage = billingManager.state.value.statusMessage ?: "Checked Play Store purchases")
+        if (sku != null) {
+            if (activity == null) {
+                editorState.update { it.copy(snackbarMessage = "Unable to launch Play Billing flow") }
+            } else {
+                billingManager.launchPurchase(activity, sku)
+            }
         }
     }
 
-    fun signInWithGoogle(activity: Activity?) {
-        if (activity == null) return
-        viewModelScope.launch {
-            syncRepository.signInWithGoogle(activity)
-                .onSuccess { editorState.update { e -> e.copy(snackbarMessage = "Signed in to AquaRoute Cloud Sync") } }
-                .onFailure { err -> editorState.update { e -> e.copy(snackbarMessage = err.message ?: "Sign-in unavailable") } }
-        }
-    }
-
-    fun signOutGoogle() = viewModelScope.launch { syncRepository.signOut() }
-
-    fun syncToCloudNow() {
-        if (!uiState.value.preferences.isProActive) {
-            openSheet(ActiveSheet.PAYWALL)
+    fun handleCloudSync(
+        activity: Activity?,
+        signIn: Boolean = false,
+        signOut: Boolean = false,
+        syncNow: Boolean = false,
+    ) {
+        if (signOut) {
+            viewModelScope.launch { syncRepository.signOut() }
             return
         }
-        viewModelScope.launch {
-            val payload = repository.buildBackupPayload()
-            syncRepository.syncPayloadToCloud(payload, editorState.value.aiResult)
-                .onSuccess { msg -> editorState.update { it.copy(snackbarMessage = msg) } }
-                .onFailure { err -> editorState.update { it.copy(snackbarMessage = err.message ?: "Sync failed") } }
+        if (signIn && activity != null) {
+            viewModelScope.launch {
+                syncRepository.signInWithGoogle(activity)
+                    .onSuccess { editorState.update { e -> e.copy(snackbarMessage = "Signed in to AquaRoute Cloud Sync") } }
+                    .onFailure { err -> editorState.update { e -> e.copy(snackbarMessage = err.message ?: "Sign-in unavailable") } }
+            }
+            return
         }
-    }
-
-    private fun shareFile(
-        file: File,
-        mimeType: String,
-    ) {
-        val uri = FileProvider.getUriForFile(appContext, "${appContext.packageName}.fileprovider", file)
-        val intent = Intent(Intent.ACTION_SEND).apply {
-            type = mimeType
-            putExtra(Intent.EXTRA_STREAM, uri)
-            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+        if (syncNow) {
+            if (!uiState.value.preferences.isProActive) {
+                setSheet(ActiveSheet.PAYWALL)
+                return
+            }
+            viewModelScope.launch {
+                val payload = repository.buildBackupPayload()
+                syncRepository.syncPayloadToCloud(payload, editorState.value.aiResult)
+                    .onSuccess { msg -> editorState.update { it.copy(snackbarMessage = msg) } }
+                    .onFailure { err -> editorState.update { it.copy(snackbarMessage = err.message ?: "Sync failed") } }
+            }
         }
-        val chooser = Intent.createChooser(intent, file.name).apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
-        runCatching { appContext.startActivity(chooser) }
     }
 }

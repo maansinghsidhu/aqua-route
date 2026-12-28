@@ -67,26 +67,28 @@ class AquaRouteDatabaseTest {
             updatedAtEpochMs = 1000L,
         )
         dao.upsertStop(stop)
-        dao.upsertLog(
-            WaterLogEntity(
-                id = "log-1",
-                stopId = "stop-1",
-                recordedAtEpochMs = 1000L,
-                ph = 7.5,
-                tempF = 78.0,
-                calciumHardnessPpm = 300.0,
-                totalAlkalinityPpm = 90.0,
-                cyaPpm = 40.0,
-                tdsPpm = 1000.0,
-                freeChlorinePpm = 3.0,
-                lsi = 0.0,
-                acidFlOz = 0.0,
-                bicarbOz = 0.0,
-                calciumOz = 0.0,
-                chlorineFlOz = 5.0,
-                cyaOz = 0.0,
-                estimatedCostUsd = 0.5,
-                notes = "Clean",
+        dao.upsertLogs(
+            listOf(
+                WaterLogEntity(
+                    id = "log-1",
+                    stopId = "stop-1",
+                    recordedAtEpochMs = 1000L,
+                    ph = 7.5,
+                    tempF = 78.0,
+                    calciumHardnessPpm = 300.0,
+                    totalAlkalinityPpm = 90.0,
+                    cyaPpm = 40.0,
+                    tdsPpm = 1000.0,
+                    freeChlorinePpm = 3.0,
+                    lsi = 0.0,
+                    acidFlOz = 0.0,
+                    bicarbOz = 0.0,
+                    calciumOz = 0.0,
+                    chlorineFlOz = 5.0,
+                    cyaOz = 0.0,
+                    estimatedCostUsd = 0.5,
+                    notes = "Clean",
+                ),
             ),
         )
 
