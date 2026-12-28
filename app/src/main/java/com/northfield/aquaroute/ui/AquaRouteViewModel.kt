@@ -493,8 +493,12 @@ class AquaRouteViewModel @JvmOverloads constructor(
         if (signIn && activity != null) {
             viewModelScope.launch {
                 syncRepository.signInWithGoogle(activity)
-                    .onSuccess { editorState.update { e -> e.copy(snackbarMessage = "Signed in to AquaRoute Cloud Sync") } }
-                    .onFailure { err -> editorState.update { e -> e.copy(snackbarMessage = err.message ?: "Sign-in unavailable") } }
+                    .onSuccess {
+                        editorState.update { e -> e.copy(snackbarMessage = "Signed in to AquaRoute Cloud Sync") }
+                    }
+                    .onFailure { err ->
+                        editorState.update { e -> e.copy(snackbarMessage = err.message ?: "Sign-in unavailable") }
+                    }
             }
             return
         }
