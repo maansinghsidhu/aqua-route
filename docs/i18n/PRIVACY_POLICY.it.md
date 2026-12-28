@@ -3,7 +3,7 @@
 **Data di Efficacia:** 28 dicembre 2026  
 **Sviluppatore:** Northfield Software LTD  
 **Indirizzo:** 89 Queens Head Road, Birmingham, Regno Unito  
-**Email:** maanindersinghsidhu@gmail.com  
+**Email:** support@northfieldsoftware.co.uk  
 
 ## 1. Architettura Offline-First
 AquaRoute è progettata per funzionare offline al 100%. Fermate, codici cancello, registri chimici e checklist sono memorizzati localmente sul dispositivo tramite Android Room e DataStore.
@@ -19,4 +19,4 @@ AquaRoute non richiede permessi di fotocamera, posizione o contatti. Per aggiung
 Gli abbonamenti e gli sblocchi sono gestiti in modo sicuro da Google Play Billing. Northfield Software LTD non memorizza dati di pagamento.
 
 ## 5. Esportazione Dati &amp; Contatti
-Puoi esportare i tuoi registri in formato CSV o JSON in qualsiasi momento. Per richieste sulla privacy, contatta **maanindersinghsidhu@gmail.com**.
+Puoi esportare i tuoi registri in formato CSV o JSON in qualsiasi momento. Per richieste sulla privacy, contatta **support@northfieldsoftware.co.uk**.

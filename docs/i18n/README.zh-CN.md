@@ -16,5 +16,5 @@
 
 ## 隐私 &amp; 支持
 - **开发商：** Northfield Software LTD (英国伯明翰)
-- **支持邮箱：** `maanindersinghsidhu@gmail.com`
+- **支持邮箱：** `support@northfieldsoftware.co.uk`
 - **隐私政策：** [PRIVACY_POLICY.zh-CN.md](PRIVACY_POLICY.zh-CN.md)

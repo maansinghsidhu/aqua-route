@@ -12,6 +12,14 @@ appId: com.northfield.aquaroute
     visible:
       id: "txt_paywall_title"
     timeout: 8000
+- swipe:
+    start: "10%, 82%"
+    end: "10%, 30%"
+    duration: 450
+- extendedWaitUntil:
+    visible:
+      id: "switch_qa_pro_preview"
+    timeout: 8000
 - tapOn:
     id: "switch_qa_pro_preview"
 - pressKey: back
@@ -43,6 +51,10 @@ appId: com.northfield.aquaroute
     timeout: 8000
 - tapOn:
     id: "btn_ai_analyze"
+- swipe:
+    start: "10%, 80%"
+    end: "10%, 35%"
+    duration: 450
 - extendedWaitUntil:
     visible:
       id: "card_ai_result"

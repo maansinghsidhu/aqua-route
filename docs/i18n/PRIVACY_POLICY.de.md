@@ -3,7 +3,7 @@
 **Gültig ab:** 28. Dezember 2026  
 **Entwickler:** Northfield Software LTD  
 **Adresse:** 89 Queens Head Road, Birmingham, UK  
-**E-Mail:** maanindersinghsidhu@gmail.com  
+**E-Mail:** support@northfieldsoftware.co.uk  
 
 ## 1. Offline-First-Architektur
 AquaRoute arbeitet zu 100 % offline. Poolstopps, Torcodes, Wasserwerte und Checklisten werden lokal auf Ihrem Gerät via Android Room und DataStore gespeichert. Für die Kernfunktionen ist kein Konto erforderlich.
@@ -19,4 +19,4 @@ AquaRoute benötigt keine Kamera-, Standort- oder Kontakte-Berechtigungen. Zum A
 Abonnements und Lifetime-Freischaltungen werden sicher über Google Play Billing abwickelt. Northfield Software LTD speichert keine Zahlungsdaten.
 
 ## 5. Datenexport &amp; Kontakt
-Sie können Ihre Protokolle jederzeit als CSV oder JSON exportieren oder löschen. Bei Fragen wenden Sie sich an **maanindersinghsidhu@gmail.com**.
+Sie können Ihre Protokolle jederzeit als CSV oder JSON exportieren oder löschen. Bei Fragen wenden Sie sich an **support@northfieldsoftware.co.uk**.

@@ -16,5 +16,5 @@
 
 ## Privasi & Dukungan
 - **Pengembang:** Northfield Software LTD (Birmingham, UK)
-- **Dukungan:** `maanindersinghsidhu@gmail.com`
+- **Dukungan:** `support@northfieldsoftware.co.uk`
 - **Kebijakan Privasi:** [PRIVACY_POLICY.id.md](PRIVACY_POLICY.id.md)

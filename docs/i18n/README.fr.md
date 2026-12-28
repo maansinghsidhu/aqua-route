@@ -16,5 +16,5 @@
 
 ## Confidentialité & Support
 - **Développeur :** Northfield Software LTD (Birmingham, Royaume-Uni)
-- **Support :** `maanindersinghsidhu@gmail.com`
+- **Support :** `support@northfieldsoftware.co.uk`
 - **Politique de Confidentialité :** [PRIVACY_POLICY.fr.md](PRIVACY_POLICY.fr.md)

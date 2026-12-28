@@ -16,5 +16,5 @@
 
 ## الخصوصية والدعم
 - **المطور:** Northfield Software LTD (برمنغهام، المملكة المتحدة)
-- **الدعم:** `maanindersinghsidhu@gmail.com`
+- **الدعم:** `support@northfieldsoftware.co.uk`
 - **سياسة الخصوصية:** [PRIVACY_POLICY.ar.md](PRIVACY_POLICY.ar.md)

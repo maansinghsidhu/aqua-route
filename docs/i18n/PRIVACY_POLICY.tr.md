@@ -3,7 +3,7 @@
 **Yürürlük Tarihi:** 28 Aralık 2026  
 **Geliştirici:** Northfield Software LTD  
 **Adres:** 89 Queens Head Road, Birmingham, UK  
-**E-posta:** maanindersinghsidhu@gmail.com  
+**E-posta:** support@northfieldsoftware.co.uk  
 
 ## 1. Çevrimdışı Öncelikli Mimari
 AquaRoute %100 çevrimdışı çalışacak şekilde tasarlanmıştır. Havuz durakları, kapı kodları, su kimyası kayıtları ve servis kontrol listeleri cihazınızda yerel olarak Android Room ve DataStore kullanılarak saklanır.
@@ -19,4 +19,4 @@ AquaRoute kamera, konum veya rehber izinleri talep etmez. Kapı askısı PDF'ler
 Uygulama içi abonelikler ve ömür boyu kilit açma işlemleri Google Play Billing tarafından güvenli bir şekilde işlenir. Northfield Software LTD ödeme kartı bilgilerini toplamaz veya saklamaz.
 
 ## 5. Veri Dışa Aktarma &amp; İletişim
-Rotanızı ve kimya kayıtlarınızı istediğiniz zaman CSV veya JSON olarak dışa aktarabilir ya da silebilirsiniz. Gizlilik sorularınız için **maanindersinghsidhu@gmail.com** adresine e-posta gönderin.
+Rotanızı ve kimya kayıtlarınızı istediğiniz zaman CSV veya JSON olarak dışa aktarabilir ya da silebilirsiniz. Gizlilik sorularınız için **support@northfieldsoftware.co.uk** adresine e-posta gönderin.
