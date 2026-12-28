@@ -13,9 +13,6 @@ interface AquaRouteDao {
     @Query("SELECT * FROM pool_stops ORDER BY sortOrder ASC, poolName ASC")
     suspend fun getAllStops(): List<PoolStopEntity>
 
-    @Query("SELECT COUNT(*) FROM pool_stops")
-    suspend fun countStops(): Int
-
     @Query("SELECT * FROM pool_stops WHERE id = :id LIMIT 1")
     suspend fun getStopById(id: String): PoolStopEntity?
 

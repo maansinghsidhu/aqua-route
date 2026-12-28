@@ -40,7 +40,7 @@ class AquaRouteRepository(
     val templatesFlow: Flow<List<RouteTemplateEntity>> = dao.observeTemplates()
 
     suspend fun ensureSeededIfEmpty() = withContext(Dispatchers.IO) {
-        if (dao.countStops() > 0) return@withContext
+        if (dao.getAllStops().isNotEmpty()) return@withContext
         val now = System.currentTimeMillis()
         dao.upsertStops(buildSeedStops(now))
         dao.upsertLogs(buildSeedLogs(now))
