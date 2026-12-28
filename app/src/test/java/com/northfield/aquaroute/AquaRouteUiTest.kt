@@ -10,6 +10,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.northfield.aquaroute.data.local.PoolStopEntity
 import com.northfield.aquaroute.domain.LsiEngine
@@ -21,6 +22,7 @@ import com.northfield.aquaroute.domain.ThemeMode
 import com.northfield.aquaroute.domain.UnitSystem
 import com.northfield.aquaroute.domain.WaterReading
 import com.northfield.aquaroute.ui.components.LsiBalanceArcCanvas
+import com.northfield.aquaroute.ui.components.LsiConsoleCallbacks
 import com.northfield.aquaroute.ui.components.LsiConsoleDeck
 import com.northfield.aquaroute.ui.components.RouteStopCarousel
 import com.northfield.aquaroute.ui.theme.AquaRouteTheme
@@ -63,13 +65,15 @@ class AquaRouteUiTest {
                         ),
                         checklist = checklist,
                         unitSystem = UnitSystem.IMPERIAL,
-                        onUpdateReading = { fn -> reading = fn(reading) },
-                        onUpdateDimensions = { fn -> dimensions = fn(dimensions) },
-                        onUpdateSurface = { next -> surface = next },
-                        onUpdateChecklist = { fn -> checklist = fn(checklist) },
-                        onSaveAndLogStop = { savedCalled = true },
-                        onSmsRecap = {},
-                        onOpenDoorHanger = {},
+                        callbacks = LsiConsoleCallbacks(
+                            onUpdateReading = { fn -> reading = fn(reading) },
+                            onUpdateDimensions = { fn -> dimensions = fn(dimensions) },
+                            onUpdateSurface = { next -> surface = next },
+                            onUpdateChecklist = { fn -> checklist = fn(checklist) },
+                            onSaveAndLogStop = { savedCalled = true },
+                            onSmsRecap = {},
+                            onOpenDoorHanger = {},
+                        ),
                     )
                 }
             }
@@ -77,13 +81,16 @@ class AquaRouteUiTest {
 
         composeRule.onNodeWithTag("txt_lsi_value").assertIsDisplayed()
         composeRule.onNodeWithTag("txt_lsi_band").assertIsDisplayed()
-        composeRule.onNodeWithTag("btn_ph_plus").performClick()
+        composeRule.onNodeWithTag("btn_ph_plus").performScrollTo().performClick()
+        composeRule.waitForIdle()
         assertTrue(reading.ph > 7.5)
 
-        composeRule.onNodeWithTag("btn_psi_plus").performClick()
+        composeRule.onNodeWithTag("btn_psi_plus").performScrollTo().performClick()
+        composeRule.waitForIdle()
         assertTrue(checklist.filterPsi == 19)
 
-        composeRule.onNodeWithTag("btn_save_log_stop").performClick()
+        composeRule.onNodeWithTag("btn_save_log_stop").performScrollTo().performClick()
+        composeRule.waitForIdle()
         assertTrue(savedCalled)
     }
 

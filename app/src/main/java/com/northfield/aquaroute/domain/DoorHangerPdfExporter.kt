@@ -63,25 +63,6 @@ object DoorHangerPdfExporter {
         canvas: Canvas,
         input: DoorHangerPdfInput,
     ) {
-        val bgPaint = Paint().apply { color = Color.parseColor("#F2FBF9") }
-        canvas.drawRect(0f, 0f, PAGE_WIDTH.toFloat(), PAGE_HEIGHT.toFloat(), bgPaint)
-
-        val headerPaint = Paint().apply { color = Color.parseColor("#00695C") }
-        canvas.drawRect(0f, 0f, PAGE_WIDTH.toFloat(), 96f, headerPaint)
-
-        val titlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.WHITE
-            textSize = 24f
-            typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-        }
-        val subtitlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#B2EFE5")
-            textSize = 12f
-        }
-        val dateStr = SimpleDateFormat("EEE, MMM d, yyyy • HH:mm", Locale.US).format(Date())
-        canvas.drawText("AquaRoute Pool Service Report", 32f, 44f, titlePaint)
-        canvas.drawText("${input.poolName} • $dateStr", 32f, 70f, subtitlePaint)
-
         val sectionPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.parseColor("#0B2524")
             textSize = 14f
@@ -96,9 +77,49 @@ object DoorHangerPdfExporter {
             textSize = 12f
             typeface = Typeface.MONOSPACE
         }
-
-        // Pool info card
         val cardPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE }
+
+        drawHeaderAndPoolCard(canvas, input, cardPaint, sectionPaint, bodyPaint)
+        canvas.drawRoundRect(RectF(28f, 198f, 584f, 338f), 14f, 14f, cardPaint)
+        drawMiniLsiGauge(canvas, input.lsiResult, input.bandLabel)
+        drawChemistryAndDoseCards(canvas, input, cardPaint, sectionPaint, bodyPaint, monoPaint)
+        drawChecklistAndPhotos(context, canvas, input, cardPaint, sectionPaint, bodyPaint, monoPaint)
+    }
+
+    private fun drawHeaderAndPoolCard(
+        canvas: Canvas,
+        input: DoorHangerPdfInput,
+        cardPaint: Paint,
+        sectionPaint: Paint,
+        bodyPaint: Paint,
+    ) {
+        canvas.drawRect(
+            0f,
+            0f,
+            PAGE_WIDTH.toFloat(),
+            PAGE_HEIGHT.toFloat(),
+            Paint().apply { color = Color.parseColor("#F2FBF9") },
+        )
+        canvas.drawRect(
+            0f,
+            0f,
+            PAGE_WIDTH.toFloat(),
+            96f,
+            Paint().apply { color = Color.parseColor("#00695C") },
+        )
+        val titlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.WHITE
+            textSize = 24f
+            typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+        }
+        val subtitlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.parseColor("#B2EFE5")
+            textSize = 12f
+        }
+        val dateStr = SimpleDateFormat("EEE, MMM d, yyyy • HH:mm", Locale.US).format(Date())
+        canvas.drawText("AquaRoute Pool Service Report", 32f, 44f, titlePaint)
+        canvas.drawText("${input.poolName} • $dateStr", 32f, 70f, subtitlePaint)
+
         canvas.drawRoundRect(RectF(28f, 114f, 584f, 184f), 14f, 14f, cardPaint)
         canvas.drawText(input.poolName, 44f, 138f, sectionPaint)
         val volText = if (input.unitSystem == UnitSystem.METRIC) {
@@ -115,12 +136,16 @@ object DoorHangerPdfExporter {
         if (input.address.isNotBlank()) {
             canvas.drawText(input.address, 44f, 174f, bodyPaint)
         }
+    }
 
-        // Semicircular LSI Gauge Card
-        canvas.drawRoundRect(RectF(28f, 198f, 584f, 338f), 14f, 14f, cardPaint)
-        drawMiniLsiGauge(canvas, input.lsiResult, input.bandLabel)
-
-        // Chemistry table card
+    private fun drawChemistryAndDoseCards(
+        canvas: Canvas,
+        input: DoorHangerPdfInput,
+        cardPaint: Paint,
+        sectionPaint: Paint,
+        bodyPaint: Paint,
+        monoPaint: Paint,
+    ) {
         canvas.drawRoundRect(RectF(28f, 352f, 300f, 514f), 14f, 14f, cardPaint)
         canvas.drawText("Water Chemistry", 44f, 378f, sectionPaint)
         val tempLabel = if (input.unitSystem == UnitSystem.METRIC) {
@@ -143,34 +168,47 @@ object DoorHangerPdfExporter {
             canvas.drawText(line, 44f, 408f + idx * 24f, monoPaint)
         }
 
-        // Doses card
         canvas.drawRoundRect(RectF(312f, 352f, 584f, 514f), 14f, 14f, cardPaint)
         canvas.drawText("Chemicals Added", 328f, 378f, sectionPaint)
-        val doseLines = buildList {
-            if (input.doses.liquidChlorineFlOz > 0.0) {
-                add("Chlorine 12.5%: ${RecapFormatter.formatLiquid(input.doses.liquidChlorineFlOz, input.unitSystem)}")
-            }
-            if (input.doses.muriaticAcidFlOz > 0.0) {
-                add("Muriatic Acid: ${RecapFormatter.formatLiquid(input.doses.muriaticAcidFlOz, input.unitSystem)}")
-            }
-            if (input.doses.sodiumBicarbOz > 0.0) {
-                add("Sodium Bicarb: ${RecapFormatter.formatDry(input.doses.sodiumBicarbOz, input.unitSystem)}")
-            }
-            if (input.doses.calciumChlorideOz > 0.0) {
-                add("Calcium Chloride: ${RecapFormatter.formatDry(input.doses.calciumChlorideOz, input.unitSystem)}")
-            }
-            if (input.doses.cyaStabilizerOz > 0.0) {
-                add("CYA Stabilizer: ${RecapFormatter.formatDry(input.doses.cyaStabilizerOz, input.unitSystem)}")
-            }
-            if (isEmpty()) {
-                add("No adjustments needed today")
-            }
-        }
+        val doseLines = buildDoseLines(input.doses, input.unitSystem)
         doseLines.take(5).forEachIndexed { idx, line ->
             canvas.drawText("• $line", 328f, 408f + idx * 20f, bodyPaint)
         }
+    }
 
-        // Service Checklist
+    private fun buildDoseLines(
+        doses: ChemicalDoses,
+        unitSystem: UnitSystem,
+    ): List<String> = buildList {
+        if (doses.liquidChlorineFlOz > 0.0) {
+            add("Chlorine 12.5%: ${RecapFormatter.formatLiquid(doses.liquidChlorineFlOz, unitSystem)}")
+        }
+        if (doses.muriaticAcidFlOz > 0.0) {
+            add("Muriatic Acid: ${RecapFormatter.formatLiquid(doses.muriaticAcidFlOz, unitSystem)}")
+        }
+        if (doses.sodiumBicarbOz > 0.0) {
+            add("Sodium Bicarb: ${RecapFormatter.formatDry(doses.sodiumBicarbOz, unitSystem)}")
+        }
+        if (doses.calciumChlorideOz > 0.0) {
+            add("Calcium Chloride: ${RecapFormatter.formatDry(doses.calciumChlorideOz, unitSystem)}")
+        }
+        if (doses.cyaStabilizerOz > 0.0) {
+            add("CYA Stabilizer: ${RecapFormatter.formatDry(doses.cyaStabilizerOz, unitSystem)}")
+        }
+        if (isEmpty()) {
+            add("No adjustments needed today")
+        }
+    }
+
+    private fun drawChecklistAndPhotos(
+        context: Context,
+        canvas: Canvas,
+        input: DoorHangerPdfInput,
+        cardPaint: Paint,
+        sectionPaint: Paint,
+        bodyPaint: Paint,
+        monoPaint: Paint,
+    ) {
         canvas.drawRoundRect(RectF(28f, 528f, 584f, 622f), 14f, 14f, cardPaint)
         canvas.drawText("Service Checklist", 44f, 554f, sectionPaint)
         val checkStr = buildString {
@@ -184,7 +222,6 @@ object DoorHangerPdfExporter {
             canvas.drawText("Tech Notes: ${input.checklist.serviceNotes.take(86)}", 44f, 602f, bodyPaint)
         }
 
-        // Optional Before / After photos
         val beforeBmp = input.beforePhotoUri?.let { loadScaledBitmap(context, it) }
         val afterBmp = input.afterPhotoUri?.let { loadScaledBitmap(context, it) }
         if (beforeBmp != null || afterBmp != null) {
@@ -198,13 +235,7 @@ object DoorHangerPdfExporter {
                 it.recycle()
             }
         }
-
-        canvas.drawText(
-            "Generated offline by AquaRoute • Northfield Software LTD",
-            32f,
-            776f,
-            bodyPaint,
-        )
+        canvas.drawText("Generated offline by AquaRoute • Northfield Software LTD", 32f, 776f, bodyPaint)
     }
 
     private fun drawMiniLsiGauge(

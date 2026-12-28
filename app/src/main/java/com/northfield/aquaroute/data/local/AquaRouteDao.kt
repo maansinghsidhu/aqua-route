@@ -28,9 +28,6 @@ interface AquaRouteDao {
     @Query("DELETE FROM pool_stops WHERE id = :id")
     suspend fun deleteStopById(id: String)
 
-    @Query("SELECT * FROM water_logs WHERE stopId = :stopId ORDER BY recordedAtEpochMs DESC LIMIT 200")
-    fun observeLogsForStop(stopId: String): Flow<List<WaterLogEntity>>
-
     @Query("SELECT * FROM water_logs ORDER BY recordedAtEpochMs DESC LIMIT 500")
     fun observeAllLogs(): Flow<List<WaterLogEntity>>
 
@@ -51,9 +48,6 @@ interface AquaRouteDao {
 
     @Upsert
     suspend fun upsertTemplate(template: RouteTemplateEntity)
-
-    @Upsert
-    suspend fun upsertTemplates(templates: List<RouteTemplateEntity>)
 
     @Query("DELETE FROM route_templates WHERE id = :id")
     suspend fun deleteTemplateById(id: String)

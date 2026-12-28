@@ -42,117 +42,121 @@ class AquaRouteRepository(
     suspend fun ensureSeededIfEmpty() = withContext(Dispatchers.IO) {
         if (dao.countStops() > 0) return@withContext
         val now = System.currentTimeMillis()
-        val seedStops = listOf(
-            PoolStopEntity(
-                id = "stop-oakridge",
-                poolName = "Oakridge Lap Pool",
-                ownerName = "Elena Vance",
-                address = "418 Oakridge Terrace",
-                gateCode = "4812#",
-                shape = PoolShape.RECTANGULAR.name,
-                surface = PoolSurface.PLASTER.name,
-                lengthFt = 36.0,
-                widthFt = 16.0,
-                avgDepthFt = 5.0,
-                volumeGallons = LsiEngine.calculateVolumeGallons(
-                    PoolDimensions(PoolShape.RECTANGULAR, 36.0, 16.0, 5.0),
-                ),
-                sortOrder = 0,
-                isCompletedToday = false,
-                lastCompletedEpochMs = 0L,
-                filterPsi = 18,
-                skimmerEmptied = true,
-                wallsBrushed = true,
-                vacuumed = false,
-                serviceNotes = "Check heater bypass valve on next visit.",
-                beforePhotoUri = null,
-                afterPhotoUri = null,
-                lastLsi = -0.04,
-                lastPh = 7.5,
-                lastTempF = 79.0,
-                lastCalciumPpm = 310.0,
-                lastAlkalinityPpm = 90.0,
-                lastCyaPpm = 40.0,
-                lastTdsPpm = 950.0,
-                lastFreeChlorinePpm = 3.2,
-                chemicalCostUsd = 3.45,
-                updatedAtEpochMs = now,
-            ),
-            PoolStopEntity(
-                id = "stop-vega",
-                poolName = "Vega Saltwater Kidney",
-                ownerName = "Marcus Vega",
-                address = "1120 Arroyo Way",
-                gateCode = "1905*",
-                shape = PoolShape.KIDNEY.name,
-                surface = PoolSurface.PLASTER.name,
-                lengthFt = 30.0,
-                widthFt = 15.0,
-                avgDepthFt = 4.8,
-                volumeGallons = LsiEngine.calculateVolumeGallons(
-                    PoolDimensions(PoolShape.KIDNEY, 30.0, 15.0, 4.8),
-                ),
-                sortOrder = 1,
-                isCompletedToday = false,
-                lastCompletedEpochMs = 0L,
-                filterPsi = 21,
-                skimmerEmptied = true,
-                wallsBrushed = false,
-                vacuumed = false,
-                serviceNotes = "Salt cell at 60%; watch pH drift.",
-                beforePhotoUri = null,
-                afterPhotoUri = null,
-                lastLsi = 0.24,
-                lastPh = 7.8,
-                lastTempF = 84.0,
-                lastCalciumPpm = 350.0,
-                lastAlkalinityPpm = 105.0,
-                lastCyaPpm = 60.0,
-                lastTdsPpm = 3400.0,
-                lastFreeChlorinePpm = 2.6,
-                chemicalCostUsd = 4.80,
-                updatedAtEpochMs = now,
-            ),
-            PoolStopEntity(
-                id = "stop-canyon",
-                poolName = "Canyon Crest Fiberglass",
-                ownerName = "Priya Nair",
-                address = "890 Rimrock Rd",
-                gateCode = "7730#",
-                shape = PoolShape.OVAL.name,
-                surface = PoolSurface.FIBERGLASS.name,
-                lengthFt = 26.0,
-                widthFt = 14.0,
-                avgDepthFt = 4.5,
-                volumeGallons = LsiEngine.calculateVolumeGallons(
-                    PoolDimensions(PoolShape.OVAL, 26.0, 14.0, 4.5),
-                ),
-                sortOrder = 2,
-                isCompletedToday = true,
-                lastCompletedEpochMs = now - 3_600_000L,
-                filterPsi = 15,
-                skimmerEmptied = true,
-                wallsBrushed = true,
-                vacuumed = true,
-                serviceNotes = "Water crystal clear.",
-                beforePhotoUri = null,
-                afterPhotoUri = null,
-                lastLsi = -0.12,
-                lastPh = 7.4,
-                lastTempF = 76.0,
-                lastCalciumPpm = 240.0,
-                lastAlkalinityPpm = 90.0,
-                lastCyaPpm = 45.0,
-                lastTdsPpm = 850.0,
-                lastFreeChlorinePpm = 3.5,
-                chemicalCostUsd = 2.15,
-                updatedAtEpochMs = now - 3_600_000L,
-            ),
-        )
-        dao.upsertStops(seedStops)
+        dao.upsertStops(buildSeedStops(now))
+        dao.upsertLogs(buildSeedLogs(now))
+    }
 
+    private fun buildSeedStops(now: Long): List<PoolStopEntity> = listOf(
+        PoolStopEntity(
+            id = "stop-oakridge",
+            poolName = "Oakridge Lap Pool",
+            ownerName = "Elena Vance",
+            address = "418 Oakridge Terrace",
+            gateCode = "4812#",
+            shape = PoolShape.RECTANGULAR.name,
+            surface = PoolSurface.PLASTER.name,
+            lengthFt = 36.0,
+            widthFt = 16.0,
+            avgDepthFt = 5.0,
+            volumeGallons = LsiEngine.calculateVolumeGallons(
+                PoolDimensions(PoolShape.RECTANGULAR, 36.0, 16.0, 5.0),
+            ),
+            sortOrder = 0,
+            isCompletedToday = false,
+            lastCompletedEpochMs = 0L,
+            filterPsi = 18,
+            skimmerEmptied = true,
+            wallsBrushed = true,
+            vacuumed = false,
+            serviceNotes = "Check heater bypass valve on next visit.",
+            beforePhotoUri = null,
+            afterPhotoUri = null,
+            lastLsi = -0.04,
+            lastPh = 7.5,
+            lastTempF = 79.0,
+            lastCalciumPpm = 310.0,
+            lastAlkalinityPpm = 90.0,
+            lastCyaPpm = 40.0,
+            lastTdsPpm = 950.0,
+            lastFreeChlorinePpm = 3.2,
+            chemicalCostUsd = 3.45,
+            updatedAtEpochMs = now,
+        ),
+        PoolStopEntity(
+            id = "stop-vega",
+            poolName = "Vega Saltwater Kidney",
+            ownerName = "Marcus Vega",
+            address = "1120 Arroyo Way",
+            gateCode = "1905*",
+            shape = PoolShape.KIDNEY.name,
+            surface = PoolSurface.PLASTER.name,
+            lengthFt = 30.0,
+            widthFt = 15.0,
+            avgDepthFt = 4.8,
+            volumeGallons = LsiEngine.calculateVolumeGallons(
+                PoolDimensions(PoolShape.KIDNEY, 30.0, 15.0, 4.8),
+            ),
+            sortOrder = 1,
+            isCompletedToday = false,
+            lastCompletedEpochMs = 0L,
+            filterPsi = 21,
+            skimmerEmptied = true,
+            wallsBrushed = false,
+            vacuumed = false,
+            serviceNotes = "Salt cell at 60%; watch pH drift.",
+            beforePhotoUri = null,
+            afterPhotoUri = null,
+            lastLsi = 0.24,
+            lastPh = 7.8,
+            lastTempF = 84.0,
+            lastCalciumPpm = 350.0,
+            lastAlkalinityPpm = 105.0,
+            lastCyaPpm = 60.0,
+            lastTdsPpm = 3400.0,
+            lastFreeChlorinePpm = 2.6,
+            chemicalCostUsd = 4.80,
+            updatedAtEpochMs = now,
+        ),
+        PoolStopEntity(
+            id = "stop-canyon",
+            poolName = "Canyon Crest Fiberglass",
+            ownerName = "Priya Nair",
+            address = "890 Rimrock Rd",
+            gateCode = "7730#",
+            shape = PoolShape.OVAL.name,
+            surface = PoolSurface.FIBERGLASS.name,
+            lengthFt = 26.0,
+            widthFt = 14.0,
+            avgDepthFt = 4.5,
+            volumeGallons = LsiEngine.calculateVolumeGallons(
+                PoolDimensions(PoolShape.OVAL, 26.0, 14.0, 4.5),
+            ),
+            sortOrder = 2,
+            isCompletedToday = true,
+            lastCompletedEpochMs = now - 3_600_000L,
+            filterPsi = 15,
+            skimmerEmptied = true,
+            wallsBrushed = true,
+            vacuumed = true,
+            serviceNotes = "Water crystal clear.",
+            beforePhotoUri = null,
+            afterPhotoUri = null,
+            lastLsi = -0.12,
+            lastPh = 7.4,
+            lastTempF = 76.0,
+            lastCalciumPpm = 240.0,
+            lastAlkalinityPpm = 90.0,
+            lastCyaPpm = 45.0,
+            lastTdsPpm = 850.0,
+            lastFreeChlorinePpm = 3.5,
+            chemicalCostUsd = 2.15,
+            updatedAtEpochMs = now - 3_600_000L,
+        ),
+    )
+
+    private fun buildSeedLogs(now: Long): List<WaterLogEntity> {
         val dayMs = 86_400_000L
-        val seedLogs = listOf(
+        return listOf(
             WaterLogEntity(
                 id = "log-seed-1",
                 stopId = "stop-oakridge",
@@ -214,7 +218,6 @@ class AquaRouteRepository(
                 notes = "Stable mineral balance",
             ),
         )
-        dao.upsertLogs(seedLogs)
     }
 
     suspend fun saveStop(stop: PoolStopEntity) = withContext(Dispatchers.IO) {
@@ -401,8 +404,7 @@ class AquaRouteRepository(
     suspend fun importJsonUri(uri: Uri): Result<Int> = withContext(Dispatchers.IO) {
         runCatching {
             val bytes = context.contentResolver.openInputStream(uri)?.use { stream ->
-                val raw = stream.readBytes()
-                raw
+                stream.readBytes()
             } ?: error("Unable to open selected file")
             val jsonText = CsvSanitizer.validateImportPayload(bytes).getOrThrow()
             val payload = json.decodeFromString<AquaRouteBackupPayload>(jsonText)
@@ -414,7 +416,7 @@ class AquaRouteRepository(
             val boundedTemplates = payload.templates.take(CsvSanitizer.MAX_IMPORT_ITEMS)
             dao.upsertStops(boundedStops)
             dao.upsertLogs(boundedLogs)
-            dao.upsertTemplates(boundedTemplates)
+            boundedTemplates.forEach { dao.upsertTemplate(it) }
             boundedStops.size
         }
     }

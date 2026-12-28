@@ -77,11 +77,11 @@ fun AiDiagnosticsSheet(
     onApplyReadings: () -> Unit,
     onOpenPaywall: () -> Unit,
 ) {
-    val picker = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.PickVisualMedia(),
-    ) { uri -> uri?.let { onPickPhoto(it.toString()) } }
-
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        uri?.let { onPickPhoto(it.toString()) }
+    }
     val editor = state.editor
+
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
             modifier = Modifier
@@ -93,24 +93,15 @@ fun AiDiagnosticsSheet(
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(
-                text = stringResource(R.string.ai_sheet_title),
-                style = MaterialTheme.typography.headlineSmall,
-            )
+            Text(text = stringResource(R.string.ai_sheet_title), style = MaterialTheme.typography.headlineSmall)
             Text(
                 text = stringResource(R.string.ai_sheet_subtitle),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-
             OutlinedButton(
-                onClick = {
-                    picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .testTag("btn_ai_pick_photo"),
+                onClick = { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_ai_pick_photo"),
             ) {
                 Icon(Icons.Rounded.PhotoLibrary, contentDescription = null)
                 Spacer(modifier = Modifier.width(8.dp))
@@ -122,17 +113,13 @@ fun AiDiagnosticsSheet(
                     },
                 )
             }
-
             OutlinedTextField(
                 value = editor.aiSymptomInput,
                 onValueChange = onSymptomChange,
                 label = { Text(stringResource(R.string.ai_symptom_hint)) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("input_ai_symptom"),
+                modifier = Modifier.fillMaxWidth().testTag("input_ai_symptom"),
                 maxLines = 3,
             )
-
             if (!state.preferences.isProActive) {
                 Text(
                     text = stringResource(R.string.ai_pro_required),
@@ -140,14 +127,10 @@ fun AiDiagnosticsSheet(
                     color = MaterialTheme.colorScheme.primary,
                 )
             }
-
             Button(
                 onClick = if (state.preferences.isProActive) onAnalyze else onOpenPaywall,
                 enabled = !editor.aiLoading,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 52.dp)
-                    .testTag("btn_ai_analyze"),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("btn_ai_analyze"),
             ) {
                 if (editor.aiLoading) {
                     CircularProgressIndicator(strokeWidth = 2.dp)
@@ -157,19 +140,13 @@ fun AiDiagnosticsSheet(
                     Text(stringResource(R.string.ai_btn_analyze))
                 }
             }
-
             editor.aiResult?.let { res ->
                 Surface(
                     shape = MaterialTheme.shapes.large,
                     color = MaterialTheme.colorScheme.surfaceContainerLow,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("card_ai_result"),
+                    modifier = Modifier.fillMaxWidth().testTag("card_ai_result"),
                 ) {
-                    Column(
-                        modifier = Modifier.padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
+                    Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
@@ -180,42 +157,24 @@ fun AiDiagnosticsSheet(
                                 style = MaterialTheme.typography.titleMedium,
                                 modifier = Modifier.weight(1f),
                             )
-                            Surface(
-                                shape = MaterialTheme.shapes.small,
-                                color = MaterialTheme.colorScheme.secondaryContainer,
-                            ) {
+                            Surface(shape = MaterialTheme.shapes.small, color = MaterialTheme.colorScheme.secondaryContainer) {
                                 Text(
-                                    text = if (res.isOfflineFallback) {
-                                        stringResource(R.string.ai_offline_badge)
-                                    } else {
-                                        stringResource(R.string.ai_live_badge)
-                                    },
+                                    text = stringResource(
+                                        if (res.isOfflineFallback) R.string.ai_offline_badge else R.string.ai_live_badge,
+                                    ),
                                     style = MaterialTheme.typography.labelSmall,
                                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                                 )
                             }
                         }
-
-                        res.remediationSteps.forEach { step ->
-                            Text(
-                                text = step,
-                                style = MaterialTheme.typography.bodyMedium,
-                            )
-                        }
-
+                        res.remediationSteps.forEach { Text(text = it, style = MaterialTheme.typography.bodyMedium) }
                         OutlinedButton(
                             onClick = onApplyReadings,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .heightIn(min = 48.dp)
-                                .testTag("btn_ai_apply_readings"),
-                        ) {
-                            Text(stringResource(R.string.ai_btn_apply_readings))
-                        }
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_ai_apply_readings"),
+                        ) { Text(stringResource(R.string.ai_btn_apply_readings)) }
                     }
                 }
             }
-
             Spacer(modifier = Modifier.height(12.dp))
         }
     }
@@ -231,9 +190,7 @@ fun TrendsSheet(
     onOpenPaywall: () -> Unit,
 ) {
     var templateName by remember { mutableStateOf("") }
-    val stopLogs = state.activeStop?.let { stop ->
-        state.logs.filter { it.stopId == stop.id }
-    } ?: state.logs
+    val stopLogs = state.activeStop?.let { stop -> state.logs.filter { it.stopId == stop.id } } ?: state.logs
     val avgCost = if (stopLogs.isEmpty()) 0.0 else stopLogs.map { it.estimatedCostUsd }.average()
 
     ModalBottomSheet(onDismissRequest = onDismiss) {
@@ -247,16 +204,12 @@ fun TrendsSheet(
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(
-                text = stringResource(R.string.trends_title),
-                style = MaterialTheme.typography.headlineSmall,
-            )
+            Text(text = stringResource(R.string.trends_title), style = MaterialTheme.typography.headlineSmall)
             Text(
                 text = stringResource(R.string.trends_subtitle),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-
             if (!state.preferences.isProActive) {
                 Text(
                     text = stringResource(R.string.trends_pro_required),
@@ -265,28 +218,13 @@ fun TrendsSheet(
                 )
                 Button(
                     onClick = onOpenPaywall,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_trends_unlock_pro"),
-                ) {
-                    Text(stringResource(R.string.paywall_title))
-                }
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_trends_unlock_pro"),
+                ) { Text(stringResource(R.string.paywall_title)) }
             } else {
-                LsiTrendChartCanvas(
-                    logs = stopLogs,
-                    themeMode = state.preferences.themeMode,
-                )
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
+                LsiTrendChartCanvas(logs = stopLogs, themeMode = state.preferences.themeMode)
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     Text(
-                        text = stringResource(
-                            R.string.trends_avg_cost_format,
-                            String.format(Locale.US, "%.2f", avgCost),
-                        ),
+                        text = stringResource(R.string.trends_avg_cost_format, String.format(Locale.US, "%.2f", avgCost)),
                         style = MaterialTheme.typography.labelLarge,
                     )
                     Text(
@@ -294,7 +232,6 @@ fun TrendsSheet(
                         style = MaterialTheme.typography.labelMedium,
                     )
                 }
-
                 OutlinedTextField(
                     value = templateName,
                     onValueChange = { templateName = it },
@@ -307,13 +244,8 @@ fun TrendsSheet(
                         onSaveTemplate(templateName)
                         templateName = ""
                     },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 48.dp),
-                ) {
-                    Text(stringResource(R.string.trends_save_template))
-                }
-
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                ) { Text(stringResource(R.string.trends_save_template)) }
                 if (state.templates.isEmpty()) {
                     Text(
                         text = stringResource(R.string.trends_no_templates),
@@ -327,10 +259,7 @@ fun TrendsSheet(
                             color = MaterialTheme.colorScheme.surfaceContainerLow,
                             modifier = Modifier.fillMaxWidth(),
                         ) {
-                            Row(
-                                modifier = Modifier.padding(12.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
+                            Row(modifier = Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(tmpl.name, style = MaterialTheme.typography.titleSmall)
                                     Text(
@@ -342,9 +271,7 @@ fun TrendsSheet(
                                 IconButton(
                                     onClick = { onDeleteTemplate(tmpl.id) },
                                     modifier = Modifier.heightIn(min = 48.dp),
-                                ) {
-                                    Icon(Icons.Rounded.Delete, contentDescription = null)
-                                }
+                                ) { Icon(Icons.Rounded.Delete, contentDescription = null) }
                             }
                         }
                     }
@@ -388,7 +315,6 @@ fun PaywallSheet(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-
             listOf(
                 R.string.paywall_feature_1,
                 R.string.paywall_feature_2,
@@ -396,16 +322,11 @@ fun PaywallSheet(
                 R.string.paywall_feature_4,
             ).forEach { resId ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        imageVector = Icons.Rounded.CheckCircle,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                    )
+                    Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(stringResource(resId), style = MaterialTheme.typography.bodyMedium)
                 }
             }
-
             PlanOptionCard(
                 title = stringResource(R.string.paywall_yearly),
                 price = prices[BillingSku.YEARLY.productId] ?: BillingSku.YEARLY.fallbackPriceLabel,
@@ -430,39 +351,21 @@ fun PaywallSheet(
                 tag = "btn_buy_lifetime",
                 onClick = { onPurchase(activity, BillingSku.LIFETIME) },
             )
-
-            state.billing.statusMessage?.let { msg ->
-                Text(
-                    text = msg,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.secondary,
-                )
+            state.billing.statusMessage?.let {
+                Text(text = it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary)
             }
-
             TextButton(
                 onClick = onRestore,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .testTag("btn_restore_purchases"),
-            ) {
-                Text(stringResource(R.string.paywall_restore))
-            }
-
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_restore_purchases"),
+            ) { Text(stringResource(R.string.paywall_restore)) }
             Surface(
                 shape = MaterialTheme.shapes.medium,
                 color = MaterialTheme.colorScheme.surfaceContainerLow,
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Row(
-                    modifier = Modifier.padding(14.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
+                Row(modifier = Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = stringResource(R.string.paywall_qa_preview),
-                            style = MaterialTheme.typography.titleSmall,
-                        )
+                        Text(stringResource(R.string.paywall_qa_preview), style = MaterialTheme.typography.titleSmall)
                         Text(
                             text = stringResource(R.string.paywall_qa_preview_desc),
                             style = MaterialTheme.typography.bodySmall,
@@ -476,7 +379,6 @@ fun PaywallSheet(
                     )
                 }
             }
-
             Spacer(modifier = Modifier.height(12.dp))
         }
     }
@@ -498,33 +400,20 @@ private fun PlanOptionCard(
             width = if (highlighted) 2.dp else 1.dp,
             color = if (highlighted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
         ),
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 60.dp)
-            .testTag(tag),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 60.dp).testTag(tag),
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
+            modifier = Modifier.fillMaxWidth().padding(16.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column {
                 if (badge != null) {
-                    Text(
-                        text = badge,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
+                    Text(text = badge, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                 }
                 Text(text = title, style = MaterialTheme.typography.titleMedium)
             }
-            Text(
-                text = price,
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.primary,
-            )
+            Text(text = price, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
         }
     }
 }
@@ -559,38 +448,23 @@ fun SettingsSyncSheet(
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Text(
-                text = stringResource(R.string.settings_title),
-                style = MaterialTheme.typography.headlineSmall,
-            )
-
-            Text(
-                text = stringResource(R.string.settings_units_title),
-                style = MaterialTheme.typography.titleSmall,
-            )
+            Text(text = stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineSmall)
+            Text(text = stringResource(R.string.settings_units_title), style = MaterialTheme.typography.titleSmall)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(
                     selected = state.preferences.unitSystem == UnitSystem.IMPERIAL,
                     onClick = { onSelectUnit(UnitSystem.IMPERIAL) },
                     label = { Text(stringResource(R.string.settings_imperial)) },
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("chip_unit_imperial"),
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("chip_unit_imperial"),
                 )
                 FilterChip(
                     selected = state.preferences.unitSystem == UnitSystem.METRIC,
                     onClick = { onSelectUnit(UnitSystem.METRIC) },
                     label = { Text(stringResource(R.string.settings_metric)) },
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("chip_unit_metric"),
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("chip_unit_metric"),
                 )
             }
-
-            Text(
-                text = stringResource(R.string.settings_theme_title),
-                style = MaterialTheme.typography.titleSmall,
-            )
+            Text(text = stringResource(R.string.settings_theme_title), style = MaterialTheme.typography.titleSmall)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(
                     ThemeMode.SYSTEM to R.string.settings_theme_system,
@@ -605,22 +479,14 @@ fun SettingsSyncSheet(
                     )
                 }
             }
-
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    text = stringResource(R.string.settings_dynamic_color),
-                    style = MaterialTheme.typography.bodyLarge,
-                )
-                Switch(
-                    checked = state.preferences.dynamicColorEnabled,
-                    onCheckedChange = onToggleDynamicColor,
-                )
+                Text(text = stringResource(R.string.settings_dynamic_color), style = MaterialTheme.typography.bodyLarge)
+                Switch(checked = state.preferences.dynamicColorEnabled, onCheckedChange = onToggleDynamicColor)
             }
-
             OutlinedTextField(
                 value = techNameInput,
                 onValueChange = {
@@ -631,82 +497,71 @@ fun SettingsSyncSheet(
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
-
-            Surface(
-                shape = MaterialTheme.shapes.large,
-                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(
-                    modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.settings_sync_title),
-                        style = MaterialTheme.typography.titleSmall,
-                    )
-                    Text(
-                        text = stringResource(R.string.settings_sync_desc),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    state.cloudSync.lastSyncStatus?.let { status ->
-                        Text(
-                            text = status,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                    }
-                    if (state.cloudSync.signedInUid == null) {
-                        OutlinedButton(
-                            onClick = { onSignInGoogle(activity) },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .heightIn(min = 48.dp)
-                                .testTag("btn_google_signin"),
-                        ) {
-                            Text(stringResource(R.string.settings_btn_google_signin))
-                        }
-                    } else {
-                        Button(
-                            onClick = onSyncNow,
-                            enabled = !state.cloudSync.isSyncing,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .heightIn(min = 48.dp)
-                                .testTag("btn_sync_now"),
-                        ) {
-                            Icon(Icons.Rounded.CloudUpload, contentDescription = null)
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text(stringResource(R.string.settings_btn_sync_now))
-                        }
-                        TextButton(
-                            onClick = onSignOut,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .heightIn(min = 48.dp),
-                        ) {
-                            Text(stringResource(R.string.settings_btn_signout))
-                        }
-                    }
-                }
-            }
-
+            CloudSyncCard(
+                signedInUid = state.cloudSync.signedInUid,
+                isSyncing = state.cloudSync.isSyncing,
+                lastSyncStatus = state.cloudSync.lastSyncStatus,
+                onSignInGoogle = { onSignInGoogle(activity) },
+                onSyncNow = onSyncNow,
+                onSignOut = onSignOut,
+            )
             OutlinedButton(
-                onClick = {
-                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_URL))
-                    runCatching { context.startActivity(intent) }
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp),
+                onClick = { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_URL))) } },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
             ) {
                 Icon(Icons.Rounded.PrivacyTip, contentDescription = null)
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(stringResource(R.string.settings_privacy_policy))
             }
-
             Spacer(modifier = Modifier.height(12.dp))
+        }
+    }
+}
+
+@Composable
+private fun CloudSyncCard(
+    signedInUid: String?,
+    isSyncing: Boolean,
+    lastSyncStatus: String?,
+    onSignInGoogle: () -> Unit,
+    onSyncNow: () -> Unit,
+    onSignOut: () -> Unit,
+) {
+    Surface(
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(text = stringResource(R.string.settings_sync_title), style = MaterialTheme.typography.titleSmall)
+            Text(
+                text = stringResource(R.string.settings_sync_desc),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            lastSyncStatus?.let {
+                Text(text = it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+            }
+            if (signedInUid == null) {
+                OutlinedButton(
+                    onClick = onSignInGoogle,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_google_signin"),
+                ) { Text(stringResource(R.string.settings_btn_google_signin)) }
+            } else {
+                Button(
+                    onClick = onSyncNow,
+                    enabled = !isSyncing,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_sync_now"),
+                ) {
+                    Icon(Icons.Rounded.CloudUpload, contentDescription = null)
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(stringResource(R.string.settings_btn_sync_now))
+                }
+                TextButton(
+                    onClick = onSignOut,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                ) { Text(stringResource(R.string.settings_btn_signout)) }
+            }
         }
     }
 }

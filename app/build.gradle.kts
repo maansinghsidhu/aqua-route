@@ -12,11 +12,12 @@ plugins {
 }
 
 val keystorePropsFile = rootProject.file("keystore.properties")
-val keystoreProps = Properties().apply {
-    if (keystorePropsFile.exists()) {
-        FileInputStream(keystorePropsFile).use { load(it) }
+val keystoreProps =
+    Properties().apply {
+        if (keystorePropsFile.exists()) {
+            FileInputStream(keystorePropsFile).use { load(it) }
+        }
     }
-}
 
 fun resolveKeystoreFile(pathValue: String?): File? {
     if (pathValue.isNullOrBlank()) return null
@@ -33,10 +34,11 @@ val releaseKeystoreFile = resolveKeystoreFile(envKeystorePath) ?: resolveKeystor
 val releaseStorePassword = System.getenv("PLAY_KEYSTORE_PASSWORD") ?: keystoreProps.getProperty("storePassword")
 val releaseKeyAlias = System.getenv("PLAY_KEY_ALIAS") ?: keystoreProps.getProperty("keyAlias")
 val releaseKeyPassword = System.getenv("PLAY_KEY_PASSWORD") ?: keystoreProps.getProperty("keyPassword")
-val hasReleaseSigning = releaseKeystoreFile != null &&
-    !releaseStorePassword.isNullOrBlank() &&
-    !releaseKeyAlias.isNullOrBlank() &&
-    !releaseKeyPassword.isNullOrBlank()
+val hasReleaseSigning =
+    releaseKeystoreFile != null &&
+        !releaseStorePassword.isNullOrBlank() &&
+        !releaseKeyAlias.isNullOrBlank() &&
+        !releaseKeyPassword.isNullOrBlank()
 
 android {
     namespace = "com.northfield.aquaroute"
