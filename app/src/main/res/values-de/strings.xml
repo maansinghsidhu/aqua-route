@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AquaRoute</string>
+    <string name="app_subtitle">LSI &amp; Routen-Konsole</string>
+
+    <!-- Widget & Notification -->
+    <string name="widget_name">AquaRoute Tägliche Route</string>
+    <string name="widget_description">Zeigt verbleibende Poolstopps, nächsten Torcode und Schnellprotokoll.</string>
+    <string name="widget_remaining_format">%1$d / %2$d übrig</string>
+    <string name="widget_next_meta_format">Tor %1$s • LSI %2$s</string>
+    <string name="widget_action_mark_done">Nächsten als erledigt</string>
+    <string name="widget_action_quick_log">Schnellprotokoll</string>
+    <string name="widget_all_done">Alle heutigen Routenstopps abgeschlossen</string>
+    <string name="notification_channel_name">Aktiver Poolstopp</string>
+    <string name="notification_channel_desc">Schnellaktion zum Abschließen des aktiven Poolstopps aus der Benachrichtigungsleiste.</string>
+    <string name="notification_stop_body_format">Tor %1$s • Letzter LSI %2$s</string>
+    <string name="notification_action_complete">Stopp als erledigt</string>
+    <string name="shortcut_quick_lsi">Schnell-LSI-Berechnung</string>
+    <string name="shortcut_today_route">Heutige Route</string>
+
+    <!-- Top Console & Route Carousel -->
+    <string name="route_progress_format">%1$d/%2$d Stopps</string>
+    <string name="btn_add_stop">Poolstopp hinzufügen</string>
+    <string name="btn_ai_diag">KI-Streifen &amp; Pad</string>
+    <string name="btn_door_hanger">Türhänger</string>
+    <string name="btn_trends">Trends</string>
+    <string name="btn_pro_badge">Pro</string>
+    <string name="btn_pro_active">Pro Aktiv</string>
+    <string name="btn_settings">Einstellungen</string>
+    <string name="carousel_section_title">Heutige Pool-Route</string>
+    <string name="carousel_reset_route">Heute zurücksetzen</string>
+    <string name="stop_gate_prefix">Tor</string>
+    <string name="stop_done_label">Erledigt</string>
+    <string name="stop_pending_label">Offen</string>
+    <string name="stop_pin_notification">Stopp-Aktion anpinnen</string>
+    <string name="stop_notification_pinned">Aktiver Stopp an Benachrichtigungsleiste angepinnt</string>
+    <string name="stop_notification_disabled">Benachrichtigungen in den Systemeinstellungen aktivieren, um Stopp-Aktionen anzupinnen</string>
+    <string name="empty_route_title">Noch keine Poolstopps</string>
+    <string name="empty_route_body">Fügen Sie Ihren ersten Poolstopp hinzu, um Torcodes, Chemieprotokolle und Türhänger-Berichte zu verwalten.</string>
+
+    <!-- Surface & Shape labels -->
+    <string name="surface_plaster">Putz</string>
+    <string name="surface_vinyl">Vinyl</string>
+    <string name="surface_fiberglass">Fiberglas</string>
+    <string name="shape_rectangular">Rechteckig</string>
+    <string name="shape_oval">Oval</string>
+    <string name="shape_kidney">Nierenförmig</string>
+    <string name="shape_freeform">Freiform</string>
+
+    <!-- Live LSI Gauge & Chemistry Console -->
+    <string name="lsi_console_title">Live-LSI-Messkonsole</string>
+    <string name="lsi_band_corrosive">Korrosiv</string>
+    <string name="lsi_band_balanced">Ausgeglichen</string>
+    <string name="lsi_band_scale">Kalkbildend</string>
+    <string name="lsi_target_corridor">Ziel: -0,30 bis +0,30</string>
+    <string name="lsi_carb_alk_format" formatted="false">Karbonathärte %1$s ppm</string>
+    <string name="volume_gallons_format">%1$d gal</string>
+    <string name="volume_liters_format">%1$d L</string>
+
+    <string name="chem_ph">pH-Wert</string>
+    <string name="chem_temp_f">Wassertemperatur (°F)</string>
+    <string name="chem_temp_c">Wassertemperatur (°C)</string>
+    <string name="chem_ch">Calciumhärte (ppm)</string>
+    <string name="chem_ta">Gesamtalkalinität (ppm)</string>
+    <string name="chem_cya">CYA-Stabilisator (ppm)</string>
+    <string name="chem_tds">TDS / Salz (ppm)</string>
+    <string name="chem_fc">Freies Chlor (ppm)</string>
+
+    <!-- Pool Geometry -->
+    <string name="pool_specs_title">Poolvolumen &amp; Oberflächen</string>
+    <string name="label_length_ft">Länge (ft)</string>
+    <string name="label_width_ft">Breite (ft)</string>
+    <string name="label_depth_ft">Ø Tiefe (ft)</string>
+
+    <!-- Chemical Dosing Prescription -->
+    <string name="dosing_title">Chemische Dosierungsempfehlung</string>
+    <string name="dosing_balanced_ok">Wasserchemie im Zielbereich — keine Anpassungen erforderlich.</string>
+    <string name="dose_liquid_chlorine" formatted="false">Flüssigchlor (12,5%)</string>
+    <string name="dose_muriatic_acid" formatted="false">Salzsäure (31,45%)</string>
+    <string name="dose_sodium_bicarb">Natriumbicarbonat</string>
+    <string name="dose_calcium_chloride">Calciumchlorid</string>
+    <string name="dose_cya_stabilizer">CYA-Stabilisator</string>
+    <string name="dose_est_cost_format">Geschätzte Chemiekosten: $%1$s</string>
+
+    <!-- Service Checklist & Primary Actions -->
+    <string name="checklist_title">Wartungscheckliste</string>
+    <string name="checklist_filter_psi">Filter-PSI</string>
+    <string name="checklist_skimmer">Skimmerkörbe geleert</string>
+    <string name="checklist_brush">Wände gebürstet</string>
+    <string name="checklist_vacuum">Gesaubgt</string>
+    <string name="checklist_notes_hint">Tor- / Gerätenotizen für den nächsten Besuch...</string>
+    <string name="btn_save_log">Speichern &amp; Stopp protokollieren</string>
+    <string name="btn_sms_recap">SMS-Zusammenfassung</string>
+    <string name="msg_stop_logged">Messwert gespeichert und Stopp als erledigt markiert</string>
+    <string name="msg_recap_copied">SMS-Zusammenfassung für Eigentümer kopiert</string>
+
+    <!-- Add/Edit Stop Sheet -->
+    <string name="sheet_add_stop_title">Poolstopp hinzufügen</string>
+    <string name="sheet_edit_stop_title">Poolstopp bearbeiten</string>
+    <string name="field_pool_name">Pool- / Objektname</string>
+    <string name="field_owner_name">Name des Eigentümers</string>
+    <string name="field_address">Straße &amp; Hausnummer</string>
+    <string name="field_gate_code">Tor- / Zugangscode</string>
+    <string name="btn_save_stop">Stopp speichern</string>
+    <string name="btn_delete_stop">Stopp löschen</string>
+    <string name="confirm_delete_title">Poolstopp löschen?</string>
+    <string name="confirm_delete_body">Dadurch werden der Poolstopp und der lokale Chemieverlauf entfernt.</string>
+    <string name="btn_cancel">Abbrechen</string>
+    <string name="btn_confirm">Bestätigen</string>
+
+    <!-- Door Hanger & Export Sheet -->
+    <string name="door_hanger_title">Gedruckter Türhänger-Bericht</string>
+    <string name="door_hanger_subtitle">Offline-Zusammenfassung mit LSI-Skala, Chemie &amp; Fotos</string>
+    <string name="btn_pick_before_photo">Vorher-Foto</string>
+    <string name="btn_pick_after_photo">Nachher-Foto</string>
+    <string name="photo_attached_label">Angehängt</string>
+    <string name="btn_share_sms">Text / SMS teilen</string>
+    <string name="btn_export_pdf">PDF-Türhänger exportieren</string>
+    <string name="btn_export_csv">CSV-Protokolle exportieren</string>
+    <string name="btn_export_json">JSON-Backup</string>
+    <string name="btn_import_json">JSON importieren</string>
+    <string name="pro_gate_pdf_hint">Pro schaltet professionelle PDF-Türhänger &amp; Vorher/Nachher-Fotos frei</string>
+    <string name="msg_pdf_ready">Türhänger-PDF bereit zum Teilen</string>
+    <string name="msg_csv_ready">CSV-Protokolle bereit zum Teilen</string>
+    <string name="msg_json_ready">JSON-Backup bereit zum Teilen</string>
+    <string name="msg_import_ok_format">%1$d Poolstopps importiert</string>
+
+    <!-- AI Diagnostics Sheet -->
+    <string name="ai_sheet_title">KI-Teststreifen- &amp; Anlagen-Doktor</string>
+    <string name="ai_sheet_subtitle">Präsentiert von Gemini 2.5 Flash • Foto-Auswahl + Symptom-Checkliste</string>
+    <string name="ai_pick_photo">Teststreifen- oder Salzzellen-Foto wählen</string>
+    <string name="ai_symptom_hint">Grünalgen, Salzzellen-Fehlercode oder trübes Wasser beschreiben...</string>
+    <string name="ai_btn_analyze">Chemie &amp; Anlage analysieren</string>
+    <string name="ai_btn_apply_readings">Messwerte in LSI-Konsole übernehmen</string>
+    <string name="ai_offline_badge">Offline-Vorschau</string>
+    <string name="ai_live_badge">Gemini Live-Analyse</string>
+    <string name="ai_pro_required">Auf Pro upgraden, um KI-Diagnostik freizuschalten</string>
+
+    <!-- Trends & Profitability Sheet -->
+    <string name="trends_title">12-Monats-LSI &amp; Wirtschaftlichkeit</string>
+    <string name="trends_subtitle">Historischer Sättigungskorridor &amp; Chemiekosten pro Stopp</string>
+    <string name="trends_avg_cost_format">Durchschn. Kosten / Protokoll: $%1$s</string>
+    <string name="trends_total_logs_format">%1$d protokollierte Besuche</string>
+    <string name="trends_save_template">Aktuelle Routenvorlage speichern</string>
+    <string name="trends_template_hint">Vorlagenname (z. B. Dienstag Nord)</string>
+    <string name="trends_no_templates">Noch keine benutzerdefinierten Routenvorlagen gespeichert.</string>
+    <string name="trends_pro_required">Auf Pro upgraden, um 12-Monats-Trends freizuschalten</string>
+
+    <!-- Paywall Sheet -->
+    <string name="paywall_title">AquaRoute Pro</string>
+    <string name="paywall_subtitle">Entwickelt für Solo-Profis &amp; Routen mit mehreren Technikern</string>
+    <string name="paywall_feature_1">Branded PDF-Türhänger mit LSI-Skala &amp; Vorher/Nachher-Fotos</string>
+    <string name="paywall_feature_2">Gemini 2.5 Flash Teststreifen- &amp; Salzzellen-Fehlersuche</string>
+    <string name="paywall_feature_3">12-Monats-LSI-Trenddiagramme &amp; Kostenanalysen pro Stopp</string>
+    <string name="paywall_feature_4">Mandantengetrennte Multi-Device Cloud Firestore Routensicherung</string>
+    <string name="paywall_best_value">BESTES ANGEBOT</string>
+    <string name="paywall_monthly">Monatsabo</string>
+    <string name="paywall_yearly">Jahresabo</string>
+    <string name="paywall_lifetime">Unbegrenzter Lebenszeit-Zugang</string>
+    <string name="paywall_restore">Käufe wiederherstellen</string>
+    <string name="paywall_qa_preview">Offline- / QA-Pro-Vorschau</string>
+    <string name="paywall_qa_preview_desc">Alle Pro-Funktionen offline für Feld- &amp; QA-Prüfung testen</string>
+
+    <!-- Settings & Cloud Sync Sheet -->
+    <string name="settings_title">Einstellungen &amp; Cloud-Sync</string>
+    <string name="settings_units_title">Maßeinheiten</string>
+    <string name="settings_imperial">US-Imperial (°F, gal, oz)</string>
+    <string name="settings_metric">Metrisch (°C, L, g)</string>
+    <string name="settings_theme_title">Darstellung</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Hell</string>
+    <string name="settings_theme_dark">Dunkel</string>
+    <string name="settings_dynamic_color">Material You Dynamische Farbe</string>
+    <string name="settings_tech_name">Firma / Technikersignatur</string>
+    <string name="settings_sync_title">Optionale Multi-Device Cloud-Synchronisierung</string>
+    <string name="settings_sync_desc" formatted="false">Kernrechner &amp; Routenprotokolle bleiben zu 100 % offline. Optional anmelden, um Routen über mandantengetrenntes Firestore zu synchronisieren.</string>
+    <string name="settings_btn_google_signin">Mit Google anmelden</string>
+    <string name="settings_btn_sync_now">Route in Cloud synchronisieren</string>
+    <string name="settings_btn_signout">Abmelden</string>
+    <string name="settings_privacy_policy">Datenschutzbestimmungen</string>
+</resources>

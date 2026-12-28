@@ -1,0 +1,5 @@
+Erste kommerzielle Version v1.0.0:
+• Live-LSI-Sättigungskonsole &amp; exakter Chemiedosierungsrechner
+• Offline Pool-Routenkarussell &amp; Wartungschecklisten
+• Jetpack Glance Widget &amp; Benachrichtigungs-Schnellaktionen
+• Pro: PDF-Türhänger, Gemini KI-Diagnostik, 12-Monats-LSI-Trends &amp; Cloud-Sync

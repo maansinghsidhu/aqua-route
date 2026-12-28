@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="quick_lsi"
+        android:shortcutShortLabel="@string/shortcut_quick_lsi">
+        <intent
+            android:action="com.northfield.aquaroute.ACTION_QUICK_LSI"
+            android:targetClass="com.northfield.aquaroute.MainActivity"
+            android:targetPackage="com.northfield.aquaroute" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="today_route"
+        android:shortcutShortLabel="@string/shortcut_today_route">
+        <intent
+            android:action="com.northfield.aquaroute.ACTION_TODAY_ROUTE"
+            android:targetClass="com.northfield.aquaroute.MainActivity"
+            android:targetPackage="com.northfield.aquaroute" />
+    </shortcut>
+</shortcuts>

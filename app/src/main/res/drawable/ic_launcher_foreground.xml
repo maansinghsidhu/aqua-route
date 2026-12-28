@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Semicircular LSI arc -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M28,62 A26,26 0 0,1 80,62"
+        android:strokeWidth="6"
+        android:strokeColor="#00897B"
+        android:strokeLineCap="round" />
+    <!-- Balanced emerald inner segment -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M39,40.5 A26,26 0 0,1 69,40.5"
+        android:strokeWidth="6"
+        android:strokeColor="#34D399"
+        android:strokeLineCap="round" />
+    <!-- Water drop & gauge needle -->
+    <path
+        android:fillColor="#00B0FF"
+        android:pathData="M54,44 C54,44 65,57 65,64 A11,11 0 1,1 43,64 C43,57 54,44 54,44 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,53 L56.5,65 L54,67 L51.5,65 Z" />
+</vector>

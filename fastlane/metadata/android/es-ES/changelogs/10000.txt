@@ -1,0 +1,5 @@
+Versión inicial v1.0.0:
+• Consola semicircular LSI en vivo y motor de dosificación química exacta
+• Carrusel offline de paradas de ruta y listas de verificación de servicio
+• Widget de ruta Jetpack Glance y acciones rápidas en notificaciones
+• Pro: Avisos PDF personalizados, doctor IA Gemini para tiras/equipos, tendencias LSI a 12 meses y sincronización en la nube opcional

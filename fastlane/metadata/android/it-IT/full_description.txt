@@ -1,0 +1,13 @@
+Bilancia le piscine in pochi secondi, anche in zone prive di campo. AquaRoute combina una console LSI in tempo reale, un calcolatore di dosaggio chimico esatto e una checklist giornaliera in un'unica applicazione offline.
+
+FUNZIONI PRINCIPALI (100% OFFLINE, ZERO ANNUNCI, NESSUN LOGIN OBBLIGATORIO)
+• Console LSI in Tempo Reale: Osserva l'arco di saturazione spostarsi tra Corrosivo (-0,50), Bilanciato (-0,30 / +0,30) e Incrostante (+0,50) regolando pH, temperatura, durezza e alcalinità.
+• Dosaggio per Superficie e Forma: Calcola quantità precise (anche metriche mL e g) per cloro liquido (12,5%), acido muriatico (31,45%), bicarbonato, cloruro di calcio e stabilizzante CYA su intonaco, vinile e vetroresina.
+• Carosello Fermate Orizzontale: Scorri le fermate con codici cancello, PSI filtro e condivisione rapida SMS per i proprietari.
+• Superpoteri Android Nativi: Widget schermata iniziale Jetpack Glance e azioni rapide nella barra notifiche.
+
+AQUAROUTE PRO (AGGIORNAMENTO OPZIONALE)
+• Rapporti PDF personalizzati con quadrante LSI, tabella chimica e foto prima/dopo.
+• Risoluzione problemi strisce e celle saline con Gemini 2.5 Flash.
+• Grafici LSI a 12 mesi, analisi dei costi chimici per fermata e modelli di percorso.
+• Sincronizzazione cloud sicura e isolata tra dispositivi Google.

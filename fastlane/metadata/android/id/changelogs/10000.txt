@@ -1,0 +1,5 @@
+Rilis komersial awal v1.0.0:
+• Pengukur LSI semicircular langsung & mesin dosis kimia tepat
+• Karosel perhentian rute kolam horizontal offline & daftar periksa servis
+• Widget rute Jetpack Glance & aksi cepat selesai notifikasi
+• Pro: Gantungan pintu PDF bermerek, dokter strip/sel AI Gemini, tren LSI 12 bulan & sinkronisasi cloud opsional

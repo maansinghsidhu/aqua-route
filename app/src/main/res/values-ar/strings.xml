@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AquaRoute</string>
+    <string name="app_subtitle">وحدة تحكم LSI والمتابعة</string>
+
+    <!-- Widget & Notification -->
+    <string name="widget_name">جولة AquaRoute اليومية</string>
+    <string name="widget_description">عرض محطات المسبح المتبقية، رمز البوابة التالي، وإجراء التسجيل السريع.</string>
+    <string name="widget_remaining_format">%1$d / %2$d متبقية</string>
+    <string name="widget_next_meta_format">بوابة %1$s • مؤشر LSI %2$s</string>
+    <string name="widget_action_mark_done">تعليم التالي مكتمل</string>
+    <string name="widget_action_quick_log">تسجيل سريع</string>
+    <string name="widget_all_done">تم إكمال جميع محطات الجولة اليوم</string>
+    <string name="notification_channel_name">محطة المسبح النشطة</string>
+    <string name="notification_channel_desc">إجراء سريع لإكمال محطة المسبح النشطة من لوحة الإشعارات.</string>
+    <string name="notification_stop_body_format">بوابة %1$s • آخر LSI %2$s</string>
+    <string name="notification_action_complete">تعليم المحطة مكتملة</string>
+    <string name="shortcut_quick_lsi">حساب LSI سريع</string>
+    <string name="shortcut_today_route">جولة اليوم</string>
+
+    <!-- Top Console & Route Carousel -->
+    <string name="route_progress_format">%1$d/%2$d محطات</string>
+    <string name="btn_add_stop">إضافة محطة مسبح</string>
+    <string name="btn_ai_diag">فحص الشرائط والذكاء الاصطناعي</string>
+    <string name="btn_door_hanger">تعليقة الباب</string>
+    <string name="btn_trends">الالاتجاهات</string>
+    <string name="btn_pro_badge">برو</string>
+    <string name="btn_pro_active">برو مفعل</string>
+    <string name="btn_settings">الإعدادات</string>
+    <string name="carousel_section_title">جولة المسبح اليوم</string>
+    <string name="carousel_reset_route">إعادة تعيين اليوم</string>
+    <string name="stop_gate_prefix">بوابة</string>
+    <string name="stop_done_label">مكتمل</string>
+    <string name="stop_pending_label">مستحق</string>
+    <string name="stop_pin_notification">تثبيت إجراء المحطة</string>
+    <string name="stop_notification_pinned">تم تثبيت المحطة النشطة في لوحة الإشعارات</string>
+    <string name="stop_notification_disabled">قم بتفعيل الإشعارات في إعدادات النظام لتثبيت إجراءات المحطات</string>
+    <string name="empty_route_title">لا توجد محطات مسابح بعد</string>
+    <string name="empty_route_body">أضف أول محطة مسبح خلفية لتتبع رموز البوابات، سجلات الكيمياء، وتقارير تعليقة الباب.</string>
+
+    <!-- Surface & Shape labels -->
+    <string name="surface_plaster">جص (Plaster)</string>
+    <string name="surface_vinyl">فينيل</string>
+    <string name="surface_fiberglass">فيبرجلاس</string>
+    <string name="shape_rectangular">مستطيل</string>
+    <string name="shape_oval">بيضاوي</string>
+    <string name="shape_kidney">على شكل كلية</string>
+    <string name="shape_freeform">حر الشكل</string>
+
+    <!-- Live LSI Gauge & Chemistry Console -->
+    <string name="lsi_console_title">وحدة قياس LSI المباشرة</string>
+    <string name="lsi_band_corrosive">مؤكسد / آكل</string>
+    <string name="lsi_band_balanced">متوازن</string>
+    <string name="lsi_band_scale">مكون للترسبات</string>
+    <string name="lsi_target_corridor">الهدف -0.30 إلى +0.30</string>
+    <string name="lsi_carb_alk_format" formatted="false">Carb Alk %1$s ppm</string>
+    <string name="volume_gallons_format" formatted="false">%1$d gal</string>
+    <string name="volume_liters_format" formatted="false">%1$d L</string>
+
+    <string name="chem_ph">pH</string>
+    <string name="chem_temp_f">درجة حرارة الماء (°F)</string>
+    <string name="chem_temp_c">درجة حرارة الماء (°C)</string>
+    <string name="chem_ch">عسر الكالسيوم (ppm)</string>
+    <string name="chem_ta">القلويات الكلية (ppm)</string>
+    <string name="chem_cya">مثبت CYA (ppm)</string>
+    <string name="chem_tds">إجمالي المواد الصلبة الذيبة / الملح (ppm)</string>
+    <string name="chem_fc">الكلور الحر (ppm)</string>
+
+    <!-- Pool Geometry -->
+    <string name="pool_specs_title">حجم ومساحة المسبح</string>
+    <string name="label_length_ft">الطول (ft)</string>
+    <string name="label_width_ft">العرض (ft)</string>
+    <string name="label_depth_ft">متوسط العمق (ft)</string>
+
+    <!-- Chemical Dosing Prescription -->
+    <string name="dosing_title">وصفة الجرعات الكيميائية</string>
+    <string name="dosing_balanced_ok">كيمياء الماء ضمن النطاق المستهدف — لا توجد تعديلات مطلوبة.</string>
+    <string name="dose_liquid_chlorine" formatted="false">كلور سائل (12.5%)</string>
+    <string name="dose_muriatic_acid" formatted="false">حمض الهيدروكلوريك (31.45%)</string>
+    <string name="dose_sodium_bicarb">بيكربونات الصوديوم</string>
+    <string name="dose_calcium_chloride">كلوريد الكالسيوم</string>
+    <string name="dose_cya_stabilizer">مثبت CYA</string>
+    <string name="dose_est_cost_format" formatted="false">التكلفة التقديرية للمواد: $%1$s</string>
+
+    <!-- Service Checklist & Primary Actions -->
+    <string name="checklist_title">قائمة فحص خدمة المحطة</string>
+    <string name="checklist_filter_psi">ضغط الفلتر PSI</string>
+    <string name="checklist_skimmer">تفريغ سلال السكيمر</string>
+    <string name="checklist_brush">تنظيف الجدران بالفرشاة</string>
+    <string name="checklist_vacuum">تنظيف بالمكنسة</string>
+    <string name="checklist_notes_hint">ملاحظات البوابة أو المعدات للزيارة القادمة...</string>
+    <string name="btn_save_log">حفظ وتجليد المحطة</string>
+    <string name="btn_sms_recap">ملخص SMS</string>
+    <string name="msg_stop_logged">تم حفظ القراءة ووضع علامة اكتمال على المحطة</string>
+    <string name="msg_recap_copied">تم نسخ ملخص رسالة صاحب المنزل</string>
+
+    <!-- Add/Edit Stop Sheet -->
+    <string name="sheet_add_stop_title">إضافة محطة مسبح</string>
+    <string name="sheet_edit_stop_title">تعديل محطة المسبح</string>
+    <string name="field_pool_name">اسم المسبح / العقار</string>
+    <string name="field_owner_name">اسم صاحب المنزل</string>
+    <string name="field_address">عنوان الشارع</string>
+    <string name="field_gate_code">رمز البوابة / الدخول</string>
+    <string name="btn_save_stop">حفظ المحطة</string>
+    <string name="btn_delete_stop">حذف المحطة</string>
+    <string name="confirm_delete_title">حذف محطة المسبح؟</string>
+    <string name="confirm_delete_body">سيؤدي هذا إلى إزالة محطة المسبح وتاريخ الكيمياء المحلي الخاص بها.</string>
+    <string name="btn_cancel">إلغاء</string>
+    <string name="btn_confirm">تأكيد</string>
+
+    <!-- Door Hanger & Export Sheet -->
+    <string name="door_hanger_title">تقرير تعليقة الباب ذات العلامة التجارية</string>
+    <string name="door_hanger_subtitle">ملخص مالك المنزل دون اتصال مع قرص LSI، الكيمياء والصور</string>
+    <string name="btn_pick_before_photo">صورة قبل</string>
+    <string name="btn_pick_after_photo">صورة بعد</string>
+    <string name="photo_attached_label">مرفق</string>
+    <string name="btn_share_sms">مشاركة النص / SMS</string>
+    <string name="btn_export_pdf">تصدير PDF تعليقة الباب</string>
+    <string name="btn_export_csv">تصدير سجلات CSV</string>
+    <string name="btn_export_json">نسخة احتياطية JSON</string>
+    <string name="btn_import_json">استيراد JSON</string>
+    <string name="pro_gate_pdf_hint">إصدار Pro يفتح تعليقات الأبواب PDF وصور قبل/بعد</string>
+    <string name="msg_pdf_ready">ملف تعليقة الباب PDF جاهز للمشاركة</string>
+    <string name="msg_csv_ready">سجلات CSV جاهزة للمشاركة</string>
+    <string name="msg_json_ready">النسخة الاحتياطية JSON جاهزة للمشاركة</string>
+    <string name="msg_import_ok_format">تم استيراد %1$d محطة مسبح</string>
+
+    <!-- AI Diagnostics Sheet -->
+    <string name="ai_sheet_title">طبيب شرائط الاختبار والذكاء الاصطناعي</string>
+    <string name="ai_sheet_subtitle">مدعوم بواسطة Gemini 2.5 Flash • منتقي الصور + قائمة فحص الأعراض</string>
+    <string name="ai_pick_photo">اختر صورة الشريط أو خلية الملح</string>
+    <string name="ai_symptom_hint">صف الطحالب الخضراء، رمز خطأ خلية الملح، أو الماء العكر...</string>
+    <string name="ai_btn_analyze">تحليل الكيمياء واللوحة</string>
+    <string name="ai_btn_apply_readings">تطبيق القراءات على وحدة تحكم LSI</string>
+    <string name="ai_offline_badge">وضع معاينة دون اتصال</string>
+    <string name="ai_live_badge">تحليل Gemini المباشر</string>
+    <string name="ai_pro_required">قم الترقية إلى Pro لفتح تشخيصات الشرائط والذكاء الاصطناعي</string>
+
+    <!-- Trends & Profitability Sheet -->
+    <string name="trends_title">اتجاهات LSI لـ 12 شهراً والربحية</string>
+    <string name="trends_subtitle">ممر التشبع التاريخي وتكلفة المواد الكيميائية لكل محطة</string>
+    <string name="trends_avg_cost_format">متوسط الإنفاق / السجل: $%1$s</string>
+    <string name="trends_total_logs_format">%1$d زيارات مسجلة</string>
+    <string name="trends_save_template">حفظ قالب الجولة الحالي</string>
+    <string name="trends_template_hint">اسم القالب (مثل: الثلاثاء الشمالي)</string>
+    <string name="trends_no_templates">لم يتم حفظ قوالب جولات مخصصة بعد.</string>
+    <string name="trends_pro_required">قم الترقية إلى Pro لفتح اتجاهات LSI لمدة 12 شهراً وقوالب الجولات</string>
+
+    <!-- Paywall Sheet -->
+    <string name="paywall_title">AquaRoute Pro</string>
+    <string name="paywall_subtitle">مصمم للمحترفين المستقلين وجولات الفنيين المتعددين</string>
+    <string name="paywall_feature_1">تعليقات أبواب PDF ذات علامة تجارية مع قرص LSI وصور قبل/بعد</string>
+    <string name="paywall_feature_2">معالج مشاكل شرائط الاختبار وخلية الملح Gemini 2.5 Flash</string>
+    <string name="paywall_feature_3">رسومات اتجاهات LSI لمدة 12 شهراً وتحليلات التكلفة الكيميائية لكل محطة</string>
+    <string name="paywall_feature_4">نسخ احتياطي سحابي Firestore معزول ومزامن عبر الأجهزة</string>
+    <string name="paywall_best_value">أفضل قيمة</string>
+    <string name="paywall_monthly">الخطة الشهرية</string>
+    <string name="paywall_yearly">الخطة السنوية</string>
+    <string name="paywall_lifetime">فتح مدى الحياة</string>
+    <string name="paywall_restore">استعادة المشتريات</string>
+    <string name="paywall_qa_preview">معاينة Pro دون اتصال / QA</string>
+    <string name="paywall_qa_preview_desc">معاينة جميع ميزات Pro دون اتصال للتحقق الميداني واختبار الجودة</string>
+
+    <!-- Settings & Cloud Sync Sheet -->
+    <string name="settings_title">الإعدادات والمزامنة السحابية</string>
+    <string name="settings_units_title">وحدات القياس</string>
+    <string name="settings_imperial">الإمبراطورية الأمريكية (°F, gal, oz)</string>
+    <string name="settings_metric">المترية (°C, L, g)</string>
+    <string name="settings_theme_title">المظهر</string>
+    <string name="settings_theme_system">النظام</string>
+    <string name="settings_theme_light">فاتح</string>
+    <string name="settings_theme_dark">داكن</string>
+    <string name="settings_dynamic_color">الألوان الديناميكية Material You</string>
+    <string name="settings_tech_name">توقيع الشركة / الفني</string>
+    <string name="settings_sync_title">مزامنة سحابية اختيارية عبر الأجهزة</string>
+    <string name="settings_sync_desc" formatted="false">تظل حاسبة الأساس وسجلات الجولة دون اتصال بنسبة 100%. سجل الدخول اختيارياً للمزامنة عبر Firestore المعزول.</string>
+    <string name="settings_btn_google_signin">تسجيل الدخول باستخدام Google</string>
+    <string name="settings_btn_sync_now">مزامنة الجولة مع السحابة</string>
+    <string name="settings_btn_signout">تسجيل الخروج</string>
+    <string name="settings_privacy_policy">سياسة الخصوصية</string>
+</resources>

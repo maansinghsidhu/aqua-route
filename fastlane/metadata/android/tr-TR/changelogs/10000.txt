@@ -1,0 +1,5 @@
+İlk ticari sürüm v1.0.0:
+• Canlı LSI gösterge konsolu &amp; tam kimyasal dozaj motoru
+• Çevrimdışı havuz rota karusel durakları &amp; servis kontrol listeleri
+• Jetpack Glance rota widget'ı &amp; bildirim hızlı tamamlama eylemleri
+• Pro: Markalı PDF kapı askıları, Gemini yapay zeka testi, 12 aylık LSI trendleri &amp; Cloud Sync

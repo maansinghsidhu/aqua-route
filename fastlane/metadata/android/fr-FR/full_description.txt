@@ -1,0 +1,13 @@
+Équilibrez les piscines résidentielles en quelques secondes, même en zone blanche. AquaRoute combine une jauge en direct de l'Indice de Saturation de Langelier (LSI), un calculateur de dosage chimique précis et une liste de contrôle de tournée dans une console de terrain 100 % hors-ligne.
+
+PRINCIPALES FONCTIONNALITÉS GRATUITES (100 % HORS-LIGNE, SANS PUB, SANS CONNEXION OBLIGATOIRE) :
+• Jauge LSI semicirculaire en direct : observez l'arc de saturation passer de Corrosif (-0,50) à Équilibré (-0,30 à +0,30) et Entartrant (+0,50) lors du réglage du pH, de la température, de la dureté calcique, du TAC, du CYA et du TDS/Sel.
+• Dosage chimique par surface et forme : calculez onces, livres ou millilitres exacts pour le chlore liquide (12,5%), l'acide muriatique (31,45%), le bicarbonate de sodium, le chlorure de calcium et le stabilisant CYA pour piscines en plâtre, vinyle ou fibre de verre.
+• Carrousel horizontal de tournée : faites défiler les arrêts du jour avec codes de portail, PSI du filtre, vérification des paniers/brosse/aspirateur et copie instantanée de SMS pour le propriétaire.
+• Superpouvoirs natifs Android : widget d'écran d'accueil Jetpack Glance affichant les arrêts restants et le code du portail, plus des actions rapides de fin de tâche dans le volet de notifications.
+
+AQUAROUTE PRO (MISE À NIVEAU OPTIONNELLE) :
+• Rapports d'avis de passage PDF personnalisés avec cadran LSI, tableau chimique et photos avant/après.
+• Dépannage par IA Gemini 2.5 Flash pour bandelettes et électrolyseurs au sel.
+• Graphiques de tendances LSI sur 12 mois, rentabilité par arrêt et modèles de tournée personnalisés.
+• Synchronisation Cloud Firestore optionnelle et isolée par locataire.

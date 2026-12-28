@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AquaRoute</string>
+    <string name="app_subtitle">LSI &amp; 경로 콘솔</string>
+
+    <!-- Widget & Notification -->
+    <string name="widget_name">AquaRoute 일일 경로</string>
+    <string name="widget_description">남은 풀 정지, 다음 출입문 코드 및 빠른 기록 작업을 표시합니다.</string>
+    <string name="widget_remaining_format">남은 횟수 %1$d / %2$d</string>
+    <string name="widget_next_meta_format">출입문 %1$s • LSI %2$s</string>
+    <string name="widget_action_mark_done">다음 완료로 표시</string>
+    <string name="widget_action_quick_log">빠른 기록</string>
+    <string name="widget_all_done">오늘의 모든 경로 정지가 완료되었습니다</string>
+    <string name="notification_channel_name">활성 풀 정지</string>
+    <string name="notification_channel_desc">알림 창에서 활성 풀 정지를 신속하게 완료합니다.</string>
+    <string name="notification_stop_body_format">출입문 %1$s • 최근 LSI %2$s</string>
+    <string name="notification_action_complete">정지 완료로 표시</string>
+    <string name="shortcut_quick_lsi">빠른 LSI 계산</string>
+    <string name="shortcut_today_route">오늘의 경로</string>
+
+    <!-- Top Console & Route Carousel -->
+    <string name="route_progress_format">%1$d/%2$d 정지</string>
+    <string name="btn_add_stop">풀 정지 추가</string>
+    <string name="btn_ai_diag">AI 스트립 &amp; 장비 진단</string>
+    <string name="btn_door_hanger">도어 행거</string>
+    <string name="btn_trends">트렌드</string>
+    <string name="btn_pro_badge">Pro</string>
+    <string name="btn_pro_active">Pro 활성화됨</string>
+    <string name="btn_settings">설정</string>
+    <string name="carousel_section_title">오늘의 풀 경로</string>
+    <string name="carousel_reset_route">오늘 초기화</string>
+    <string name="stop_gate_prefix">출입문</string>
+    <string name="stop_done_label">완료</string>
+    <string name="stop_pending_label">예정</string>
+    <string name="stop_pin_notification">정지 작업 고정</string>
+    <string name="stop_notification_pinned">활성 정지가 알림 창에 고정되었습니다</string>
+    <string name="stop_notification_disabled">정지 작업을 고정하려면 시스템 설정에서 알림을 활성화하세요</string>
+    <string name="empty_route_title">아직 풀 정지가 없습니다</string>
+    <string name="empty_route_body">출입문 코드, 화학 측정 로그, 도어 행거 보고서를 추적할 첫 번째 뒷마당 풀 정지를 추가하세요.</string>
+
+    <!-- Surface & Shape labels -->
+    <string name="surface_plaster">플라스터 (석고)</string>
+    <string name="surface_vinyl">비닐</string>
+    <string name="surface_fiberglass">파이버글라스</string>
+    <string name="shape_rectangular">직사각형</string>
+    <string name="shape_oval">타원형</string>
+    <string name="shape_kidney">강낭콩형</string>
+    <string name="shape_freeform">자유형</string>
+
+    <!-- Live LSI Gauge & Chemistry Console -->
+    <string name="lsi_console_title">실시간 LSI 게이지 콘솔</string>
+    <string name="lsi_band_corrosive">부식성</string>
+    <string name="lsi_band_balanced">적정 균형</string>
+    <string name="lsi_band_scale">스케일 형성</string>
+    <string name="lsi_target_corridor">목표 범위 -0.30 ~ +0.30</string>
+    <string name="lsi_carb_alk_format" formatted="false">탄산염 알칼리도 %1$s ppm</string>
+    <string name="volume_gallons_format">%1$d 갤런</string>
+    <string name="volume_liters_format">%1$d L</string>
+
+    <string name="chem_ph">pH</string>
+    <string name="chem_temp_f">수온 (°F)</string>
+    <string name="chem_temp_c">수온 (°C)</string>
+    <string name="chem_ch">칼슘 경도 (ppm)</string>
+    <string name="chem_ta">총 알칼리도 (ppm)</string>
+    <string name="chem_cya">CYA 안정제 (ppm)</string>
+    <string name="chem_tds">TDS / 염분 (ppm)</string>
+    <string name="chem_fc">유리 잔류 염소 (ppm)</string>
+
+    <!-- Pool Geometry -->
+    <string name="pool_specs_title">풀 용량 &amp; 표면</string>
+    <string name="label_length_ft">길이 (ft)</string>
+    <string name="label_width_ft">너비 (ft)</string>
+    <string name="label_depth_ft">평균 깊이 (ft)</string>
+
+    <!-- Chemical Dosing Prescription -->
+    <string name="dosing_title">화학 약품 투여 처방</string>
+    <string name="dosing_balanced_ok">수질이 목표 범위 내에 있습니다 — 추가 조정이 필요 없습니다.</string>
+    <string name="dose_liquid_chlorine" formatted="false">액체 염소 (12.5%)</string>
+    <string name="dose_muriatic_acid" formatted="false">염산 (31.45%)</string>
+    <string name="dose_sodium_bicarb">탄산수소나트륨 (베이킹소다)</string>
+    <string name="dose_calcium_chloride">염화칼슘</string>
+    <string name="dose_cya_stabilizer">CYA 안정제</string>
+    <string name="dose_est_cost_format">예상 약품 비용: $%1$s</string>
+
+    <!-- Service Checklist & Primary Actions -->
+    <string name="checklist_title">정지 서비스 체크리스트</string>
+    <string name="checklist_filter_psi">필터 PSI</string>
+    <string name="checklist_skimmer">바구니 비우기 완료</string>
+    <string name="checklist_brush">벽면 브러싱 완료</string>
+    <string name="checklist_vacuum">바닥 청소(진공) 완료</string>
+    <string name="checklist_notes_hint">다음 방문을 위한 출입문 / 장비 메모...</string>
+    <string name="btn_save_log">저장 &amp; 정지 기록</string>
+    <string name="btn_sms_recap">SMS 요약 전송</string>
+    <string name="msg_stop_logged">측정값이 저장되고 정지가 완료로 표시되었습니다</string>
+    <string name="msg_recap_copied">집주인용 SMS 요약이 복사되었습니다</string>
+
+    <!-- Add/Edit Stop Sheet -->
+    <string name="sheet_add_stop_title">풀 정지 추가</string>
+    <string name="sheet_edit_stop_title">풀 정지 편집</string>
+    <string name="field_pool_name">풀 / 건물명</string>
+    <string name="field_owner_name">집주인 성명</string>
+    <string name="field_address">도로명 주소</string>
+    <string name="field_gate_code">출입문 / 액세스 코드</string>
+    <string name="btn_save_stop">정지 저장</string>
+    <string name="btn_delete_stop">정지 삭제</string>
+    <string name="confirm_delete_title">풀 정지를 삭제하시겠습니까?</string>
+    <string name="confirm_delete_body">이 풀 정지와 로컬 수질 기록이 삭제됩니다.</string>
+    <string name="btn_cancel">취소</string>
+    <string name="btn_confirm">확인</string>
+
+    <!-- Door Hanger & Export Sheet -->
+    <string name="door_hanger_title">브랜드 도어 행거 보고서</string>
+    <string name="door_hanger_subtitle">LSI 다이얼, 수질 &amp; 사진이 포함된 오프라인 집주인 요약</string>
+    <string name="btn_pick_before_photo">작업 전 사진</string>
+    <string name="btn_pick_after_photo">작업 후 사진</string>
+    <string name="photo_attached_label">첨부됨</string>
+    <string name="btn_share_sms">문자 / SMS 공유</string>
+    <string name="btn_export_pdf">PDF 도어 행거 내보내기</string>
+    <string name="btn_export_csv">CSV 로그 내보내기</string>
+    <string name="btn_export_json">JSON 백업</string>
+    <string name="btn_import_json">JSON 가져오기</string>
+    <string name="pro_gate_pdf_hint">Pro로 업그레이드하여 브랜드 PDF 도어 행거 및 작업 전후 사진 잠금 해제</string>
+    <string name="msg_pdf_ready">공유할 도어 행거 PDF가 준비되었습니다</string>
+    <string name="msg_csv_ready">공유할 CSV 로그가 준비되었습니다</string>
+    <string name="msg_json_ready">공유할 JSON 백업이 준비되었습니다</string>
+    <string name="msg_import_ok_format">%1$d개의 풀 정지를 가져왔습니다</string>
+
+    <!-- AI Diagnostics Sheet -->
+    <string name="ai_sheet_title">AI 시험지 &amp; 장비 닥터</string>
+    <string name="ai_sheet_subtitle">Gemini 2.5 Flash 탑재 • 사진 선택 + 증상 체크리스트</string>
+    <string name="ai_pick_photo">시험지 또는 염소 발생기 사진 선택</string>
+    <string name="ai_symptom_hint">녹조, 염소 발생기 에러 코드, 탁한 물 등을 입력하세요...</string>
+    <string name="ai_btn_analyze">수질 &amp; 장비 분석</string>
+    <string name="ai_btn_apply_readings">측정값을 LSI 콘솔에 적용</string>
+    <string name="ai_offline_badge">오프라인 미리보기 모드</string>
+    <string name="ai_live_badge">Gemini 라이브 분석</string>
+    <string name="ai_pro_required">AI 시험지 및 장비 진단을 잠금 해제하려면 Pro로 업그레이드하세요</string>
+
+    <!-- Trends & Profitability Sheet -->
+    <string name="trends_title">12개월 LSI &amp; 수익성</string>
+    <string name="trends_subtitle">기록 포화 구간 &amp; 정지당 약품 비용</string>
+    <string name="trends_avg_cost_format">평균 비용 / 로그: $%1$s</string>
+    <string name="trends_total_logs_format">방문 기록 %1$d건</string>
+    <string name="trends_save_template">현재 경로 템플릿 저장</string>
+    <string name="trends_template_hint">템플릿 이름 (예: 화요일 북부)</string>
+    <string name="trends_no_templates">저장된 커스텀 경로 템플릿이 없습니다.</string>
+    <string name="trends_pro_required">12개월 LSI 트렌드 및 경로 템플릿을 잠금 해제하려면 Pro로 업그레이드하세요</string>
+
+    <!-- Paywall Sheet -->
+    <string name="paywall_title">AquaRoute Pro</string>
+    <string name="paywall_subtitle">1인 전문가 및 복수 기술자 경로용으로 설계</string>
+    <string name="paywall_feature_1">LSI 다이얼 및 작업 전후 사진이 포함된 브랜드 PDF 도어 행거</string>
+    <string name="paywall_feature_2">Gemini 2.5 Flash 시험지 및 염소 발생기 사진 문제 해결사</string>
+    <string name="paywall_feature_3">12개월 LSI 트렌드 차트 및 정지당 약품 비용 분석</string>
+    <string name="paywall_feature_4">테넌트 격리 멀티디바이스 Cloud Firestore 경로 백업</string>
+    <string name="paywall_best_value">최고의 가치</string>
+    <string name="paywall_monthly">월간 플랜</string>
+    <string name="paywall_yearly">연간 플랜</string>
+    <string name="paywall_lifetime">평생 소장판</string>
+    <string name="paywall_restore">구매 복원</string>
+    <string name="paywall_qa_preview">오프라인 / QA Pro 미리보기</string>
+    <string name="paywall_qa_preview_desc">현장 및 QA 검증을 위해 모든 Pro 기능을 오프라인에서 미리보기</string>
+
+    <!-- Settings & Cloud Sync Sheet -->
+    <string name="settings_title">설정 &amp; 클라우드 동기화</string>
+    <string name="settings_units_title">측정 단위</string>
+    <string name="settings_imperial">미국 단위 (°F, 갤런, 온스)</string>
+    <string name="settings_metric">미터법 (°C, L, g)</string>
+    <string name="settings_theme_title">화면 테마</string>
+    <string name="settings_theme_system">시스템</string>
+    <string name="settings_theme_light">라이트</string>
+    <string name="settings_theme_dark">다크</string>
+    <string name="settings_dynamic_color">Material You 다이나믹 컬러</string>
+    <string name="settings_tech_name">회사명 / 기술자 서명</string>
+    <string name="settings_sync_title">선택적 멀티디바이스 클라우드 동기화</string>
+    <string name="settings_sync_desc" formatted="false">핵심 계산기 및 경로 로그는 100% 오프라인으로 유지됩니다. 테넌트 격리 Firestore를 통해 경로를 동기화하려면 선택적으로 로그인하세요.</string>
+    <string name="settings_btn_google_signin">Google로 로그인</string>
+    <string name="settings_btn_sync_now">경로를 클라우드에 동기화</string>
+    <string name="settings_btn_signout">로그아웃</string>
+    <string name="settings_privacy_policy">개인정보 처리방침</string>
+</resources>

@@ -1,0 +1,5 @@
+Rilascio iniziale v1.0.0:
+• Console LSI in tempo reale &amp; motore di dosaggio chimico esatto
+• Carosello fermate offline &amp; checklist di manutenzione
+• Widget Glance &amp; azioni rapide di completamento notifiche
+• Pro: Cartellini PDF, diagnostica IA Gemini, tendenze LSI a 12 mesi &amp; Cloud Sync

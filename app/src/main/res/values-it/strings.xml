@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AquaRoute</string>
+    <string name="app_subtitle">Console LSI &amp; Percorso</string>
+
+    <!-- Widget & Notification -->
+    <string name="widget_name">AquaRoute Percorso Giornaliero</string>
+    <string name="widget_description">Mostra fermate piscina rimaste, prossimo codice cancello e azione rapida.</string>
+    <string name="widget_remaining_format">%1$d / %2$d rimaste</string>
+    <string name="widget_next_meta_format">Cancello %1$s • LSI %2$s</string>
+    <string name="widget_action_mark_done">Segna prossima fatta</string>
+    <string name="widget_action_quick_log">Registro rapido</string>
+    <string name="widget_all_done">Tutte le fermate di oggi completate</string>
+    <string name="notification_channel_name">Fermata Piscina Attiva</string>
+    <string name="notification_channel_desc">Azione rapida per completare la fermata attiva dalla tendina delle notifiche.</string>
+    <string name="notification_stop_body_format">Cancello %1$s • Ultimo LSI %2$s</string>
+    <string name="notification_action_complete">Segna fermata fatta</string>
+    <string name="shortcut_quick_lsi">Calcolo LSI rapido</string>
+    <string name="shortcut_today_route">Percorso di oggi</string>
+
+    <!-- Top Console & Route Carousel -->
+    <string name="route_progress_format">%1$d/%2$d fermate</string>
+    <string name="btn_add_stop">Aggiungi fermata</string>
+    <string name="btn_ai_diag">IA Striscia &amp; Impianto</string>
+    <string name="btn_door_hanger">Cartellino porta</string>
+    <string name="btn_trends">Tendenze</string>
+    <string name="btn_pro_badge">Pro</string>
+    <string name="btn_pro_active">Pro Attivo</string>
+    <string name="btn_settings">Impostazioni</string>
+    <string name="carousel_section_title">Percorso Piscine di Oggi</string>
+    <string name="carousel_reset_route">Ripristina oggi</string>
+    <string name="stop_gate_prefix">Cancello</string>
+    <string name="stop_done_label">Fatto</string>
+    <string name="stop_pending_label">In corso</string>
+    <string name="stop_pin_notification">Fissa azione fermata</string>
+    <string name="stop_notification_pinned">Fermata attiva fissata alla barra notifiche</string>
+    <string name="stop_notification_disabled">Abilita le notifiche nelle impostazioni di sistema per fissare le azioni</string>
+    <string name="empty_route_title">Nessuna fermata inserita</string>
+    <string name="empty_route_body">Aggiungi la prima piscina per tracciare codici cancello, registri chimici e rapporti in cartoncino.</string>
+
+    <!-- Surface & Shape labels -->
+    <string name="surface_plaster">Intonaco</string>
+    <string name="surface_vinyl">Vinile</string>
+    <string name="surface_fiberglass">Vetroresina</string>
+    <string name="shape_rectangular">Rettangolare</string>
+    <string name="shape_oval">Ovale</string>
+    <string name="shape_kidney">A fagiolo</string>
+    <string name="shape_freeform">Libera</string>
+
+    <!-- Live LSI Gauge & Chemistry Console -->
+    <string name="lsi_console_title">Console Indice LSI in Tempo Reale</string>
+    <string name="lsi_band_corrosive">Corrosivo</string>
+    <string name="lsi_band_balanced">Bilanciato</string>
+    <string name="lsi_band_scale">Incrostante</string>
+    <string name="lsi_target_corridor">Target da -0,30 a +0,30</string>
+    <string name="lsi_carb_alk_format" formatted="false">Alcalinità %1$s ppm</string>
+    <string name="volume_gallons_format">%1$d gal</string>
+    <string name="volume_liters_format">%1$d L</string>
+
+    <string name="chem_ph">pH</string>
+    <string name="chem_temp_f">Temperatura acqua (°F)</string>
+    <string name="chem_temp_c">Temperatura acqua (°C)</string>
+    <string name="chem_ch">Durezza calcica (ppm)</string>
+    <string name="chem_ta">Alcalinità totale (ppm)</string>
+    <string name="chem_cya">Stabilizzante CYA (ppm)</string>
+    <string name="chem_tds">TDS / Sale (ppm)</string>
+    <string name="chem_fc">Cloro libero (ppm)</string>
+
+    <!-- Pool Geometry -->
+    <string name="pool_specs_title">Volume &amp; Superficie Piscina</string>
+    <string name="label_length_ft">Lunghezza (ft)</string>
+    <string name="label_width_ft">Larghezza (ft)</string>
+    <string name="label_depth_ft">Profondità media (ft)</string>
+
+    <!-- Chemical Dosing Prescription -->
+    <string name="dosing_title">Prescrizione Dosaggio Chimico</string>
+    <string name="dosing_balanced_ok">La chimica dell\'acqua rientra nel range ottimale — nessun aggiustamento richiesto.</string>
+    <string name="dose_liquid_chlorine" formatted="false">Cloro liquido (12,5%)</string>
+    <string name="dose_muriatic_acid" formatted="false">Acido muriatico (31,45%)</string>
+    <string name="dose_sodium_bicarb">Bicarbonato di sodio</string>
+    <string name="dose_calcium_chloride">Cloruro di calcio</string>
+    <string name="dose_cya_stabilizer">Stabilizzante CYA</string>
+    <string name="dose_est_cost_format">Spesa chimica stimata: $%1$s</string>
+
+    <!-- Service Checklist & Primary Actions -->
+    <string name="checklist_title">Checklist Manutenzione Fermata</string>
+    <string name="checklist_filter_psi">PSI Filtro</string>
+    <string name="checklist_skimmer">Cesti svuotati</string>
+    <string name="checklist_brush">Pareti spazzolate</string>
+    <string name="checklist_vacuum">Aspirato</string>
+    <string name="checklist_notes_hint">Note cancello / attrezzatura per la prossima visita...</string>
+    <string name="btn_save_log">Salva &amp; Registra fermata</string>
+    <string name="btn_sms_recap">Riepilogo SMS</string>
+    <string name="msg_stop_logged">Lettura salvata e fermata contrassegnata come completata</string>
+    <string name="msg_recap_copied">Riepilogo SMS per il proprietario copiato</string>
+
+    <!-- Add/Edit Stop Sheet -->
+    <string name="sheet_add_stop_title">Aggiungi Fermata</string>
+    <string name="sheet_edit_stop_title">Modifica Fermata</string>
+    <string name="field_pool_name">Nome Piscina / Proprietà</string>
+    <string name="field_owner_name">Nome Proprietario</string>
+    <string name="field_address">Indirizzo</string>
+    <string name="field_gate_code">Codice Cancello / Accesso</string>
+    <string name="btn_save_stop">Salva Fermata</string>
+    <string name="btn_delete_stop">Elimina Fermata</string>
+    <string name="confirm_delete_title">Eliminare la fermata?</string>
+    <string name="confirm_delete_body">Questa operazione rimuove la fermata e la cronologia chimica locale.</string>
+    <string name="btn_cancel">Annulla</string>
+    <string name="btn_confirm">Conferma</string>
+
+    <!-- Door Hanger & Export Sheet -->
+    <string name="door_hanger_title">Rapporto Cartellino Porta</string>
+    <string name="door_hanger_subtitle">Riepilogo offline con quadrante LSI, chimica &amp; foto</string>
+    <string name="btn_pick_before_photo">Foto Prima</string>
+    <string name="btn_pick_after_photo">Foto Dopo</string>
+    <string name="photo_attached_label">Allegata</string>
+    <string name="btn_share_sms">Condividi Testo / SMS</string>
+    <string name="btn_export_pdf">Esporta PDF Cartellino</string>
+    <string name="btn_export_csv">Esporta Registri CSV</string>
+    <string name="btn_export_json">Backup JSON</string>
+    <string name="btn_import_json">Importa JSON</string>
+    <string name="pro_gate_pdf_hint">Pro sblocca cartellini PDF brandizzati &amp; foto prima/dopo</string>
+    <string name="msg_pdf_ready">PDF cartellino pronto per la condivisione</string>
+    <string name="msg_csv_ready">Registri CSV pronti per la condivisione</string>
+    <string name="msg_json_ready">Backup JSON pronto per la condivisione</string>
+    <string name="msg_import_ok_format">Importate %1$d fermate piscina</string>
+
+    <!-- AI Diagnostics Sheet -->
+    <string name="ai_sheet_title">Dottore IA per Strisce &amp; Impianti</string>
+    <string name="ai_sheet_subtitle">Offerto da Gemini 2.5 Flash • Selezione foto + checklist sintomi</string>
+    <string name="ai_pick_photo">Seleziona foto striscia o cella salina</string>
+    <string name="ai_symptom_hint">Descrivi alghe verdi, errore cella salina o acqua torbida...</string>
+    <string name="ai_btn_analyze">Analizza Chimica &amp; Impianto</string>
+    <string name="ai_btn_apply_readings">Applica letture alla console LSI</string>
+    <string name="ai_offline_badge">Modalità Anteprima Offline</string>
+    <string name="ai_live_badge">Analisi Gemini in Tempo Reale</string>
+    <string name="ai_pro_required">Aggiorna a Pro per sbloccare la diagnostica IA</string>
+
+    <!-- Trends & Profitability Sheet -->
+    <string name="trends_title">Tendenze LSI &amp; Redditività a 12 Mesi</string>
+    <string name="trends_subtitle">Corridoio di saturazione storico &amp; costo chimico per fermata</string>
+    <string name="trends_avg_cost_format">Spesa media / Visita: $%1$s</string>
+    <string name="trends_total_logs_format">%1$d visite registrate</string>
+    <string name="trends_save_template">Salva modello percorso corrente</string>
+    <string name="trends_template_hint">Nome modello (es. Martedì Nord)</string>
+    <string name="trends_no_templates">Nessun modello di percorso salvato.</string>
+    <string name="trends_pro_required">Aggiorna a Pro per sbloccare tendenze e modelli di percorso</string>
+
+    <!-- Paywall Sheet -->
+    <string name="paywall_title">AquaRoute Pro</string>
+    <string name="paywall_subtitle">Progettato per professionisti singoli e flotte di tecnici</string>
+    <string name="paywall_feature_1">Cartellini PDF personalizzati con quadrante LSI &amp; foto prima/dopo</string>
+    <string name="paywall_feature_2">Risoluzione problemi con Gemini 2.5 Flash per strisce e celle saline</string>
+    <string name="paywall_feature_3">Grafici tendenza LSI a 12 mesi &amp; analisi costi chimici per fermata</string>
+    <string name="paywall_feature_4">Backup Cloud Firestore multi-dispositivo isolato per tenant</string>
+    <string name="paywall_best_value">MIGLIOR VALORE</string>
+    <string name="paywall_monthly">Piano Mensile</string>
+    <string name="paywall_yearly">Piano Annuale</string>
+    <string name="paywall_lifetime">Sblocco a Vita</string>
+    <string name="paywall_restore">Ripristina Acquisti</string>
+    <string name="paywall_qa_preview">Anteprima Pro Offline / QA</string>
+    <string name="paywall_qa_preview_desc">Anteprima di tutte le funzioni Pro offline per verifica sul campo</string>
+
+    <!-- Settings & Cloud Sync Sheet -->
+    <string name="settings_title">Impostazioni &amp; Sincronizzazione Cloud</string>
+    <string name="settings_units_title">Unità di Misura</string>
+    <string name="settings_imperial">US Imperiale (°F, gal, oz)</string>
+    <string name="settings_metric">Metrico (°C, L, g)</string>
+    <string name="settings_theme_title">Aspetto</string>
+    <string name="settings_theme_system">Sistema</string>
+    <string name="settings_theme_light">Chiaro</string>
+    <string name="settings_theme_dark">Scuro</string>
+    <string name="settings_dynamic_color">Colore Dinamico Material You</string>
+    <string name="settings_tech_name">Azienda / Firma Tecnico</string>
+    <string name="settings_sync_title">Sync Cloud Multi-Dispositivo Opzionale</string>
+    <string name="settings_sync_desc" formatted="false">Calcolatore e registri rimangono offline al 100%. Accedi facoltativamente per sincronizzare i percorsi tramite Firestore isolato.</string>
+    <string name="settings_btn_google_signin">Accedi con Google</string>
+    <string name="settings_btn_sync_now">Sincronizza Percorso sul Cloud</string>
+    <string name="settings_btn_signout">Disconnetti</string>
+    <string name="settings_privacy_policy">Informativa sulla Privacy</string>
+</resources>

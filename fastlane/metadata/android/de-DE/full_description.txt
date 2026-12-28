@@ -1,0 +1,13 @@
+Pflegen Sie private Swimmingpools in Sekundenschnelle — selbst in Funklöchern. AquaRoute kombiniert eine Live-Sättigungsindex-Konsole (LSI), einen exakten chemischen Dosierungsrechner und eine tägliche Pool-Wartungscheckliste in einer zuverlässigen, offline-fähigen Feld-App.
+
+HAUPTFUNKTIONEN (100 % OFFLINE, KEINE WERBUNG, KEIN LOGIN)
+• Live-LSI-Messkonsole: Verfolgen Sie, wie der Sättigungsbogen zwischen Korrosiv (-0,50), Ausgeglichen (-0,30 bis +0,30) und Kalkbildend (+0,50) umschaltet, während Sie pH-Wert, Temperatur, Calciumhärte, Alkalinität, CYA und Salz anpassen.
+• Chemische Dosierung nach Oberfläche &amp; Form: Berechnen Sie exakte fl oz, oz und lbs (oder metrisch mL &amp; g) für Flüssigchlor (12,5 %), Salzsäure (31,45 %), Natriumbicarbonat, Calciumchlorid und CYA-Stabilisator für Putz-, Vinyl- und Fiberglaspools.
+• Horizontale Routen-Karussellansicht: Wischen Sie durch Stopps mit Torcodes, Filter-PSI, Skimmer/Bürsten-Checklisten und direktem SMS-Zusammenfassungsversand an Hausbesitzer.
+• Native Android-Superkräfte: Jetpack Glance Startbildschirm-Widget für verbleibende Stopps und Benachrichtigungs-Schnellaktionen.
+
+AQUAROUTE PRO (OPTIONALE ERWEITERUNG)
+• Professionelle PDF-Türhänger mit LSI-Skala, Chemietabelle und Vorher/Nachher-Fotos.
+• KI-Teststreifen- &amp; Salzzellen-Fehlersuche powered by Gemini 2.5 Flash.
+• 12-Monats-LSI-Trends, Chemiekostenanalysen pro Stopp und Routenvorlagen.
+• Optionaler, mandantengetrennter Google Cloud-Sync über mehrere Geräte hinweg.

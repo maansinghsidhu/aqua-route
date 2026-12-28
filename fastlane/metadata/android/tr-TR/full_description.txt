@@ -1,0 +1,13 @@
+Arka bahçe havuzlarını saniyeler içinde dengeleyin — kör noktalar da dahil. AquaRoute, canlı Langelier Doygunluk İndeksi (LSI) göstergesini, tam kimyasal dozaj hesaplayıcısını ve günlük rota kontrol listesini tek bir çevrimdışı konsolda birleştirir.
+
+TEMEL ÖZELLİKLER (%100 ÇEVRİMDIŞI, REKLAM YOK, GİRİŞ ZORUNLULUĞU YOK)
+• Canlı LSI Gösterge Konsolu: pH, sıcaklık, kalsiyum sertliği, alkalinite ve CYA değerlerini ayarladıkça doygunluk yayının Aşındırıcı (-0.50), Dengeli (-0.30 ila +0.30) ve Kireç Oluşturan (+0.50) arasında yumuşakça kaydığını görün.
+• Yüzey &amp; Şekil Bazlı Kimyasal Dozaj: Sıvı klor (%12.5), tuz ruhu (%31.45), sodyum bikarbonat, kalsiyum klorür ve CYA stabilizatörü için sıva, vinil ve fiberglas havuzlarda tam ml/g veya oz/lbs hesaplayın.
+• Yatay Rota Durak Karuselü: Kapı kodları, filtre PSI değerleri, sepet/fırça tikleri ve ev sahibi SMS özet paylaşımı ile durakları kaydırın.
+• Yerel Android Yetenekleri: Kalan durakları gösteren Jetpack Glance ana ekran widget'ı ve bildirim paneli hızlı tamamlama eylemleri.
+
+AQUAROUTE PRO (İSTEĞE BAĞLI YÜKSELTME)
+• LSI kadranı, kimya tablosu ve önce/sonra fotoğraflarıyla markalı PDF kapı askısı raporları.
+• Gemini 2.5 Flash destekli yapay zeka test çubuğu &amp; tuz hücresi sorun gidericisi.
+• 12 aylık LSI trend grafikleri, durak başına kimyasal maliyet analizi ve özel rota şablonları.
+• Cihazlar arası isteğe bağlı kiracı izole Google Cloud Senkronizasyonu.

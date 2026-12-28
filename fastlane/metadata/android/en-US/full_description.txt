@@ -1,0 +1,13 @@
+Balance backyard pools in seconds—even in rural dead zones. AquaRoute combines a live Langelier Saturation Index (LSI) gauge, exact chemical dosing calculator, and daily pool route checklist in one calm, offline-first field console.
+
+KEY FREE FEATURES (100% OFFLINE, ZERO ADS, NO FORCED LOGIN)
+• Live Semicircular LSI Gauge: Watch the saturation arc shift smoothly between Corrosive (-0.50), Balanced (-0.30 to +0.30), and Scale Forming (+0.50) as you adjust pH, Temperature, Calcium Hardness, Total Alkalinity, CYA, and TDS/Salt.
+• Surface & Shape Chemical Dosing: Compute exact fl oz, oz, and lbs (or Metric mL & g) for Liquid Chlorine (12.5%), Muriatic Acid (31.45%), Sodium Bicarbonate, Calcium Chloride, and CYA Stabilizer across Plaster, Vinyl, and Fiberglass pools.
+• Horizontal Route Stop Carousel: Swipe stops with gate codes, filter PSI, basket/brush/vacuum ticks, and instant homeowner SMS recap copy/share.
+• Native Android Superpowers: Jetpack Glance home screen widget showing remaining stops and next gate code, plus notification shade quick-complete actions.
+
+AQUAROUTE PRO (OPTIONAL UPGRADE)
+• Branded PDF Door-Hanger Reports with LSI dial, chemistry table, and before/after Photo Picker images.
+• AI Test-Strip & Salt-Cell Troubleshooter powered by Gemini 2.5 Flash.
+• 12-month LSI trend charts, chemical cost-per-stop profitability, and custom route templates.
+• Optional tenant-isolated Google Cloud Sync across devices.
