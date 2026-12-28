@@ -206,7 +206,11 @@ private fun PoolSpecsCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(text = stringResource(R.string.pool_specs_title), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    text = stringResource(R.string.pool_specs_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(1f),
+                )
                 Surface(shape = MaterialTheme.shapes.small, color = MaterialTheme.colorScheme.primaryContainer) {
                     val volText = if (unitSystem == UnitSystem.METRIC) {
                         stringResource(R.string.volume_liters_format, LsiEngine.gallonsToLiters(volumeGallons).toInt())
@@ -272,7 +276,11 @@ private fun DosingPrescriptionCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(text = stringResource(R.string.dosing_title), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    text = stringResource(R.string.dosing_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(1f),
+                )
                 Text(
                     text = stringResource(
                         R.string.dose_est_cost_format,
@@ -362,7 +370,11 @@ private fun ServiceChecklistCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(text = stringResource(R.string.checklist_filter_psi), style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    text = stringResource(R.string.checklist_filter_psi),
+                    style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier.weight(1f),
+                )
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     IconButton(
                         onClick = { onUpdateChecklist { it.copy(filterPsi = (it.filterPsi - 1).coerceIn(0, 60)) } },

@@ -1,0 +1,62 @@
+appId: com.northfield.aquaroute
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "chip_pro_paywall"
+    timeout: 15000
+- tapOn:
+    id: "chip_pro_paywall"
+- extendedWaitUntil:
+    visible:
+      id: "txt_paywall_title"
+    timeout: 8000
+- swipe:
+    start: "10%, 82%"
+    end: "10%, 30%"
+    duration: 450
+- extendedWaitUntil:
+    visible:
+      id: "switch_qa_pro_preview"
+    timeout: 8000
+- tapOn:
+    id: "switch_qa_pro_preview"
+- pressKey: back
+- extendedWaitUntil:
+    visible:
+      id: "chip_door_hanger"
+    timeout: 8000
+- tapOn:
+    id: "chip_door_hanger"
+- extendedWaitUntil:
+    visible:
+      id: "txt_door_hanger_title"
+    timeout: 8000
+- assertVisible:
+    id: "card_door_hanger_preview"
+- assertVisible:
+    id: "txt_door_hanger_recap"
+- takeScreenshot: "03-door-hanger-pro-preview"
+- pressKey: back
+- extendedWaitUntil:
+    visible:
+      id: "chip_ai_doctor"
+    timeout: 8000
+- tapOn:
+    id: "chip_ai_doctor"
+- extendedWaitUntil:
+    visible:
+      id: "btn_ai_analyze"
+    timeout: 8000
+- tapOn:
+    id: "btn_ai_analyze"
+- swipe:
+    start: "10%, 80%"
+    end: "10%, 35%"
+    duration: 450
+- extendedWaitUntil:
+    visible:
+      id: "card_ai_result"
+    timeout: 10000
+- takeScreenshot: "03-ai-doctor-offline-preview"

@@ -1,0 +1,57 @@
+appId: com.northfield.aquaroute
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "stop_card_0"
+    timeout: 15000
+- assertVisible:
+    id: "txt_route_progress"
+- swipe:
+    start: "6%, 82%"
+    end: "6%, 22%"
+    duration: 500
+- swipe:
+    start: "6%, 82%"
+    end: "6%, 22%"
+    duration: 500
+- swipe:
+    start: "6%, 82%"
+    end: "6%, 22%"
+    duration: 500
+- swipe:
+    start: "6%, 82%"
+    end: "6%, 22%"
+    duration: 500
+- extendedWaitUntil:
+    visible:
+      id: "btn_save_log_stop"
+    timeout: 8000
+- tapOn:
+    id: "btn_psi_plus"
+- tapOn:
+    id: "chip_check_vacuum"
+- tapOn:
+    id: "btn_save_log_stop"
+- swipe:
+    start: "6%, 25%"
+    end: "6%, 85%"
+    duration: 450
+- swipe:
+    start: "6%, 25%"
+    end: "6%, 85%"
+    duration: 450
+- swipe:
+    start: "6%, 25%"
+    end: "6%, 85%"
+    duration: 450
+- swipe:
+    start: "6%, 25%"
+    end: "6%, 85%"
+    duration: 450
+- extendedWaitUntil:
+    visible:
+      text: "2/3 stops"
+    timeout: 8000
+- takeScreenshot: "02-route-stop-saved"

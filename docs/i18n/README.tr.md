@@ -11,5 +11,5 @@
 
 ## Gizlilik &amp; Destek
 - **Geliştirici:** Northfield Software LTD (Birmingham, İngiltere)
-- **Destek:** `maanindersinghsidhu@gmail.com`
+- **Destek:** `support@northfieldsoftware.co.uk`
 - **Gizlilik Politikası:** [PRIVACY_POLICY.tr.md](PRIVACY_POLICY.tr.md)

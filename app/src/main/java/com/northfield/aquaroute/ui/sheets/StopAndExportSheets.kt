@@ -41,10 +41,11 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -73,26 +74,30 @@ fun AddEditStopSheet(
     onSave: (String, String, String, String, PoolShape, PoolSurface, Double, Double, Double) -> Unit,
     onDelete: (() -> Unit)?,
 ) {
-    var poolName by remember(existingStop?.id) { mutableStateOf(existingStop?.poolName.orEmpty()) }
-    var ownerName by remember(existingStop?.id) { mutableStateOf(existingStop?.ownerName.orEmpty()) }
-    var address by remember(existingStop?.id) { mutableStateOf(existingStop?.address.orEmpty()) }
-    var gateCode by remember(existingStop?.id) { mutableStateOf(existingStop?.gateCode.orEmpty()) }
-    var shape by remember(existingStop?.id) {
+    var poolName by rememberSaveable(existingStop?.id) { mutableStateOf(existingStop?.poolName.orEmpty()) }
+    var ownerName by rememberSaveable(existingStop?.id) { mutableStateOf(existingStop?.ownerName.orEmpty()) }
+    var address by rememberSaveable(existingStop?.id) { mutableStateOf(existingStop?.address.orEmpty()) }
+    var gateCode by rememberSaveable(existingStop?.id) { mutableStateOf(existingStop?.gateCode.orEmpty()) }
+    var shape by rememberSaveable(existingStop?.id) {
         mutableStateOf(
             existingStop?.let { runCatching { PoolShape.valueOf(it.shape) }.getOrNull() } ?: PoolShape.RECTANGULAR,
         )
     }
-    var surface by remember(existingStop?.id) {
+    var surface by rememberSaveable(existingStop?.id) {
         mutableStateOf(
             existingStop?.let { runCatching { PoolSurface.valueOf(it.surface) }.getOrNull() } ?: PoolSurface.PLASTER,
         )
     }
-    var lengthStr by remember(existingStop?.id) { mutableStateOf((existingStop?.lengthFt ?: 32.0).toInt().toString()) }
-    var widthStr by remember(existingStop?.id) { mutableStateOf((existingStop?.widthFt ?: 16.0).toInt().toString()) }
-    var depthStr by remember(existingStop?.id) {
+    var lengthStr by rememberSaveable(existingStop?.id) {
+        mutableStateOf((existingStop?.lengthFt ?: 32.0).toInt().toString())
+    }
+    var widthStr by rememberSaveable(existingStop?.id) {
+        mutableStateOf((existingStop?.widthFt ?: 16.0).toInt().toString())
+    }
+    var depthStr by rememberSaveable(existingStop?.id) {
         mutableStateOf(String.format(Locale.US, "%.1f", existingStop?.avgDepthFt ?: 5.0))
     }
-    var showDeleteConfirm by remember { mutableStateOf(false) }
+    var showDeleteConfirm by rememberSaveable { mutableStateOf(false) }
 
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
@@ -320,8 +325,9 @@ fun DoorHangerSheet(
     val jsonImportPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         uri?.let(onImportJson)
     }
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()

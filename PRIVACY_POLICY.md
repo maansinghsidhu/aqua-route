@@ -3,7 +3,7 @@
 **Effective Date:** December 28, 2026  
 **Developer:** Northfield Software LTD  
 **Address:** 89 Queens Head Road, Birmingham, UK  
-**Contact Email:** maanindersinghsidhu@gmail.com  
+**Contact Email:** support@northfieldsoftware.co.uk  
 **Phone:** +447821354276  
 
 ## 1. Offline-First Architecture
@@ -20,4 +20,4 @@ AquaRoute does not request camera, location, contacts, or broad storage permissi
 In-app subscriptions and lifetime unlocks (`aquaroute_pro_monthly`, `aquaroute_pro_yearly`, `aquaroute_pro_lifetime`) are processed securely by Google Play Billing. Northfield Software LTD does not collect or store payment card details.
 
 ## 5. Data Export, Deletion & Contact
-You can export your full route and chemistry logs as CSV or JSON anytime, or delete individual pool stops directly in the app. For data deletion requests or privacy questions, email **maanindersinghsidhu@gmail.com**.
+You can export your full route and chemistry logs as CSV or JSON anytime, or delete individual pool stops directly in the app. For data deletion requests or privacy questions, email **support@northfieldsoftware.co.uk**.

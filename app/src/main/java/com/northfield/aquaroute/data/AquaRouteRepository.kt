@@ -404,7 +404,19 @@ class AquaRouteRepository(
     suspend fun importJsonUri(uri: Uri): Result<Int> = withContext(Dispatchers.IO) {
         runCatching {
             val bytes = context.contentResolver.openInputStream(uri)?.use { stream ->
-                stream.readBytes()
+                val out = java.io.ByteArrayOutputStream()
+                val buf = ByteArray(8192)
+                var total = 0
+                while (true) {
+                    val read = stream.read(buf)
+                    if (read <= 0) break
+                    total += read
+                    if (total > CsvSanitizer.MAX_IMPORT_BYTES) {
+                        error("Import exceeds ${CsvSanitizer.MAX_IMPORT_BYTES / 1024} KB limit")
+                    }
+                    out.write(buf, 0, read)
+                }
+                out.toByteArray()
             } ?: error("Unable to open selected file")
             val jsonText = CsvSanitizer.validateImportPayload(bytes).getOrThrow()
             val payload = json.decodeFromString<AquaRouteBackupPayload>(jsonText)

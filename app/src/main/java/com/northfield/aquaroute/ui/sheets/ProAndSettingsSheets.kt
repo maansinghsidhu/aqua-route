@@ -10,6 +10,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -43,10 +45,11 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -57,6 +60,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
+import com.northfield.aquaroute.BuildConfig
 import com.northfield.aquaroute.R
 import com.northfield.aquaroute.data.billing.BillingSku
 import com.northfield.aquaroute.domain.ThemeMode
@@ -82,8 +86,9 @@ fun AiDiagnosticsSheet(
         uri?.let { onPickPhoto(it.toString()) }
     }
     val editor = state.editor
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -190,7 +195,7 @@ fun TrendsSheet(
     onDeleteTemplate: (String) -> Unit,
     onOpenPaywall: () -> Unit,
 ) {
-    var templateName by remember { mutableStateOf("") }
+    var templateName by rememberSaveable { mutableStateOf("") }
     val stopLogs = state.activeStop?.let { stop -> state.logs.filter { it.stopId == stop.id } } ?: state.logs
     val avgCost = if (stopLogs.isEmpty()) 0.0 else stopLogs.map { it.estimatedCostUsd }.average()
 
@@ -294,8 +299,9 @@ fun PaywallSheet(
 ) {
     val activity = LocalActivity.current
     val prices = state.billing.pricesBySku
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -359,25 +365,27 @@ fun PaywallSheet(
                 onClick = onRestore,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_restore_purchases"),
             ) { Text(stringResource(R.string.paywall_restore)) }
-            Surface(
-                shape = MaterialTheme.shapes.medium,
-                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Row(modifier = Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(stringResource(R.string.paywall_qa_preview), style = MaterialTheme.typography.titleSmall)
-                        Text(
-                            text = stringResource(R.string.paywall_qa_preview_desc),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            if (BuildConfig.DEBUG) {
+                Surface(
+                    shape = MaterialTheme.shapes.medium,
+                    color = MaterialTheme.colorScheme.surfaceContainerLow,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Row(modifier = Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(stringResource(R.string.paywall_qa_preview), style = MaterialTheme.typography.titleSmall)
+                            Text(
+                                text = stringResource(R.string.paywall_qa_preview_desc),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        Switch(
+                            checked = state.preferences.debugProPreview,
+                            onCheckedChange = onToggleQaPreview,
+                            modifier = Modifier.testTag("switch_qa_pro_preview"),
                         )
                     }
-                    Switch(
-                        checked = state.preferences.debugProPreview,
-                        onCheckedChange = onToggleQaPreview,
-                        modifier = Modifier.testTag("switch_qa_pro_preview"),
-                    )
                 }
             }
             Spacer(modifier = Modifier.height(12.dp))
@@ -419,7 +427,7 @@ private fun PlanOptionCard(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class, ExperimentalLayoutApi::class)
 @Composable
 fun SettingsSyncSheet(
     state: AquaRouteUiState,
@@ -434,7 +442,7 @@ fun SettingsSyncSheet(
 ) {
     val context = LocalContext.current
     val activity = LocalActivity.current
-    var techNameInput by remember(state.preferences.techSignatureName) {
+    var techNameInput by rememberSaveable(state.preferences.techSignatureName) {
         mutableStateOf(state.preferences.techSignatureName)
     }
 
@@ -451,7 +459,7 @@ fun SettingsSyncSheet(
         ) {
             Text(text = stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineSmall)
             Text(text = stringResource(R.string.settings_units_title), style = MaterialTheme.typography.titleSmall)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 FilterChip(
                     selected = state.preferences.unitSystem == UnitSystem.IMPERIAL,
                     onClick = { onSelectUnit(UnitSystem.IMPERIAL) },
@@ -466,7 +474,7 @@ fun SettingsSyncSheet(
                 )
             }
             Text(text = stringResource(R.string.settings_theme_title), style = MaterialTheme.typography.titleSmall)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 listOf(
                     ThemeMode.SYSTEM to R.string.settings_theme_system,
                     ThemeMode.LIGHT to R.string.settings_theme_light,
@@ -485,7 +493,11 @@ fun SettingsSyncSheet(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(text = stringResource(R.string.settings_dynamic_color), style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    text = stringResource(R.string.settings_dynamic_color),
+                    style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier.weight(1f),
+                )
                 Switch(checked = state.preferences.dynamicColorEnabled, onCheckedChange = onToggleDynamicColor)
             }
             OutlinedTextField(

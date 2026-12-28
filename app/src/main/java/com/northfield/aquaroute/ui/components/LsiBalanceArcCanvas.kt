@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -119,7 +120,7 @@ fun LsiBalanceArcCanvas(
                 Text(text = stringResource(R.string.lsi_console_title), style = MaterialTheme.typography.titleMedium)
                 Box(
                     modifier = Modifier
-                        .background(animatedBandColor.copy(alpha = 0.16f), RoundedCornerShape(12.dp))
+                        .background(animatedBandColor.copy(alpha = 0.12f), RoundedCornerShape(12.dp))
                         .padding(horizontal = 10.dp, vertical = 4.dp),
                 ) {
                     Text(
@@ -166,10 +167,10 @@ private fun LsiArcBox(
     val needleDotBorder = MaterialTheme.colorScheme.surfaceContainerLowest
 
     Box(
-        modifier = Modifier.fillMaxWidth().height(174.dp),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 186.dp),
         contentAlignment = Alignment.BottomCenter,
     ) {
-        Canvas(modifier = Modifier.fillMaxWidth().height(166.dp).testTag("canvas_lsi_arc")) {
+        Canvas(modifier = Modifier.fillMaxWidth().height(178.dp).testTag("canvas_lsi_arc")) {
             val strokePx = 18.dp.toPx()
             val diameter = minOf(size.width - strokePx * 2f, (size.height - 16.dp.toPx()) * 2f)
             val topLeft = Offset((size.width - diameter) / 2f, size.height - diameter / 2f - 10.dp.toPx())
@@ -229,7 +230,10 @@ private fun LsiArcBox(
             drawCircle(color = animatedBandColor, radius = 8.dp.toPx(), center = tip)
         }
 
-        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(bottom = 12.dp)) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.padding(top = 56.dp, bottom = 8.dp),
+        ) {
             Text(
                 text = formattedLsi,
                 style = MaterialTheme.typography.displaySmall,

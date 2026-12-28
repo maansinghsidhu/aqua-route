@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.northfield.aquaroute.BuildConfig
 import com.northfield.aquaroute.domain.ThemeMode
 import com.northfield.aquaroute.domain.UnitSystem
 import kotlinx.coroutines.Dispatchers
@@ -31,7 +32,7 @@ data class UserPreferencesState(
     val techSignatureName: String = "Northfield Pool Care",
 ) {
     val isProActive: Boolean
-        get() = billingEntitledPro || debugProPreview
+        get() = billingEntitledPro || (BuildConfig.DEBUG && debugProPreview)
 }
 
 class AquaRoutePreferences(private val context: Context) {

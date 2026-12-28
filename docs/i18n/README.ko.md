@@ -16,5 +16,5 @@
 
 ## 개인정보 처리방침 &amp; 지원
 - **개발사:** Northfield Software LTD (영국 버밍엄)
-- **지원 문의:** `maanindersinghsidhu@gmail.com`
+- **지원 문의:** `support@northfieldsoftware.co.uk`
 - **개인정보 처리방침:** [PRIVACY_POLICY.ko.md](PRIVACY_POLICY.ko.md)

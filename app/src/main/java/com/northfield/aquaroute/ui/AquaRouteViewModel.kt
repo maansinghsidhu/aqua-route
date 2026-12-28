@@ -41,8 +41,12 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 import java.util.UUID
 
+@Serializable
 enum class ActiveSheet {
     ADD_STOP,
     EDIT_STOP,
@@ -53,12 +57,14 @@ enum class ActiveSheet {
     SETTINGS,
 }
 
+@Serializable
 enum class ExportKind {
     PDF,
     CSV,
     JSON,
 }
 
+@Serializable
 data class ConsoleEditorState(
     val activeStopId: String? = null,
     val reading: WaterReading = WaterReading(),
@@ -93,6 +99,7 @@ data class AquaRouteUiState(
 }
 
 private const val KEY_ACTIVE_STOP_ID = "active_stop_id"
+private const val KEY_EDITOR_STATE_JSON = "editor_state_json"
 
 class AquaRouteViewModel @JvmOverloads constructor(
     application: Application,
@@ -104,9 +111,15 @@ class AquaRouteViewModel @JvmOverloads constructor(
     private val aiService = PoolAiDiagnosticService(appContext)
     private val syncRepository = CloudSyncRepository(appContext, repository.preferences)
     private val exportCoordinator = RouteExportCoordinator(appContext)
+    private val stateJson = Json { ignoreUnknownKeys = true }
+
+    private val restoredEditor: ConsoleEditorState? = savedStateHandle.get<String>(KEY_EDITOR_STATE_JSON)?.let { raw ->
+        runCatching { stateJson.decodeFromString<ConsoleEditorState>(raw) }.getOrNull()
+    }
 
     private val editorState = MutableStateFlow(
-        ConsoleEditorState(activeStopId = savedStateHandle[KEY_ACTIVE_STOP_ID]),
+        restoredEditor?.copy(aiLoading = false, snackbarMessage = null)
+            ?: ConsoleEditorState(activeStopId = savedStateHandle[KEY_ACTIVE_STOP_ID]),
     )
 
     private data class RepoCombined(
@@ -137,13 +150,15 @@ class AquaRouteViewModel @JvmOverloads constructor(
     init {
         viewModelScope.launch {
             repository.ensureSeededIfEmpty()
-            val prefs = repository.preferences.getSnapshot()
-            val stops = withContext(Dispatchers.IO) {
-                AquaRouteDatabase.getInstance(appContext).aquaRouteDao().getAllStops()
+            if (restoredEditor == null) {
+                val prefs = repository.preferences.getSnapshot()
+                val stops = withContext(Dispatchers.IO) {
+                    AquaRouteDatabase.getInstance(appContext).aquaRouteDao().getAllStops()
+                }
+                val chosen = stops.firstOrNull { it.id == (editorState.value.activeStopId ?: prefs.activeStopId) }
+                    ?: stops.firstOrNull()
+                chosen?.let(::loadStopIntoEditor)
             }
-            val chosen = stops.firstOrNull { it.id == (editorState.value.activeStopId ?: prefs.activeStopId) }
-                ?: stops.firstOrNull()
-            chosen?.let(::loadStopIntoEditor)
         }
         billingManager.startAndRefresh()
         syncRepository.refreshSessionState()
@@ -192,12 +207,23 @@ class AquaRouteViewModel @JvmOverloads constructor(
         }
     }
 
+    private fun persistEditorSnapshot(state: ConsoleEditorState) {
+        savedStateHandle[KEY_ACTIVE_STOP_ID] = state.activeStopId
+        runCatching {
+            savedStateHandle[KEY_EDITOR_STATE_JSON] = stateJson.encodeToString(
+                state.copy(aiLoading = false, snackbarMessage = null),
+            )
+        }
+    }
+
     fun updateEditor(transform: (ConsoleEditorState) -> ConsoleEditorState) {
-        editorState.update(transform)
+        editorState.update { current ->
+            transform(current).also(::persistEditorSnapshot)
+        }
     }
 
     fun setSheet(sheet: ActiveSheet?) {
-        editorState.update { it.copy(activeSheet = sheet) }
+        updateEditor { it.copy(activeSheet = sheet) }
     }
 
     fun saveStopMetadata(

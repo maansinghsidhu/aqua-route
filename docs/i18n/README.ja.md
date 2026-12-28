@@ -16,5 +16,5 @@
 
 ## プライバシー &amp; サポート
 - **開発元：** Northfield Software LTD (英国バーミンガム)
-- **サポート：** `maanindersinghsidhu@gmail.com`
+- **サポート：** `support@northfieldsoftware.co.uk`
 - **プライバシーポリシー：** [PRIVACY_POLICY.ja.md](PRIVACY_POLICY.ja.md)

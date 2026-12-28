@@ -1,5 +1,10 @@
 package com.northfield.aquaroute.ui
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -10,7 +15,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -37,11 +42,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import com.northfield.aquaroute.R
 import com.northfield.aquaroute.ui.components.LsiBalanceArcCanvas
 import com.northfield.aquaroute.ui.components.LsiConsoleCallbacks
@@ -60,8 +67,19 @@ fun AquaRouteScreen(
     state: AquaRouteUiState,
     viewModel: AquaRouteViewModel,
 ) {
+    val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
     val snackbarMessage = state.editor.snackbarMessage
+    val notifPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission(),
+    ) { granted ->
+        if (granted) {
+            viewModel.pinActiveStopNotification()
+        } else {
+            val msg = context.getString(R.string.stop_notification_disabled)
+            viewModel.updateEditor { it.copy(snackbarMessage = msg) }
+        }
+    }
 
     LaunchedEffect(snackbarMessage) {
         if (snackbarMessage != null) {
@@ -101,8 +119,8 @@ fun AquaRouteScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
+                .imePadding()
                 .verticalScroll(rememberScrollState())
-                .navigationBarsPadding()
                 .padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
@@ -117,7 +135,16 @@ fun AquaRouteScreen(
                 },
                 onPinNotification = { stop ->
                     viewModel.selectStop(stop)
-                    viewModel.pinActiveStopNotification()
+                    val hasNotifPerm = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+                        ContextCompat.checkSelfPermission(
+                            context,
+                            Manifest.permission.POST_NOTIFICATIONS,
+                        ) == PackageManager.PERMISSION_GRANTED
+                    if (hasNotifPerm) {
+                        viewModel.pinActiveStopNotification()
+                    } else {
+                        notifPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    }
                 },
                 onAddStopClick = { viewModel.setSheet(ActiveSheet.ADD_STOP) },
                 onResetTodayClick = viewModel::resetTodayRoute,

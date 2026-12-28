@@ -16,5 +16,5 @@
 
 ## गोपनीयता और सहायता
 - **डेवलपर:** Northfield Software LTD (बर्मिंघम, UK)
-- **सहायता:** `maanindersinghsidhu@gmail.com`
+- **सहायता:** `support@northfieldsoftware.co.uk`
 - **गोपनीयता नीति:** [PRIVACY_POLICY.hi.md](PRIVACY_POLICY.hi.md)

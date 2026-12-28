@@ -3,7 +3,7 @@
 **Tanggal Efektif:** 28 Desember 2026  
 **Pengembang:** Northfield Software LTD  
 **Alamat:** 89 Queens Head Road, Birmingham, UK  
-**Email Kontak:** maanindersinghsidhu@gmail.com  
+**Email Kontak:** support@northfieldsoftware.co.uk  
 **Telepon:** +447821354276  
 
 ## 1. Arsitektur Offline-First
@@ -20,4 +20,4 @@ AquaRoute tidak meminta izin kamera, lokasi, kontak, atau penyimpanan luas. Saat
 Langganan dalam aplikasi dan pembukaan kunci seumur hidup (`aquaroute_pro_monthly`, `aquaroute_pro_yearly`, `aquaroute_pro_lifetime`) diproses secara aman oleh Google Play Billing. Northfield Software LTD tidak mengumpulkan atau menyimpan detail kartu pembayaran.
 
 ## 5. Ekspor Data, Penghapusan & Kontak
-Anda dapat mengekspor rute lengkap dan log kimia sebagai CSV atau JSON kapan saja, atau menghapus perhentian kolam individual secara langsung di dalam aplikasi. Untuk permintaan penghapusan data atau pertanyaan privasi, email **maanindersinghsidhu@gmail.com**.
+Anda dapat mengekspor rute lengkap dan log kimia sebagai CSV atau JSON kapan saja, atau menghapus perhentian kolam individual secara langsung di dalam aplikasi. Untuk permintaan penghapusan data atau pertanyaan privasi, email **support@northfieldsoftware.co.uk**.

@@ -3,7 +3,7 @@
 **発効日：** 2026年12月28日  
 **開発元：** Northfield Software LTD  
 **住所：** 89 Queens Head Road, Birmingham, UK  
-**連絡先メールアドレス：** maanindersinghsidhu@gmail.com  
+**連絡先メールアドレス：** support@northfieldsoftware.co.uk  
 **電話番号：** +447821354276  
 
 ## 1. オフラインファーストアーキテクチャ
@@ -20,4 +20,4 @@ AquaRouteは、カメラ、位置情報、連絡先、広範なストレージ�
 アプリ内サブスクリプションおよび買い切り無期限版（`aquaroute_pro_monthly`、`aquaroute_pro_yearly`、`aquaroute_pro_lifetime`）は、Google Play Billingによって安全に処理されます。Northfield Software LTDは決済カードの詳細を収集または保存しません。
 
 ## 5. データのエクスポート、削除 &amp; お問い合わせ
-いつでもルートおよび水質ログ全体をCSVまたはJSONとしてエクスポートしたり、アプリ内で個別のプールストップを削除したりできます。データ削除リクエストやプライバシーに関するご質問は、**maanindersinghsidhu@gmail.com** までメールでお問い合わせください。
+いつでもルートおよび水質ログ全体をCSVまたはJSONとしてエクスポートしたり、アプリ内で個別のプールストップを削除したりできます。データ削除リクエストやプライバシーに関するご質問は、**support@northfieldsoftware.co.uk** までメールでお問い合わせください。

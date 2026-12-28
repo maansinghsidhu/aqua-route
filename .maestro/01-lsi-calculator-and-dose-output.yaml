@@ -1,0 +1,37 @@
+appId: com.northfield.aquaroute
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "txt_lsi_value"
+    timeout: 15000
+- assertVisible:
+    id: "txt_lsi_band"
+- assertVisible:
+    id: "canvas_lsi_arc"
+- takeScreenshot: "01-lsi-console-initial"
+- swipe:
+    start: "6%, 75%"
+    end: "6%, 45%"
+    duration: 400
+- repeat:
+    times: 2
+    commands:
+      - tapOn:
+          id: "btn_ph_plus"
+- swipe:
+    start: "6%, 80%"
+    end: "6%, 30%"
+    duration: 500
+- swipe:
+    start: "6%, 80%"
+    end: "6%, 35%"
+    duration: 500
+- extendedWaitUntil:
+    visible:
+      id: "card_dosing_prescription"
+    timeout: 8000
+- assertVisible:
+    id: "txt_pool_volume"
+- takeScreenshot: "01-lsi-dose-output"

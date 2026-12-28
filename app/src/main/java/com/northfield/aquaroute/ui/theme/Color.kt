@@ -55,8 +55,8 @@ val BrandTealAccent = Color(0xFF00897B)
 val BrandCyanAccent = Color(0xFF00B0FF)
 
 val CorrosiveLight = Color(0xFFB3261E)
-val BalancedLight = Color(0xFF007A5A)
-val ScaleLight = Color(0xFF9A5B00)
+val BalancedLight = Color(0xFF00694D)
+val ScaleLight = Color(0xFF824B00)
 
 val CorrosiveDark = Color(0xFFFF6B6B)
 val BalancedDark = Color(0xFF34D399)
