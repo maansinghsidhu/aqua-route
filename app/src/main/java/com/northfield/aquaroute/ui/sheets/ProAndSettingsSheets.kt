@@ -3,6 +3,7 @@ package com.northfield.aquaroute.ui.sheets
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -291,7 +292,7 @@ fun PaywallSheet(
     onRestore: () -> Unit,
     onToggleQaPreview: (Boolean) -> Unit,
 ) {
-    val activity = LocalContext.current as? Activity
+    val activity = LocalActivity.current
     val prices = state.billing.pricesBySku
 
     ModalBottomSheet(onDismissRequest = onDismiss) {
@@ -432,7 +433,7 @@ fun SettingsSyncSheet(
     onSignOut: () -> Unit,
 ) {
     val context = LocalContext.current
-    val activity = context as? Activity
+    val activity = LocalActivity.current
     var techNameInput by remember(state.preferences.techSignatureName) {
         mutableStateOf(state.preferences.techSignatureName)
     }
