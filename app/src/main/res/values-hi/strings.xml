@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AquaRoute</string>
+    <string name="app_subtitle">LSI &amp; रूट कंसोल</string>
+
+    <!-- Widget & Notification -->
+    <string name="widget_name">AquaRoute दैनिक रूट</string>
+    <string name="widget_description">शेष पूल स्टॉप, अगला गेट कोड और त्वरित-लॉग क्रिया दिखाता है।</string>
+    <string name="widget_remaining_format">%1$d / %2$d शेष</string>
+    <string name="widget_next_meta_format">गेट %1$s • LSI %2$s</string>
+    <string name="widget_action_mark_done">अगला पूर्ण करें</string>
+    <string name="widget_action_quick_log">त्वरित लॉग</string>
+    <string name="widget_all_done">आज के सभी रूट स्टॉप पूरे हुए</string>
+    <string name="notification_channel_name">सक्रिय पूल स्टॉप</string>
+    <string name="notification_channel_desc">अपनी शेड से सक्रिय पूल स्टॉप पूरा करने के लिए त्वरित क्रिया।</string>
+    <string name="notification_stop_body_format">गेट %1$s • पिछला LSI %2$s</string>
+    <string name="notification_action_complete">स्टॉप पूर्ण करें</string>
+    <string name="shortcut_quick_lsi">त्वरित LSI गणना</string>
+    <string name="shortcut_today_route">आज का रूट</string>
+
+    <!-- Top Console & Route Carousel -->
+    <string name="route_progress_format">%1$d/%2$d स्टॉप</string>
+    <string name="btn_add_stop">पूल स्टॉप जोड़ें</string>
+    <string name="btn_ai_diag">AI स्ट्रिप &amp; पैड</string>
+    <string name="btn_door_hanger">डोर हैंगर</string>
+    <string name="btn_trends">रुझान</string>
+    <string name="btn_pro_badge">Pro</string>
+    <string name="btn_pro_active">Pro सक्रिय</string>
+    <string name="btn_settings">सेटिंग्स</string>
+    <string name="carousel_section_title">आज का पूल रूट</string>
+    <string name="carousel_reset_route">आज रीसेट करें</string>
+    <string name="stop_gate_prefix">गेट</string>
+    <string name="stop_done_label">पूर्ण</string>
+    <string name="stop_pending_label">बाकी</string>
+    <string name="stop_pin_notification">स्टॉप क्रिया पिन करें</string>
+    <string name="stop_notification_pinned">सक्रिय स्टॉप नोटिफिकेशन शेड में पिन किया गया</string>
+    <string name="stop_notification_disabled">स्टॉप क्रियाओं को पिन करने के लिए सिस्टम सेटिंग्स में नोटिफिकेशन सक्षम करें</string>
+    <string name="empty_route_title">अभी कोई पूल स्टॉप नहीं</string>
+    <string name="empty_route_body">गेट कोड, केमिस्ट्री लॉग और डोर-हैंगर रिपोर्ट ट्रैक करने के लिए अपना पहला पिछवाड़े का पूल स्टॉप जोड़ें।</string>
+
+    <!-- Surface & Shape labels -->
+    <string name="surface_plaster">प्लास्टर</string>
+    <string name="surface_vinyl">विनाइल</string>
+    <string name="surface_fiberglass">फाइबरग्लास</string>
+    <string name="shape_rectangular">आयताकार</string>
+    <string name="shape_oval">अंडाकार</string>
+    <string name="shape_kidney">किडनी (गुर्दे के आकार का)</string>
+    <string name="shape_freeform">फ्रीफॉर्म</string>
+
+    <!-- Live LSI Gauge & Chemistry Console -->
+    <string name="lsi_console_title">लाइव LSI गेज कंसोल</string>
+    <string name="lsi_band_corrosive">संक्षारक (Corrosive)</string>
+    <string name="lsi_band_balanced">संतुलित (Balanced)</string>
+    <string name="lsi_band_scale">स्केल बनाने वाला</string>
+    <string name="lsi_target_corridor">लक्ष्य -0.30 से +0.30</string>
+    <string name="lsi_carb_alk_format" formatted="false">Carb Alk %1$s ppm</string>
+    <string name="volume_gallons_format" formatted="false">%1$d gal</string>
+    <string name="volume_liters_format" formatted="false">%1$d L</string>
+
+    <string name="chem_ph">pH</string>
+    <string name="chem_temp_f">पानी का तापमान (°F)</string>
+    <string name="chem_temp_c">पानी का तापमान (°C)</string>
+    <string name="chem_ch">कैल्शियम कठोरता (ppm)</string>
+    <string name="chem_ta">कुल क्षारीयता (ppm)</string>
+    <string name="chem_cya">CYA स्टेबलाइजर (ppm)</string>
+    <string name="chem_tds">TDS / नमक (ppm)</string>
+    <string name="chem_fc">मुक्त क्लोरीन (ppm)</string>
+
+    <!-- Pool Geometry -->
+    <string name="pool_specs_title">पूल आयतन और सतह</string>
+    <string name="label_length_ft">लंबाई (ft)</string>
+    <string name="label_width_ft">चौड़ाई (ft)</string>
+    <string name="label_depth_ft">औसत गहराई (ft)</string>
+
+    <!-- Chemical Dosing Prescription -->
+    <string name="dosing_title">रासायनिक खुराक नुस्खा</string>
+    <string name="dosing_balanced_ok">पानी का रसायन लक्ष्य सीमा के भीतर है — किसी समायोजन की आवश्यकता नहीं है।</string>
+    <string name="dose_liquid_chlorine" formatted="false">लिक्विड क्लोरीन (12.5%)</string>
+    <string name="dose_muriatic_acid" formatted="false">मुरियटिक एसिड (31.45%)</string>
+    <string name="dose_sodium_bicarb">सोडियम बाइकार्बोनेट</string>
+    <string name="dose_calcium_chloride">कैल्शियम क्लोराइड</string>
+    <string name="dose_cya_stabilizer">CYA स्टेबलाइजर</string>
+    <string name="dose_est_cost_format" formatted="false">अनुमानित रसायन खर्च: $%1$s</string>
+
+    <!-- Service Checklist & Primary Actions -->
+    <string name="checklist_title">स्टॉप सर्विस चेकलिस्ट</string>
+    <string name="checklist_filter_psi">फ़िल्टर PSI</string>
+    <string name="checklist_skimmer">बास्केट खाली की गईं</string>
+    <string name="checklist_brush">दीवारें ब्रश की गईं</string>
+    <string name="checklist_vacuum">वैक्यूम किया गया</string>
+    <string name="checklist_notes_hint">अगلی यात्रा के लिए गेट / उपकरण नोट्स...</string>
+    <string name="btn_save_log">सहेजें &amp; लॉग स्टॉप</string>
+    <string name="btn_sms_recap">SMS रीकैप</string>
+    <string name="msg_stop_logged">रीडिंग सहेजी गई और स्टॉप पूर्ण चिह्नित किया गया</string>
+    <string name="msg_recap_copied">मकान मालिक का SMS रीकैप कॉपी किया गया</string>
+
+    <!-- Add/Edit Stop Sheet -->
+    <string name="sheet_add_stop_title">पूल स्टॉप जोड़ें</string>
+    <string name="sheet_edit_stop_title">पूल स्टॉप संपादित करें</string>
+    <string name="field_pool_name">पूल / संपत्ति का नाम</string>
+    <string name="field_owner_name">मकान मालिक का नाम</string>
+    <string name="field_address">गली का पता</string>
+    <string name="field_gate_code">गेट / एक्सेस कोड</string>
+    <string name="btn_save_stop">स्टॉप सहेजें</string>
+    <string name="btn_delete_stop">स्टॉप हटाएं</string>
+    <string name="confirm_delete_title">पूल स्टॉप हटाएं?</string>
+    <string name="confirm_delete_body">यह पूल स्टॉप और इसके स्थानीय रसायन इतिहास को हटा देता है।</string>
+    <string name="btn_cancel">रद्द करें</string>
+    <string name="btn_confirm">पुष्टि करें</string>
+
+    <!-- Door Hanger & Export Sheet -->
+    <string name="door_hanger_title">ब्रांडेड डोर-हैंगर रिपोर्ट</string>
+    <string name="door_hanger_subtitle">LSI डायल, रसायन विज्ञान और तस्वीरों के साथ ऑफ़लाइन मकान मालिक सारांश</string>
+    <string name="btn_pick_before_photo">पहले की फोटो</string>
+    <string name="btn_pick_after_photo">बाद की फोटो</string>
+    <string name="photo_attached_label">संलग्न</string>
+    <string name="btn_share_sms">टेक्स्ट / SMS साझा करें</string>
+    <string name="btn_export_pdf">PDF डोर-हैंगर निर्यात करें</string>
+    <string name="btn_export_csv">CSV लॉग निर्यात करें</string>
+    <string name="btn_export_json">JSON बैकअप</string>
+    <string name="btn_import_json">JSON आयात करें</string>
+    <string name="pro_gate_pdf_hint">Pro ब्रांडेड PDF डोर-हैंगर और पहले/बाद की तस्वीरें अनलॉक करता है</string>
+    <string name="msg_pdf_ready">डोर-हैंगर PDF साझा करने के लिए तैयार है</string>
+    <string name="msg_csv_ready">CSV लॉग साझा करने के लिए तैयार हैं</string>
+    <string name="msg_json_ready">JSON बैकअप साझा करने के लिए तैयार है</string>
+    <string name="msg_import_ok_format">%1$d पूल स्टॉप आयात किए गए</string>
+
+    <!-- AI Diagnostics Sheet -->
+    <string name="ai_sheet_title">AI टेस्ट-स्ट्रिप &amp; पैड डॉक्टर</string>
+    <string name="ai_sheet_subtitle">Gemini 2.5 Flash द्वारा संचालित • फोटो पिकर + लक्षण चेकलिस्ट</string>
+    <string name="ai_pick_photo">स्ट्रिप या सॉल्ट-सेल फोटो चुनें</string>
+    <string name="ai_symptom_hint">हरे शैवाल (algae), सॉल्ट-सेल त्रुटि कोड, या धुंधले पानी का वर्णन करें...</string>
+    <string name="ai_btn_analyze">रसायन विज्ञान और पैड का विश्लेषण करें</string>
+    <string name="ai_btn_apply_readings">LSI कंसोल पर रीडिंग लागू करें</string>
+    <string name="ai_offline_badge">ऑफ़लाइन पूर्वावलोकन मोड</string>
+    <string name="ai_live_badge">Gemini लाइव विश्लेषण</string>
+    <string name="ai_pro_required">AI टेस्ट-स्ट्रिप और पैड डायग्नोस्टिक्स अनलॉक करने के लिए Pro में अपग्रेड करें</string>
+
+    <!-- Trends & Profitability Sheet -->
+    <string name="trends_title">12-महीने का LSI और लाभप्रदता</string>
+    <string name="trends_subtitle">ऐतिहासिक संतृप्ति गलियारा और प्रति स्टॉप रासायनिक लागत</string>
+    <string name="trends_avg_cost_format">औसत खर्च / लॉग: $%1$s</string>
+    <string name="trends_total_logs_format">%1$d लॉग की गई यात्राएं</string>
+    <string name="trends_save_template">वर्तमान रूट टेम्पलेट सहेजें</string>
+    <string name="trends_template_hint">टेम्पलेट का नाम (जैसे मंगलवार उत्तर)</string>
+    <string name="trends_no_templates">अभी तक कोई कस्टम रूट टेम्पलेट सहेजा नहीं गया है।</string>
+    <string name="trends_pro_required">12-महीने के LSI रुझान और रूट टेम्पलेट अनलॉक करने के लिए Pro में अपग्रेड करें</string>
+
+    <!-- Paywall Sheet -->
+    <string name="paywall_title">AquaRoute Pro</string>
+    <string name="paywall_subtitle">सोलो पेशेवरों और मल्टी-टेक रूट के लिए निर्मित</string>
+    <string name="paywall_feature_1">LSI डायल और पहले/बाद की तस्वीरों के साथ ब्रांडेड PDF डोर-हैंगर</string>
+    <string name="paywall_feature_2">Gemini 2.5 Flash टेस्ट-स्ट्रिप और सॉल्ट-सेल समस्या निवारक</string>
+    <string name="paywall_feature_3">12-महीने के LSI ट्रेंड चार्ट और प्रति-स्टॉप रासायनिक लागत एनालिटिक्स</string>
+    <string name="paywall_feature_4">किरायेदार-पृथक (tenant-isolated) मल्टी-डिफ़ाइस क्लाउड Firestore रूट बैकअप</string>
+    <string name="paywall_best_value">सर्वश्रेष्ठ मूल्य</string>
+    <string name="paywall_monthly">मासिक योजना</string>
+    <string name="paywall_yearly">वार्षिक योजना</string>
+    <string name="paywall_lifetime">आजीवन अनलॉक</string>
+    <string name="paywall_restore">खरीद पुनर्स्थापित करें</string>
+    <string name="paywall_qa_preview">ऑफ़लाइन / QA Pro पूर्वावलोकन</string>
+    <string name="paywall_qa_preview_desc">फ़ील्ड और QA सत्यापन के लिए सभी Pro सुविधाओं का ऑफ़लाइन पूर्वावलोकन करें</string>
+
+    <!-- Settings & Cloud Sync Sheet -->
+    <string name="settings_title">सेटिंग्स और क्लाउड सिंक</string>
+    <string name="settings_units_title">माप इकाइयां</string>
+    <string name="settings_imperial">US इम्पीरियल (°F, gal, oz)</string>
+    <string name="settings_metric">मेट्रिक (°C, L, g)</string>
+    <string name="settings_theme_title">रूप रंग (Theme)</string>
+    <string name="settings_theme_system">सिस्टम</string>
+    <string name="settings_theme_light">हल्का (Light)</string>
+    <string name="settings_theme_dark">गहरा (Dark)</string>
+    <string name="settings_dynamic_color">मटेरियल यू डायनेमिक कलर</string>
+    <string name="settings_tech_name">कंपनी / टेक हस्ताक्षर</string>
+    <string name="settings_sync_title">वैकल्पिक मल्टी-डिवाइस क्लाउड सिंक</string>
+    <string name="settings_sync_desc" formatted="false">कोर कैलकुलेटर और रूट लॉग 100% ऑफ़लाइन रहते हैं। किरायेदार-पृथक Firestore के माध्यम से रूट सिंक करने के लिए वैकल्पिक रूप से साइन इन करें।</string>
+    <string name="settings_btn_google_signin">Google के साथ साइन इन करें</string>
+    <string name="settings_btn_sync_now">क्लाउड पर रूट सिंक करें</string>
+    <string name="settings_btn_signout">साइन आउट करें</string>
+    <string name="settings_privacy_policy">गोपनीयता नीति (Privacy Policy)</string>
+</resources>

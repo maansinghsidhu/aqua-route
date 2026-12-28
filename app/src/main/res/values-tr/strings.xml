@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AquaRoute</string>
+    <string name="app_subtitle">LSI ve Rota Konsolu</string>
+
+    <!-- Widget & Notification -->
+    <string name="widget_name">AquaRoute Günlük Rota</string>
+    <string name="widget_description">Kalan havuz duraklarını, sonraki kapı kodunu ve hızlı kayıt eylemini gösterir.</string>
+    <string name="widget_remaining_format">%1$d / %2$d kaldı</string>
+    <string name="widget_next_meta_format">Kapı %1$s • LSI %2$s</string>
+    <string name="widget_action_mark_done">Sonrakini Tamamla</string>
+    <string name="widget_action_quick_log">Hızlı Kayıt</string>
+    <string name="widget_all_done">Bugünkü rota duraklarının tümü tamamlandı</string>
+    <string name="notification_channel_name">Aktif Havuz Durağı</string>
+    <string name="notification_channel_desc">Bildirim panelinden aktif havuz durağını hızlıca tamamlama eylemi.</string>
+    <string name="notification_stop_body_format">Kapı %1$s • Son LSI %2$s</string>
+    <string name="notification_action_complete">Durağı Tamamla</string>
+    <string name="shortcut_quick_lsi">Hızlı LSI Hesabı</string>
+    <string name="shortcut_today_route">Bugünkü Rota</string>
+
+    <!-- Top Console & Route Carousel -->
+    <string name="route_progress_format">%1$d/%2$d durak</string>
+    <string name="btn_add_stop">Havuz Durağı Ekle</string>
+    <string name="btn_ai_diag">Yapay Zeka Test &amp; Tesisat</string>
+    <string name="btn_door_hanger">Kapı Askısı</string>
+    <string name="btn_trends">Trendler</string>
+    <string name="btn_pro_badge">Pro</string>
+    <string name="btn_pro_active">Pro Aktif</string>
+    <string name="btn_settings">Ayarlar</string>
+    <string name="carousel_section_title">Bugünkü Havuz Rotası</string>
+    <string name="carousel_reset_route">Bugünü Sıfırla</string>
+    <string name="stop_gate_prefix">Kapı</string>
+    <string name="stop_done_label">Tamam</string>
+    <string name="stop_pending_label">Bekliyor</string>
+    <string name="stop_pin_notification">Durak Eylemini Sabitle</string>
+    <string name="stop_notification_pinned">Aktif durak bildirim paneline sabitlendi</string>
+    <string name="stop_notification_disabled">Durak eylemlerini sabitlemek için sistem ayarlarından bildirimleri açın</string>
+    <string name="empty_route_title">Henüz havuz durağı yok</string>
+    <string name="empty_route_body">Kapı kodlarını, kimya kayıtlarını ve kapı askısı raporlarını takip etmek için ilk havuz durağınızı ekleyin.</string>
+
+    <!-- Surface & Shape labels -->
+    <string name="surface_plaster">Sıva</string>
+    <string name="surface_vinyl">Vinil</string>
+    <string name="surface_fiberglass">Fiberglas</string>
+    <string name="shape_rectangular">Dikdörtgen</string>
+    <string name="shape_oval">Oval</string>
+    <string name="shape_kidney">Böbrek</string>
+    <string name="shape_freeform">Serbest Form</string>
+
+    <!-- Live LSI Gauge & Chemistry Console -->
+    <string name="lsi_console_title">Canlı LSI Gösterge Konsolu</string>
+    <string name="lsi_band_corrosive">Aşındırıcı</string>
+    <string name="lsi_band_balanced">Dengeli</string>
+    <string name="lsi_band_scale">Kireç Oluşturan</string>
+    <string name="lsi_target_corridor">Hedef -0.30 ila +0.30</string>
+    <string name="lsi_carb_alk_format" formatted="false">Karbonat Alkalinitesi %1$s ppm</string>
+    <string name="volume_gallons_format">%1$d gal</string>
+    <string name="volume_liters_format">%1$d L</string>
+
+    <string name="chem_ph">pH</string>
+    <string name="chem_temp_f">Su Sıcaklığı (°F)</string>
+    <string name="chem_temp_c">Su Sıcaklığı (°C)</string>
+    <string name="chem_ch">Kalsiyum Sertliği (ppm)</string>
+    <string name="chem_ta">Toplam Alkalinite (ppm)</string>
+    <string name="chem_cya">CYA Stabilizatörü (ppm)</string>
+    <string name="chem_tds">TDS / Tuz (ppm)</string>
+    <string name="chem_fc">Serbest Klor (ppm)</string>
+
+    <!-- Pool Geometry -->
+    <string name="pool_specs_title">Havuz Hacmi &amp; Yüzeyi</string>
+    <string name="label_length_ft">Uzunluk (ft)</string>
+    <string name="label_width_ft">Genişlik (ft)</string>
+    <string name="label_depth_ft">Ort. Derinlik (ft)</string>
+
+    <!-- Chemical Dosing Prescription -->
+    <string name="dosing_title">Kimyasal Dozaj Reçetesi</string>
+    <string name="dosing_balanced_ok">Su kimyası hedef aralıkta — ayar yapılması gerekmez.</string>
+    <string name="dose_liquid_chlorine" formatted="false">Sıvı Klor (%12,5)</string>
+    <string name="dose_muriatic_acid" formatted="false">Tuz Ruhu / Asit (%31,45)</string>
+    <string name="dose_sodium_bicarb">Sodyum Bikarbonat</string>
+    <string name="dose_calcium_chloride">Kalsiyum Klorür</string>
+    <string name="dose_cya_stabilizer">CYA Stabilizatörü</string>
+    <string name="dose_est_cost_format">Tahmini Kimyasal Maliyeti: $%1$s</string>
+
+    <!-- Service Checklist & Primary Actions -->
+    <string name="checklist_title">Durak Servis Kontrol Listesi</string>
+    <string name="checklist_filter_psi">Filtre PSI</string>
+    <string name="checklist_skimmer">Sepetler Boşaltıldı</string>
+    <string name="checklist_brush">Duvarlar Fırfırlandı</string>
+    <string name="checklist_vacuum">Süpürüldü</string>
+    <string name="checklist_notes_hint">Sonraki ziyaret için kapı / ekipman notları...</string>
+    <string name="btn_save_log">Kaydet &amp; Durağı Logla</string>
+    <string name="btn_sms_recap">SMS Özeti</string>
+    <string name="msg_stop_logged">Okuma kaydedildi ve durak tamamlandı olarak işaretlendi</string>
+    <string name="msg_recap_copied">Ev sahibi SMS özeti kopyalandı</string>
+
+    <!-- Add/Edit Stop Sheet -->
+    <string name="sheet_add_stop_title">Havuz Durağı Ekle</string>
+    <string name="sheet_edit_stop_title">Havuz Durağını Düzenle</string>
+    <string name="field_pool_name">Havuz / Mülk Adı</string>
+    <string name="field_owner_name">Ev Sahibi Adı</string>
+    <string name="field_address">Sokak Adresi</string>
+    <string name="field_gate_code">Kapı / Erişim Kodu</string>
+    <string name="btn_save_stop">Durağı Kaydet</string>
+    <string name="btn_delete_stop">Durağı Sil</string>
+    <string name="confirm_delete_title">Havuz Durağı Silinsin mi?</string>
+    <string name="confirm_delete_body">Bu işlem havuz durağını ve yerel kimya geçmişini kaldırır.</string>
+    <string name="btn_cancel">İptal</string>
+    <string name="btn_confirm">Onayla</string>
+
+    <!-- Door Hanger & Export Sheet -->
+    <string name="door_hanger_title">Markalı Kapı Askısı Raporu</string>
+    <string name="door_hanger_subtitle">LSI kadranı, kimya &amp; fotoğraflarla çevrimdışı ev sahibi özeti</string>
+    <string name="btn_pick_before_photo">Önce Fotoğrafı</string>
+    <string name="btn_pick_after_photo">Sonra Fotoğrafı</string>
+    <string name="photo_attached_label">Eklendi</string>
+    <string name="btn_share_sms">Metin / SMS Paylaş</string>
+    <string name="btn_export_pdf">PDF Kapı Askısı Dışa Aktar</string>
+    <string name="btn_export_csv">CSV Loglarını Dışa Aktar</string>
+    <string name="btn_export_json">JSON Yedeği</string>
+    <string name="btn_import_json">JSON İçe Aktar</string>
+    <string name="pro_gate_pdf_hint">Pro, markalı PDF kapı askıları &amp; önce/sonra fotoğraflarının kilidini açar</string>
+    <string name="msg_pdf_ready">Kapı askısı PDF\'i paylaşılmaya hazır</string>
+    <string name="msg_csv_ready">CSV logları paylaşılmaya hazır</string>
+    <string name="msg_json_ready">JSON yedeği paylaşılmaya hazır</string>
+    <string name="msg_import_ok_format">%1$d havuz durağı içe aktarıldı</string>
+
+    <!-- AI Diagnostics Sheet -->
+    <string name="ai_sheet_title">Yapay Zeka Test &amp; Tesisat Doktoru</string>
+    <string name="ai_sheet_subtitle">Gemini 2.5 Flash ile güçlendirilmiştir • Fotoğraf seçici + semptom kontrol listesi</string>
+    <string name="ai_pick_photo">Test Çubuğu veya Tuz Hücresi Fotoğrafı Seç</string>
+    <string name="ai_symptom_hint">Yeşil yosun, tuz hücresi hata kodu veya bulanık suyu açıklayın...</string>
+    <string name="ai_btn_analyze">Kimya &amp; Tesisatı Analiz Et</string>
+    <string name="ai_btn_apply_readings">Okumaları LSI Konsoluna Uygula</string>
+    <string name="ai_offline_badge">Çevrimdışı Önizleme Modu</string>
+    <string name="ai_live_badge">Gemini Canlı Analiz</string>
+    <string name="ai_pro_required">Yapay zeka teşhislerinin kilidini açmak için Pro\'ya yükseltin</string>
+
+    <!-- Trends & Profitability Sheet -->
+    <string name="trends_title">12 Aylık LSI &amp; Karlılık</string>
+    <string name="trends_subtitle">Geçmiş doygunluk koridoru &amp; durak başına kimyasal maliyeti</string>
+    <string name="trends_avg_cost_format">Ort. Harcama / Log: $%1$s</string>
+    <string name="trends_total_logs_format">%1$d loglanan ziyaret</string>
+    <string name="trends_save_template">Mevcut Rota Şablonunu Kaydet</string>
+    <string name="trends_template_hint">Şablon adı (örn. Salı Kuzey)</string>
+    <string name="trends_no_templates">Henüz kayıtlı özel rota şablonu yok.</string>
+    <string name="trends_pro_required">12 aylık LSI trendleri ve rota şablonları için Pro\'ya yükseltin</string>
+
+    <!-- Paywall Sheet -->
+    <string name="paywall_title">AquaRoute Pro</string>
+    <string name="paywall_subtitle">Yalnız çalışan profesyoneller ve çok teknisyenli rotalar için tasarlandı</string>
+    <string name="paywall_feature_1">LSI kadranı &amp; önce/sonra fotoğraflarıyla markalı PDF kapı askıları</string>
+    <string name="paywall_feature_2">Gemini 2.5 Flash test çubuğu &amp; tuz hücresi sorun gidericisi</string>
+    <string name="paywall_feature_3">12 aylık LSI trend grafikُeri &amp; durak başına kimyasal maliyet analizi</string>
+    <string name="paywall_feature_4">Kiracı izolasyonlu çoklu cihaz Cloud Firestore rota yedeği</string>
+    <string name="paywall_best_value">EN İYİ DEĞER</string>
+    <string name="paywall_monthly">Aylık Plan</string>
+    <string name="paywall_yearly">Yıllık Plan</string>
+    <string name="paywall_lifetime">Ömür Boyu Kilit Açma</string>
+    <string name="paywall_restore">Satın Alımları Geri Yükle</string>
+    <string name="paywall_qa_preview">Çevrimdışı / QA Pro Önizlemesi</string>
+    <string name="paywall_qa_preview_desc">Saha ve QA doğrulaması için tüm Pro özelliklerini çevrimdışı önizleyin</string>
+
+    <!-- Settings & Cloud Sync Sheet -->
+    <string name="settings_title">Ayarlar &amp; Bulut Senkronizasyonu</string>
+    <string name="settings_units_title">Ölçü Birimleri</string>
+    <string name="settings_imperial">US Emperyal (°F, gal, oz)</string>
+    <string name="settings_metric">Metrik (°C, L, g)</string>
+    <string name="settings_theme_title">Görünüm</string>
+    <string name="settings_theme_system">Sistem</string>
+    <string name="settings_theme_light">Açık</string>
+    <string name="settings_theme_dark">Koyu</string>
+    <string name="settings_dynamic_color">Material You Dinamik Renk</string>
+    <string name="settings_tech_name">Şirket / Teknisyen İmzası</string>
+    <string name="settings_sync_title">İsteğe Bağlı Çoklu Cihaz Bulut Senkronizasyonu</string>
+    <string name="settings_sync_desc" formatted="false">Temel hesap makinesi ve rota logları %100 çevrimdışı kalır. Rotaları izole Firestore üzerinden senkronize etmek için isteğe bağlı giriş yapın.</string>
+    <string name="settings_btn_google_signin">Google ile Giriş Yap</string>
+    <string name="settings_btn_sync_now">Rotayı Buluta Senkronize Et</string>
+    <string name="settings_btn_signout">Çıkış Yap</string>
+    <string name="settings_privacy_policy">Gizlilik Politikası</string>
+</resources>

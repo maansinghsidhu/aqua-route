@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AquaRoute</string>
+    <string name="app_subtitle">Konsol LSI &amp; Rute</string>
+
+    <!-- Widget & Notification -->
+    <string name="widget_name">Rute Harian AquaRoute</string>
+    <string name="widget_description">Menampilkan sisa pemberhentian kolam, kode gerbang berikutnya, dan aksi catat cepat.</string>
+    <string name="widget_remaining_format">%1$d / %2$d tersisa</string>
+    <string name="widget_next_meta_format">Gerbang %1$s • LSI %2$s</string>
+    <string name="widget_action_mark_done">Tandai Selesai</string>
+    <string name="widget_action_quick_log">Catat Cepat</string>
+    <string name="widget_all_done">Semua rute hari ini selesai</string>
+    <string name="notification_channel_name">Pemberhentian Kolam Aktif</string>
+    <string name="notification_channel_desc">Aksi cepat untuk menyelesaikan pemberhentian kolam dari bayangan notifikasi Anda.</string>
+    <string name="notification_stop_body_format">Gerbang %1$s • LSI Terakhir %2$s</string>
+    <string name="notification_action_complete">Tandai Selesai</string>
+    <string name="shortcut_quick_lsi">Kalkulasi LSI Cepat</string>
+    <string name="shortcut_today_route">Rute Hari Ini</string>
+
+    <!-- Top Console & Route Carousel -->
+    <string name="route_progress_format">%1$d/%2$d pemberhentian</string>
+    <string name="btn_add_stop">Tambah Kolam</string>
+    <string name="btn_ai_diag">Strip &amp; Pad AI</string>
+    <string name="btn_door_hanger">Gantungan Pintu</string>
+    <string name="btn_trends">Tren</string>
+    <string name="btn_pro_badge">Pro</string>
+    <string name="btn_pro_active">Pro Aktif</string>
+    <string name="btn_settings">Pengaturan</string>
+    <string name="carousel_section_title">Rute Kolam Hari Ini</string>
+    <string name="carousel_reset_route">Reset Hari Ini</string>
+    <string name="stop_gate_prefix">Gerbang</string>
+    <string name="stop_done_label">Selesai</string>
+    <string name="stop_pending_label">Tertunda</string>
+    <string name="stop_pin_notification">Sematkan Aksi Pemberhentian</string>
+    <string name="stop_notification_pinned">Pemberhentian aktif disematkan ke bayangan notifikasi</string>
+    <string name="stop_notification_disabled">Aktifkan notifikasi di pengaturan sistem untuk menyematkan aksi pemberhentian</string>
+    <string name="empty_route_title">Belum ada pemberhentian</string>
+    <string name="empty_route_body">Tambahkan pemberhentian kolam halaman belakang pertama Anda untuk melacak kode gerbang, catatan kimia, dan laporan gantungan pintu.</string>
+
+    <!-- Surface & Shape labels -->
+    <string name="surface_plaster">Plester</string>
+    <string name="surface_vinyl">Vinil</string>
+    <string name="surface_fiberglass">Fiberglass</string>
+    <string name="shape_rectangular">Persegi Panjang</string>
+    <string name="shape_oval">Oval</string>
+    <string name="shape_kidney">Ginjal</string>
+    <string name="shape_freeform">Bebas</string>
+
+    <!-- Live LSI Gauge & Chemistry Console -->
+    <string name="lsi_console_title">Konsol Pengukur LSI Langsung</string>
+    <string name="lsi_band_corrosive">Korosif</string>
+    <string name="lsi_band_balanced">Seimbang</string>
+    <string name="lsi_band_scale">Membentuk Kerak</string>
+    <string name="lsi_target_corridor">Target -0,30 hingga +0,30</string>
+    <string name="lsi_carb_alk_format" formatted="false">Carb Alk %1$s ppm</string>
+    <string name="volume_gallons_format" formatted="false">%1$d gal</string>
+    <string name="volume_liters_format" formatted="false">%1$d L</string>
+
+    <string name="chem_ph">pH</string>
+    <string name="chem_temp_f">Suhu Air (°F)</string>
+    <string name="chem_temp_c">Suhu Air (°C)</string>
+    <string name="chem_ch">Kesadahan Kalsium (ppm)</string>
+    <string name="chem_ta">Alkalinitas Total (ppm)</string>
+    <string name="chem_cya">Stabilisator CYA (ppm)</string>
+    <string name="chem_tds">TDS / Garam (ppm)</string>
+    <string name="chem_fc">Klorin Bebas (ppm)</string>
+
+    <!-- Pool Geometry -->
+    <string name="pool_specs_title">Volume &amp; Permukaan Kolam</string>
+    <string name="label_length_ft">Panjang (ft)</string>
+    <string name="label_width_ft">Lebar (ft)</string>
+    <string name="label_depth_ft">Kedalaman Rata-rata (ft)</string>
+
+    <!-- Chemical Dosing Prescription -->
+    <string name="dosing_title">Resep Dosis Kimia</string>
+    <string name="dosing_balanced_ok">Kimia air berada dalam rentang target — tidak ada penyesuaian yang diperlukan.</string>
+    <string name="dose_liquid_chlorine" formatted="false">Klorin Cair (12,5%)</string>
+    <string name="dose_muriatic_acid" formatted="false">Asam Muriat (31,45%)</string>
+    <string name="dose_sodium_bicarb">Natrium Bikarbonat</string>
+    <string name="dose_calcium_chloride">Kalsium Klorida</string>
+    <string name="dose_cya_stabilizer">Stabilisator CYA</string>
+    <string name="dose_est_cost_format" formatted="false">Perkiraan Biaya Kimia: $%1$s</string>
+
+    <!-- Service Checklist & Primary Actions -->
+    <string name="checklist_title">Daftar Periksa Servis</string>
+    <string name="checklist_filter_psi">PSI Filter</string>
+    <string name="checklist_skimmer">Keranjang Dikosongkan</string>
+    <string name="checklist_brush">Dinding Disikat</string>
+    <string name="checklist_vacuum">Divakum</string>
+    <string name="checklist_notes_hint">Catatan gerbang / peralatan untuk kunjungan berikutnya...</string>
+    <string name="btn_save_log">Simpan &amp; Catat</string>
+    <string name="btn_sms_recap">Ringkasan SMS</string>
+    <string name="msg_stop_logged">Pembacaan disimpan dan pemberhentian ditandai selesai</string>
+    <string name="msg_recap_copied">Ringkasan SMS pemilik rumah disalin</string>
+
+    <!-- Add/Edit Stop Sheet -->
+    <string name="sheet_add_stop_title">Tambah Pemberhentian Kolam</string>
+    <string name="sheet_edit_stop_title">Edit Pemberhentian Kolam</string>
+    <string name="field_pool_name">Nama Kolam / Properti</string>
+    <string name="field_owner_name">Nama Pemilik Rumah</string>
+    <string name="field_address">Alamat Jalan</string>
+    <string name="field_gate_code">Kode Gerbang / Akses</string>
+    <string name="btn_save_stop">Simpan Pemberhentian</string>
+    <string name="btn_delete_stop">Hapus Pemberhentian</string>
+    <string name="confirm_delete_title">Hapus Pemberhentian Kolam?</string>
+    <string name="confirm_delete_body">Ini akan menghapus pemberhentian kolam dan riwayat kimia lokalnya.</string>
+    <string name="btn_cancel">Batal</string>
+    <string name="btn_confirm">Konfirmasi</string>
+
+    <!-- Door Hanger & Export Sheet -->
+    <string name="door_hanger_title">Laporan Gantungan Pintu Bermerek</string>
+    <string name="door_hanger_subtitle">Ringkasan pemilik offline dengan dial LSI, kimia &amp; foto</string>
+    <string name="btn_pick_before_photo">Foto Sebelum</string>
+    <string name="btn_pick_after_photo">Foto Sesudah</string>
+    <string name="photo_attached_label">Dilampirkan</string>
+    <string name="btn_share_sms">Bagikan Teks / SMS</string>
+    <string name="btn_export_pdf">Ekspor PDF Gantungan Pintu</string>
+    <string name="btn_export_csv">Ekspor Log CSV</string>
+    <string name="btn_export_json">Cadangan JSON</string>
+    <string name="btn_import_json">Impor JSON</string>
+    <string name="pro_gate_pdf_hint">Pro membuka kunci gantungan pintu PDF bermerek &amp; foto sebelum/sesudah</string>
+    <string name="msg_pdf_ready">PDF gantungan pintu siap dibagikan</string>
+    <string name="msg_csv_ready">Log CSV siap dibagikan</string>
+    <string name="msg_json_ready">Cadangan JSON siap dibagikan</string>
+    <string name="msg_import_ok_format">%1$d pemberhentian kolam diimpor</string>
+
+    <!-- AI Diagnostics Sheet -->
+    <string name="ai_sheet_title">Dokter Strip Uji &amp; Sel Garam AI</string>
+    <string name="ai_sheet_subtitle">Didukung oleh Gemini 2.5 Flash • Pemilih foto + daftar periksa gejala</string>
+    <string name="ai_pick_photo">Pilih Foto Strip atau Sel Garam</string>
+    <string name="ai_symptom_hint">Jelaskan alga hijau, kode galat sel garam, atau air keruh...</string>
+    <string name="ai_btn_analyze">Analisis Kimia &amp; Sel</string>
+    <string name="ai_btn_apply_readings">Terapkan Pembacaan ke Konsol LSI</string>
+    <string name="ai_offline_badge">Mode Pratinjau Offline</string>
+    <string name="ai_live_badge">Analisis Langsung Gemini</string>
+    <string name="ai_pro_required">Mutakhirkan ke Pro untuk membuka Diagnostik Strip &amp; Sel AI</string>
+
+    <!-- Trends & Profitability Sheet -->
+    <string name="trends_title">LSI 12 Bulan &amp; Profitabilitas</string>
+    <string name="trends_subtitle">Koridor saturasi historis &amp; biaya kimia per pemberhentian</string>
+    <string name="trends_avg_cost_format">Rata-rata Pengeluaran / Log: $%1$s</string>
+    <string name="trends_total_logs_format">%1$d kunjungan tercatat</string>
+    <string name="trends_save_template">Simpan Templat Rute Saat Ini</string>
+    <string name="trends_template_hint">Nama templat (mis. Selasa Utara)</string>
+    <string name="trends_no_templates">Belum ada templat rute kustom yang disimpan.</string>
+    <string name="trends_pro_required">Mutakhirkan ke Pro untuk membuka tren LSI 12 bulan &amp; templat rute</string>
+
+    <!-- Paywall Sheet -->
+    <string name="paywall_title">AquaRoute Pro</string>
+    <string name="paywall_subtitle">Dibangun untuk profesional solo &amp; rute multi-teknisi</string>
+    <string name="paywall_feature_1">Gantungan pintu PDF bermerek dengan dial LSI &amp; foto sebelum/sesudah</string>
+    <string name="paywall_feature_2">Pemecah masalah strip uji &amp; sel garam Gemini 2.5 Flash</string>
+    <string name="paywall_feature_3">Grafik tren LSI 12 bulan &amp; analitik biaya kimia per pemberhentian</string>
+    <string name="paywall_feature_4">Cadangan Cloud Firestore multi-perangkat yang diisolasi penyewa</string>
+    <string name="paywall_best_value">NILAI TERBAIK</string>
+    <string name="paywall_monthly">Paket Bulanan</string>
+    <string name="paywall_yearly">Paket Tahunan</string>
+    <string name="paywall_lifetime">Buka Kunci Seumur Hidup</string>
+    <string name="paywall_restore">Pulihkan Pembelian</string>
+    <string name="paywall_qa_preview">Pratinjau Pro Offline / QA</string>
+    <string name="paywall_qa_preview_desc">Pratinjau semua fitur Pro secara offline untuk verifikasi lapangan &amp; QA</string>
+
+    <!-- Settings & Cloud Sync Sheet -->
+    <string name="settings_title">Pengaturan &amp; Sinkronisasi Cloud</string>
+    <string name="settings_units_title">Unit Pengukuran</string>
+    <string name="settings_imperial">AS Imperial (°F, gal, oz)</string>
+    <string name="settings_metric">Metrik (°C, L, g)</string>
+    <string name="settings_theme_title">Tampilan</string>
+    <string name="settings_theme_system">Sistem</string>
+    <string name="settings_theme_light">Terang</string>
+    <string name="settings_theme_dark">Gelap</string>
+    <string name="settings_dynamic_color">Warna Dinamis Material You</string>
+    <string name="settings_tech_name">Tanda Tangan Perusahaan / Teknisi</string>
+    <string name="settings_sync_title">Sinkronisasi Cloud Multi-Perangkat Opsional</string>
+    <string name="settings_sync_desc" formatted="false">Kalkulator inti &amp; log rute tetap 100% offline. Masuk secara opsional untuk menyinkronkan rute melalui Firestore terisolasi.</string>
+    <string name="settings_btn_google_signin">Masuk dengan Google</string>
+    <string name="settings_btn_sync_now">Sinkronkan Rute ke Cloud</string>
+    <string name="settings_btn_signout">Keluar</string>
+    <string name="settings_privacy_policy">Kebijakan Privasi</string>
+</resources>

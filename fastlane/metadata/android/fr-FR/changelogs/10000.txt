@@ -1,0 +1,5 @@
+Version initiale v1.0.0 :
+• Jauge LSI semicirculaire en direct et moteur de dosage chimique exact
+• Carrousel hors-ligne de tournées et listes de contrôle d'entretien
+• Widget de tournée Jetpack Glance et actions rapides dans les notifications
+• Pro : Avis PDF personnalisés, docteur IA Gemini pour bandelettes/équipements, tendances LSI sur 12 mois et synchro cloud optionnelle

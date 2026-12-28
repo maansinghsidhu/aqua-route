@@ -1,0 +1,13 @@
+Seimbangkan kolam halaman belakang dalam hitungan detik — bahkan di zona mati jaringan. AquaRoute menggabungkan pengukur Langelier Saturation Index (LSI) langsung, kalkulator dosis kimia yang tepat, dan daftar periksa rute kolam harian dalam satu konsol lapangan offline-first yang tenang.
+
+FITUR GRATIS UTAMA (100% OFFLINE, TANPA IKLAN, TANPA LOGIN PAKSA)
+• Pengukur LSI Semicircular Langsung: Saksikan busur saturasi bergeser mulus antara Korosif (-0,50), Seimbang (-0,30 hingga +0,30), dan Membentuk Kerak (+0,50) saat Anda menyesuaikan pH, Suhu, Kesadahan Kalsium, Alkalinitas Total, CYA, dan TDS/Garam.
+• Dosis Kimia Permukaan & Bentuk: Hitung fl oz, oz, dan lbs yang tepat (atau mL & g Metrik) untuk Klorin Cair (12,5%), Asam Muriat (31,45%), Natrium Bikarbonat, Kalsium Klorida, dan Stabilisator CYA di kolam Plester, Vinil, dan Fiberglass.
+• Karosel Perhentian Rute Horizontal: Geser perhentian dengan kode gerbang, PSI filter, tanda centang keranjang/sikat/vakum, dan salin/bagikan ringkasan SMS pemilik rumah instan.
+• Superpower Android Asli: Widget layar beranda Jetpack Glance yang menampilkan sisa perhentian dan kode gerbang berikutnya, plus aksi selesai cepat pada bayangan notifikasi.
+
+AQUAROUTE PRO (PENINGKATAN OPSIONAL)
+• Laporan Gantungan Pintu PDF Bermerek dengan dial LSI, tabel kimia, dan foto sebelum/sesudah dari Pemilih Foto.
+• Pemecah Masalah Strip Uji & Sel Garam AI didukung oleh Gemini 2.5 Flash.
+• Grafik tren LSI 12 bulan, profitabilitas biaya kimia per perhentian, dan templat rute kustom.
+• Sinkronisasi Cloud Google Cloud multi-perangkat terisolasi penyewa opsional.

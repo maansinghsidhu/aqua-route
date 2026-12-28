@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AquaRoute</string>
+    <string name="app_subtitle">LSI &amp; 路线控制台</string>
+
+    <!-- Widget & Notification -->
+    <string name="widget_name">AquaRoute 每日路线</string>
+    <string name="widget_description">显示剩余泳池站点、下一个门禁密码及快捷记录操作。</string>
+    <string name="widget_remaining_format">剩余 %1$d / %2$d</string>
+    <string name="widget_next_meta_format">门禁 %1$s • LSI %2$s</string>
+    <string name="widget_action_mark_done">将下一个标记为完成</string>
+    <string name="widget_action_quick_log">快捷记录</string>
+    <string name="widget_all_done">今日所有路线站点已完成</string>
+    <string name="notification_channel_name">活动泳池站点</string>
+    <string name="notification_channel_desc">从通知栏快捷完成当前的泳池站点。</string>
+    <string name="notification_stop_body_format">门禁 %1$s • 上次 LSI %2$s</string>
+    <string name="notification_action_complete">标记站点完成</string>
+    <string name="shortcut_quick_lsi">快捷 LSI 计算</string>
+    <string name="shortcut_today_route">今日路线</string>
+
+    <!-- Top Console & Route Carousel -->
+    <string name="route_progress_format">%1$d/%2$d 个站点</string>
+    <string name="btn_add_stop">添加泳池站点</string>
+    <string name="btn_ai_diag">AI 试纸 &amp; 设备诊断</string>
+    <string name="btn_door_hanger">门挂报告</string>
+    <string name="btn_trends">趋势</string>
+    <string name="btn_pro_badge">Pro</string>
+    <string name="btn_pro_active">Pro 已激活</string>
+    <string name="btn_settings">设置</string>
+    <string name="carousel_section_title">今日泳池路线</string>
+    <string name="carousel_reset_route">重置今日</string>
+    <string name="stop_gate_prefix">门禁</string>
+    <string name="stop_done_label">已完成</string>
+    <string name="stop_pending_label">待办</string>
+    <string name="stop_pin_notification">固定站点操作</string>
+    <string name="stop_notification_pinned">活动站点已固定到通知栏</string>
+    <string name="stop_notification_disabled">请在系统设置中启用通知以固定站点操作</string>
+    <string name="empty_route_title">尚无泳池站点</string>
+    <string name="empty_route_body">添加您的第一个后院泳池站点，以跟踪门禁密码、水质化学日志和门挂报告。</string>
+
+    <!-- Surface & Shape labels -->
+    <string name="surface_plaster">石膏 (Plaster)</string>
+    <string name="surface_vinyl">乙烯基 (Vinyl)</string>
+    <string name="surface_fiberglass">玻璃钢 (Fiberglass)</string>
+    <string name="shape_rectangular">矩形</string>
+    <string name="shape_oval">椭圆形</string>
+    <string name="shape_kidney">肾形</string>
+    <string name="shape_freeform">自由形</string>
+
+    <!-- Live LSI Gauge & Chemistry Console -->
+    <string name="lsi_console_title">实时 LSI 仪表控制台</string>
+    <string name="lsi_band_corrosive">具腐蚀性</string>
+    <string name="lsi_band_balanced">水质平衡</string>
+    <string name="lsi_band_scale">易结垢</string>
+    <string name="lsi_target_corridor">目标范围 -0.30 至 +0.30</string>
+    <string name="lsi_carb_alk_format" formatted="false">碳酸盐碱度 %1$s ppm</string>
+    <string name="volume_gallons_format">%1$d 加仑</string>
+    <string name="volume_liters_format">%1$d 升</string>
+
+    <string name="chem_ph">pH</string>
+    <string name="chem_temp_f">水温 (°F)</string>
+    <string name="chem_temp_c">水温 (°C)</string>
+    <string name="chem_ch">钙硬度 (ppm)</string>
+    <string name="chem_ta">总碱度 (ppm)</string>
+    <string name="chem_cya">CYA 稳定剂 (ppm)</string>
+    <string name="chem_tds">TDS / 盐分 (ppm)</string>
+    <string name="chem_fc">游离氯 (ppm)</string>
+
+    <!-- Pool Geometry -->
+    <string name="pool_specs_title">泳池容积 &amp; 表面材质</string>
+    <string name="label_length_ft">长度 (英尺)</string>
+    <string name="label_width_ft">宽度 (英尺)</string>
+    <string name="label_depth_ft">平均深度 (英尺)</string>
+
+    <!-- Chemical Dosing Prescription -->
+    <string name="dosing_title">化学药剂投放处方</string>
+    <string name="dosing_balanced_ok">水质在目标范围内 — 无需调整。</string>
+    <string name="dose_liquid_chlorine" formatted="false">液氯 (12.5%)</string>
+    <string name="dose_muriatic_acid" formatted="false">盐酸 (31.45%)</string>
+    <string name="dose_sodium_bicarb">小苏打 (碳酸氢钠)</string>
+    <string name="dose_calcium_chloride">氯化钙</string>
+    <string name="dose_cya_stabilizer">CYA 稳定剂</string>
+    <string name="dose_est_cost_format">预估药剂开销: $%1$s</string>
+
+    <!-- Service Checklist & Primary Actions -->
+    <string name="checklist_title">站点服务检查清单</string>
+    <string name="checklist_filter_psi">过滤器 PSI</string>
+    <string name="checklist_skimmer">篮筐已清理</string>
+    <string name="checklist_brush">池壁已刷洗</string>
+    <string name="checklist_vacuum">池底已吸尘</string>
+    <string name="checklist_notes_hint">下次访问的门禁 / 设备备注...</string>
+    <string name="btn_save_log">保存 &amp; 记录站点</string>
+    <string name="btn_sms_recap">发送短信摘要</string>
+    <string name="msg_stop_logged">读数已保存，站点已标记为完成</string>
+    <string name="msg_recap_copied">业主短信摘要已复制</string>
+
+    <!-- Add/Edit Stop Sheet -->
+    <string name="sheet_add_stop_title">添加泳池站点</string>
+    <string name="sheet_edit_stop_title">编辑泳池站点</string>
+    <string name="field_pool_name">泳池 / 物业名称</string>
+    <string name="field_owner_name">业主姓名</string>
+    <string name="field_address">街道地址</string>
+    <string name="field_gate_code">门禁 / 访问密码</string>
+    <string name="btn_save_stop">保存站点</string>
+    <string name="btn_delete_stop">删除站点</string>
+    <string name="confirm_delete_title">删除泳池站点？</string>
+    <string name="confirm_delete_body">这将会移除该泳池站点及其本地水质历史记录。</string>
+    <string name="btn_cancel">取消</string>
+    <string name="btn_confirm">确认</string>
+
+    <!-- Door Hanger & Export Sheet -->
+    <string name="door_hanger_title">品牌门挂报告</string>
+    <string name="door_hanger_subtitle">带 LSI 仪表、水质 &amp; 照片的离线业主摘要</string>
+    <string name="btn_pick_before_photo">作业前照片</string>
+    <string name="btn_pick_after_photo">作业后照片</string>
+    <string name="photo_attached_label">已附加</string>
+    <string name="btn_share_sms">分享短信</string>
+    <string name="btn_export_pdf">导出 PDF 门挂报告</string>
+    <string name="btn_export_csv">导出 CSV 日志</string>
+    <string name="btn_export_json">备份 JSON</string>
+    <string name="btn_import_json">导入 JSON</string>
+    <string name="pro_gate_pdf_hint">升级到 Pro 解锁品牌 PDF 门挂及作业前/后照片</string>
+    <string name="msg_pdf_ready">门挂 PDF 已准备好分享</string>
+    <string name="msg_csv_ready">CSV 日志已准备好分享</string>
+    <string name="msg_json_ready">JSON 备份已准备好分享</string>
+    <string name="msg_import_ok_format">已导入 %1$d 个泳池站点</string>
+
+    <!-- AI Diagnostics Sheet -->
+    <string name="ai_sheet_title">AI 试纸 &amp; 设备医生</string>
+    <string name="ai_sheet_subtitle">由 Gemini 2.5 Flash 驱动 • 照片选择器 + 症状清单</string>
+    <string name="ai_pick_photo">选择试纸或盐氯发生器照片</string>
+    <string name="ai_symptom_hint">描述绿藻、盐氯机错误代码或水质浑浊...</string>
+    <string name="ai_btn_analyze">分析水质 &amp; 设备</string>
+    <string name="ai_btn_apply_readings">将读数应用到 LSI 控制台</string>
+    <string name="ai_offline_badge">离线预览模式</string>
+    <string name="ai_live_badge">Gemini 实时分析</string>
+    <string name="ai_pro_required">升级到 Pro 以解锁 AI 试纸和设备诊断</string>
+
+    <!-- Trends & Profitability Sheet -->
+    <string name="trends_title">12 个月 LSI &amp; 盈利能力</string>
+    <string name="trends_subtitle">历史饱和区间 &amp; 每个站点的药剂成本</string>
+    <string name="trends_avg_cost_format">平均开销 / 日志: $%1$s</string>
+    <string name="trends_total_logs_format">已记录 %1$d 次访问</string>
+    <string name="trends_save_template">保存当前路线模板</string>
+    <string name="trends_template_hint">模板名称 (例如：周二北部路线)</string>
+    <string name="trends_no_templates">暂无保存的自定义路线模板。</string>
+    <string name="trends_pro_required">升级到 Pro 以解锁 12 个月 LSI 趋势与路线模板</string>
+
+    <!-- Paywall Sheet -->
+    <string name="paywall_title">AquaRoute Pro</string>
+    <string name="paywall_subtitle">专为独立专业人士与多技师路线打造</string>
+    <string name="paywall_feature_1">带 LSI 仪表盘及作业前后照片的品牌 PDF 门挂报告</string>
+    <string name="paywall_feature_2">Gemini 2.5 Flash 试纸与盐氯机照片故障排查器</string>
+    <string name="paywall_feature_3">12 个月 LSI 趋势图表与单站点药剂成本分析</string>
+    <string name="paywall_feature_4">租户隔离的多设备 Cloud Firestore 路线备份</string>
+    <string name="paywall_best_value">超值推荐</string>
+    <string name="paywall_monthly">月度订阅</string>
+    <string name="paywall_yearly">年度订阅</string>
+    <string name="paywall_lifetime">买断制永久解锁</string>
+    <string name="paywall_restore">恢复购买</string>
+    <string name="paywall_qa_preview">离线 / QA Pro 预览</string>
+    <string name="paywall_qa_preview_desc">离线预览所有 Pro 功能，用于现场与 QA 验证</string>
+
+    <!-- Settings & Cloud Sync Sheet -->
+    <string name="settings_title">设置 &amp; 云端同步</string>
+    <string name="settings_units_title">计量单位</string>
+    <string name="settings_imperial">美制英制 (°F, 加仑, 盎司)</string>
+    <string name="settings_metric">公制 (°C, 升, 克)</string>
+    <string name="settings_theme_title">外观主题</string>
+    <string name="settings_theme_system">跟随系统</string>
+    <string name="settings_theme_light">浅色</string>
+    <string name="settings_theme_dark">深色</string>
+    <string name="settings_dynamic_color">Material You 动态色彩</string>
+    <string name="settings_tech_name">公司名 / 技师签名</string>
+    <string name="settings_sync_title">可选的多设备云端同步</string>
+    <string name="settings_sync_desc" formatted="false">核心计算器与路线日志保持 100% 离线。如需通过租户隔离的 Firestore 同步路线，请选择性登录。</string>
+    <string name="settings_btn_google_signin">使用 Google 账号登录</string>
+    <string name="settings_btn_sync_now">将路线同步到云端</string>
+    <string name="settings_btn_signout">退出登录</string>
+    <string name="settings_privacy_policy">隐私政策</string>
+</resources>

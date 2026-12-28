@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AquaRoute</string>
+    <string name="app_subtitle">LSI &amp; ルートコンソール</string>
+
+    <!-- Widget & Notification -->
+    <string name="widget_name">AquaRoute デリールート</string>
+    <string name="widget_description">残りのプールストップ、次のゲートコード、クイックログアクションを表示します。</string>
+    <string name="widget_remaining_format">残り %1$d / %2$d</string>
+    <string name="widget_next_meta_format">ゲート %1$s • LSI %2$s</string>
+    <string name="widget_action_mark_done">次を完了にする</string>
+    <string name="widget_action_quick_log">クイックログ</string>
+    <string name="widget_all_done">本日のルートストップはすべて完了しました</string>
+    <string name="notification_channel_name">アクティブなプールストップ</string>
+    <string name="notification_channel_desc">通知シェードからアクティブなプールストップをすばやく完了します。</string>
+    <string name="notification_stop_body_format">ゲート %1$s • 最終LSI %2$s</string>
+    <string name="notification_action_complete">ストップを完了</string>
+    <string name="shortcut_quick_lsi">クイックLSI計算</string>
+    <string name="shortcut_today_route">本日のルート</string>
+
+    <!-- Top Console & Route Carousel -->
+    <string name="route_progress_format">%1$d/%2$d ストップ</string>
+    <string name="btn_add_stop">プールストップを追加</string>
+    <string name="btn_ai_diag">AI試験紙 &amp; 診断</string>
+    <string name="btn_door_hanger">ドアハンガー</string>
+    <string name="btn_trends">トレンド</string>
+    <string name="btn_pro_badge">Pro</string>
+    <string name="btn_pro_active">Pro有効</string>
+    <string name="btn_settings">設定</string>
+    <string name="carousel_section_title">本日のプールルート</string>
+    <string name="carousel_reset_route">本日をリセット</string>
+    <string name="stop_gate_prefix">ゲート</string>
+    <string name="stop_done_label">完了</string>
+    <string name="stop_pending_label">予定</string>
+    <string name="stop_pin_notification">ストップアクションを固定</string>
+    <string name="stop_notification_pinned">アクティブなストップを通知シェードに固定しました</string>
+    <string name="stop_notification_disabled">ストップアクションを固定するにはシステム設定で通知を有効にしてください</string>
+    <string name="empty_route_title">プールストップがありません</string>
+    <string name="empty_route_body">最初の裏庭のプールストップを追加して、ゲートコード、水質ログ、ドアハンガーレポートを管理しましょう。</string>
+
+    <!-- Surface & Shape labels -->
+    <string name="surface_plaster">ラスター（石膏）</string>
+    <string name="surface_vinyl">ビニール</string>
+    <string name="surface_fiberglass">ファイバーグラス</string>
+    <string name="shape_rectangular">長方形</string>
+    <string name="shape_oval">楕円形</string>
+    <string name="shape_kidney">腎臓型</string>
+    <string name="shape_freeform">フリーフォーム</string>
+
+    <!-- Live LSI Gauge & Chemistry Console -->
+    <string name="lsi_console_title">ライブLSIゲージコンソール</string>
+    <string name="lsi_band_corrosive">腐食性</string>
+    <string name="lsi_band_balanced">適正バランス</string>
+    <string name="lsi_band_scale">スケール生成</string>
+    <string name="lsi_target_corridor">目標値 -0.30 ～ +0.30</string>
+    <string name="lsi_carb_alk_format" formatted="false">炭酸塩アルカリ度 %1$s ppm</string>
+    <string name="volume_gallons_format">%1$d gal</string>
+    <string name="volume_liters_format">%1$d L</string>
+
+    <string name="chem_ph">pH</string>
+    <string name="chem_temp_f">水温 (°F)</string>
+    <string name="chem_temp_c">水温 (°C)</string>
+    <string name="chem_ch">カルシウム硬度 (ppm)</string>
+    <string name="chem_ta">総アルカリ度 (ppm)</string>
+    <string name="chem_cya">CYA安定剤 (ppm)</string>
+    <string name="chem_tds">TDS / 塩分 (ppm)</string>
+    <string name="chem_fc">遊離残留塩素 (ppm)</string>
+
+    <!-- Pool Geometry -->
+    <string name="pool_specs_title">プールの容量 &amp; サーフェス</string>
+    <string name="label_length_ft">長さ (ft)</string>
+    <string name="label_width_ft">幅 (ft)</string>
+    <string name="label_depth_ft">平均深度 (ft)</string>
+
+    <!-- Chemical Dosing Prescription -->
+    <string name="dosing_title">薬剤投入量処方</string>
+    <string name="dosing_balanced_ok">水質は目標範囲内です — 調整は必要ありません。</string>
+    <string name="dose_liquid_chlorine" formatted="false">液体塩素 (12.5%)</string>
+    <string name="dose_muriatic_acid" formatted="false">塩酸 (31.45%)</string>
+    <string name="dose_sodium_bicarb">重曹 (炭酸水素ナトリウム)</string>
+    <string name="dose_calcium_chloride">塩化カルシウム</string>
+    <string name="dose_cya_stabilizer">CYAスタビライザー</string>
+    <string name="dose_est_cost_format">推定薬剤費: $%1$s</string>
+
+    <!-- Service Checklist & Primary Actions -->
+    <string name="checklist_title">ストップ点検チェックリスト</string>
+    <string name="checklist_filter_psi">フィルターPSI</string>
+    <string name="checklist_skimmer">バスケット清掃済み</string>
+    <string name="checklist_brush">壁面ブラッシング</string>
+    <string name="checklist_vacuum">バキューム清掃</string>
+    <string name="checklist_notes_hint">次回の訪問に向けたゲート / 機器のメモ...</string>
+    <string name="btn_save_log">保存 &amp; ストップを記録</string>
+    <string name="btn_sms_recap">SMS概要送信</string>
+    <string name="msg_stop_logged">測定値を保存し、ストップを完了にしました</string>
+    <string name="msg_recap_copied">施主向けSMS概要をコピーしました</string>
+
+    <!-- Add/Edit Stop Sheet -->
+    <string name="sheet_add_stop_title">プールストップを追加</string>
+    <string name="sheet_edit_stop_title">プールストップを編集</string>
+    <string name="field_pool_name">プール / 物件名</string>
+    <string name="field_owner_name">施主名</string>
+    <string name="field_address">住所</string>
+    <string name="field_gate_code">ゲート / アクセスコード</string>
+    <string name="btn_save_stop">ストップを保存</string>
+    <string name="btn_delete_stop">ストップを削除</string>
+    <string name="confirm_delete_title">プールストップを削除しますか？</string>
+    <string name="confirm_delete_body">このプールストップとローカルの水質履歴が削除されます。</string>
+    <string name="btn_cancel">キャンセル</string>
+    <string name="btn_confirm">確認</string>
+
+    <!-- Door Hanger & Export Sheet -->
+    <string name="door_hanger_title">ブランド付きドアハンガーレポート</string>
+    <string name="door_hanger_subtitle">LSIダイヤル、水質 &amp; 写真付きのオフライン施主向けサマリー</string>
+    <string name="btn_pick_before_photo">作業前写真</string>
+    <string name="btn_pick_after_photo">作業後写真</string>
+    <string name="photo_attached_label">添付済み</string>
+    <string name="btn_share_sms">テキスト / SMSで共有</string>
+    <string name="btn_export_pdf">PDFドアハンガーを出力</string>
+    <string name="btn_export_csv">CSVログを出力</string>
+    <string name="btn_export_json">JSONバックアップ</string>
+    <string name="btn_import_json">JSONインポート</string>
+    <string name="pro_gate_pdf_hint">Proにアップグレードしてブランド付きPDFドアハンガーと作業前後の写真をアンロック</string>
+    <string name="msg_pdf_ready">共有用のドアハンガーPDFの準備ができました</string>
+    <string name="msg_csv_ready">共有用のCSVログの準備ができました</string>
+    <string name="msg_json_ready">共有用のJSONバックアップの準備ができました</string>
+    <string name="msg_import_ok_format">%1$d件のプールストップをインポートしました</string>
+
+    <!-- AI Diagnostics Sheet -->
+    <string name="ai_sheet_title">AI試験紙 &amp; 機器ドクター</string>
+    <string name="ai_sheet_subtitle">Gemini 2.5 Flash搭載 • 写真選択 + 症状チェックリスト</string>
+    <string name="ai_pick_photo">試験紙または塩塩素発生器の写真を選択</string>
+    <string name="ai_symptom_hint">アオコ（緑藻）、塩塩素発生器のエラーコード、白濁した水などを記述...</string>
+    <string name="ai_btn_analyze">水質 &amp; 機器を分析</string>
+    <string name="ai_btn_apply_readings">測定値をLSIコンソールに適用</string>
+    <string name="ai_offline_badge">オフラインプレビューモード</string>
+    <string name="ai_live_badge">Geminiライブ分析</string>
+    <string name="ai_pro_required">AI試験紙 &amp; 機器診断を利用するにはProにアップグレードしてください</string>
+
+    <!-- Trends & Profitability Sheet -->
+    <string name="trends_title">12ヶ月間LSI &amp; 収益性</string>
+    <string name="trends_subtitle">履歴飽和コリドー &amp; ストップあたりの薬剤コスト</string>
+    <string name="trends_avg_cost_format">平均費用 / ログ: $%1$s</string>
+    <string name="trends_total_logs_format">訪問記録 %1$d件</string>
+    <string name="trends_save_template">現在のルートテンプレートを保存</string>
+    <string name="trends_template_hint">テンプレート名 (例: 火曜北部)</string>
+    <string name="trends_no_templates">カスタムルートテンプレートはまだ保存されていません。</string>
+    <string name="trends_pro_required">12ヶ月間のLSIトレンド &amp; ルートテンプレートを利用するにはProにアップグレードしてください</string>
+
+    <!-- Paywall Sheet -->
+    <string name="paywall_title">AquaRoute Pro</string>
+    <string name="paywall_subtitle">プロの単独作業者 &amp; 複数技術者ルート向けに構築</string>
+    <string name="paywall_feature_1">LSIダイヤル &amp; 作業前後の写真付きブランド付きPDFドアハンガー</string>
+    <string name="paywall_feature_2">Gemini 2.5 Flash試験紙 &amp; 塩塩素発生器フォトントラブルシューター</string>
+    <string name="paywall_feature_3">12ヶ月間のLSIトレンドチャート &amp; ストップあたりの薬剤コスト分析</string>
+    <string name="paywall_feature_4">テナント分離型マルチデバイスCloud Firestoreルートバックアップ</string>
+    <string name="paywall_best_value">一番お得</string>
+    <string name="paywall_monthly">月額プラン</string>
+    <string name="paywall_yearly">年間プラン</string>
+    <string name="paywall_lifetime">買い切り無期限版</string>
+    <string name="paywall_restore">購入を復元</string>
+    <string name="paywall_qa_preview">オフライン / QA Proプレビュー</string>
+    <string name="paywall_qa_preview_desc">現場およびQA検証のためにすべてのPro機能をオフラインでプレビュー</string>
+
+    <!-- Settings & Cloud Sync Sheet -->
+    <string name="settings_title">設定 &amp; クラウド同期</string>
+    <string name="settings_units_title">測定単位</string>
+    <string name="settings_imperial">米国ヤード・ポンド (°F, gal, oz)</string>
+    <string name="settings_metric">メートル法 (°C, L, g)</string>
+    <string name="settings_theme_title">外観</string>
+    <string name="settings_theme_system">システム</string>
+    <string name="settings_theme_light">ライト</string>
+    <string name="settings_theme_dark">ダーク</string>
+    <string name="settings_dynamic_color">Material You ダイナミックカラー</string>
+    <string name="settings_tech_name">会社名 / 技術者署名</string>
+    <string name="settings_sync_title">オプションのマルチデバイスクラウド同期</string>
+    <string name="settings_sync_desc" formatted="false">コア計算機 &amp; ルートログは100%オフラインで維持されます。テナント分離型Firestore経由でルートを同期するにはオプションでサインインしてください。</string>
+    <string name="settings_btn_google_signin">Googleでサインイン</string>
+    <string name="settings_btn_sync_now">ルートをクラウドに同期</string>
+    <string name="settings_btn_signout">サインアウト</string>
+    <string name="settings_privacy_policy">プライバシーポリシー</string>
+</resources>

@@ -1,0 +1,13 @@
+Equilibra piscinas residenciales en segundos, incluso en zonas rurales sin cobertura. AquaRoute combina una consola en directo del Índice de Saturación de Langelier (LSI), una calculadora exacta de dosificación química y una lista de verificación de rutas diarias en una consola de campo robusta y 100% offline.
+
+CARACTERÍSTICAS GRATUITAS PRINCIPALES (100% OFFLINE, SIN ANUNCIOS, SIN INICIO DE SESIÓN OBLIGATORIO):
+• Indicador LSI semicircular en vivo: observa cómo el arco de saturación se desplaza suavemente entre Corrosivo (-0.50), Equilibrado (-0.30 a +0.30) e Incrustante (+0.50) al ajustar pH, temperatura, dureza cálcica, alcalinidad total, CYA y TDS/Sal.
+• Dosificación química por superficie y forma: calcula onzas, libras o mililitros exactos para cloro líquido (12.5%), ácido muriático (31.45%), bicarbonato de sodio, cloruro de calcio y estabilizador CYA adaptado a piscinas de estuco, vinilo o fibra de vidrio.
+• Carrusel de paradas de ruta horizontal: desliza las paradas del día con códigos de puerta, PSI del filtro, verificación de cestos/cepillo/aspirado y copia instantánea de resúmenes SMS para el propietario.
+• Superpoderes nativos de Android: widget de pantalla de inicio Jetpack Glance con paradas restantes y código de puerta, además de acciones rápidas de finalización en la barra de notificaciones.
+
+AQUAROUTE PRO (ACTUALIZACIÓN OPCIONAL):
+• Informes de avisos en PDF personalizados con dial LSI, tabla química y fotos de antes/después.
+• Solucionador de tiras reactivas y cloradores salinos mediante IA Gemini 2.5 Flash.
+• Gráficos de tendencias LSI de 12 meses, rentabilidad por parada y plantillas de ruta personalizadas.
+• Sincronización opcional en Google Cloud aislada por inquilino.

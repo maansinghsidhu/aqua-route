@@ -1,0 +1,5 @@
+Initial commercial release v1.0.0:
+• Live semicircular LSI gauge & exact chemical dosing engine
+• Offline horizontal pool route stop carousel & service checklists
+• Jetpack Glance route widget & notification quick-complete actions
+• Pro: Branded PDF door-hangers, Gemini AI strip/pad doctor, 12-month LSI trends & optional Cloud Sync
